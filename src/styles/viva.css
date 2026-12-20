@@ -284,11 +284,6 @@
 #clientes .sec-in { position: relative; }
 /* cómo funciona: lugar arriba del riel para el que acompaña la consulta */
 #como-funciona .steps-w { margin-top: 112px; }
-/* gerencia: el reloj al lado del dato */
-@media (min-width: 1024px) {
-  #gerencia .dato figcaption { grid-column: 9 / span 2; }
-  #gerencia .qz-owner { grid-column: 11 / span 2; grid-row: 1 / span 2; justify-self: end; align-self: end; margin-bottom: -12px; }
-}
 /* publicidad: la lupa mirando la cifra */
 #publicidad .lectura { align-items: end; }
 #publicidad .big { grid-column: 1 / span 4; }
@@ -297,7 +292,6 @@
 #rubros .qz-ia { margin-top: 20px; }
 @media (max-width: 1023px) {
   #como-funciona .steps-w { margin-top: 48px; }
-  #gerencia .qz-owner { grid-column: 1 / -1; justify-self: end; margin-top: 48px; }
   #publicidad .big { grid-column: 1 / -1; }
   #publicidad .qz-lupa { grid-column: 1 / -1; justify-self: end; margin-top: -150px; }
 }

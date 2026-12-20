@@ -192,6 +192,7 @@ export const gerencia = {
       leads: v.leads,
       contactados: Math.round((v.contactados / v.leads) * 100),
       respuesta: formatDuration(median(v.respuestas)),
+      respMin: median(v.respuestas),
       dentroSla: v.dentroSla,
       sinContactar: v.sinContactar,
       rotados: v.rotados,
@@ -209,6 +210,15 @@ export const gerencia = {
       ventas: sum('ventas'),
     },
   },
+  // El tablero en vivo (datos de ejemplo): a Diego le toca una consulta, Quasor le avisa
+  // antes de que venza el plazo, se vence y pasa al siguiente vendedor, que la contesta.
+  // fila: la del vendedor que la tiene (0 a 4).
+  vivo: [
+    { texto: 'Ana P. escribió por Meta Ads. Le toca a Diego T.', dice: 'Le toca a Diego.', fila: 3 },
+    { texto: 'Quasor le avisó a Diego: la consulta vence en 2 h.', dice: '¡Ojo, Diego!', fila: 3 },
+    { texto: 'Se venció el plazo: la consulta pasó a Paula G.', dice: 'Pasó a Paula.', fila: 4 },
+    { texto: 'Paula G. la contactó en 4 minutos.', dice: '¡Bien, Paula!', fila: 4 },
+  ],
   dato: {
     cifra: '42 h',
     texto: 'tardaban en promedio en contestar una consulta online las empresas que sí contestaban.',

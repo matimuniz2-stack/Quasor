@@ -1,5 +1,5 @@
 // Capa «viva» (ver src/styles/viva.css): apariciones al entrar, titulares palabra por
-// palabra, cifras que cuentan, las etapas que avanzan solas y la barra de avance.
+// palabra, cifras que cuentan y la barra de avance.
 // Con movimiento reducido no hace nada: todo queda visible y quieto.
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -56,23 +56,6 @@ function countUp(el: HTMLElement) {
   };
   el.textContent = `${pre}0${post}`;
   requestAnimationFrame(tick);
-}
-
-/* ---------------------------------------------- etapas que avanzan --- */
-function stepStages(list: HTMLElement) {
-  const items = Array.from(list.querySelectorAll<HTMLElement>('li'));
-  const target = items.findIndex((li) => li.classList.contains('now'));
-  if (target <= 0) return;
-  items.forEach((li) => li.classList.remove('now', 'done'));
-  items[0].classList.add('now');
-  let k = 0;
-  const id = setInterval(() => {
-    items[k].classList.remove('now');
-    items[k].classList.add('done');
-    k++;
-    items[k].classList.add('now');
-    if (k >= target) clearInterval(id);
-  }, 650);
 }
 
 /* ------------------------------------------------ el personaje, vivo --- */
@@ -137,7 +120,6 @@ function initViva() {
         el.classList.add('in');
         io!.unobserve(el);
         if (el.dataset.count !== undefined) countUp(el);
-        if (el.matches('.f-stages')) stepStages(el);
       }), { threshold: 0.2, rootMargin: '0px 0px -6% 0px' })
     : null;
 
@@ -166,13 +148,10 @@ function initViva() {
   });
 
   // cifras grandes
-  document.querySelectorAll<HTMLElement>('#publicidad .cifra, #gerencia .cifra, .f-cost-n').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('#publicidad .cifra, #gerencia .cifra').forEach((el) => {
     el.dataset.count = '';
     show(el);
   });
-
-  // las etapas del paso 3
-  document.querySelectorAll<HTMLElement>('.f-stages').forEach(show);
 
   // barra de avance
   const bar = document.createElement('div');
