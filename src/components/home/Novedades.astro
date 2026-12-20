@@ -203,7 +203,8 @@ const FILTROS = [
   .fil button:hover { border-color: var(--line-2); color: var(--ink); }
   .fil button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
   .fil button:focus-visible, .mas:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-  .fn { font: 500 11.5px/1 var(--mono); opacity: .7; }
+  .fn { font: 500 11.5px/1 var(--mono); color: var(--ink-3); }
+  .fil button[aria-pressed="true"] .fn { color: #c9ccd2; }
 
   .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .lista li { padding: 16px 0 17px; border-bottom: 1px solid var(--line); transition: background-color .25s var(--ease), box-shadow .25s var(--ease); }
