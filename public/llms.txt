@@ -24,6 +24,18 @@ Quasor junta las consultas de los anuncios de Meta (Facebook e Instagram) y de G
 - No maneja postventa, taller ni turnos de servicio, y no reemplaza el sistema de gestión de la concesionaria.
 - No tiene prueba gratis: hay una demo sin costo.
 
+## Guías
+- [Todas las guías](https://quasor.io/guias): para inmobiliarias y concesionarias de Argentina.
+- [Cómo elegir el mejor CRM inmobiliario en Argentina](https://quasor.io/guias/como-elegir-un-crm-inmobiliario): No hay un CRM que sea el mejor para todas las inmobiliarias. Hay preguntas que te ayudan a encontrar el que encaja con tu forma de trabajar.
+- [Costo por consulta y costo por venta: cómo se calculan y por qué no coinciden](https://quasor.io/guias/costo-por-consulta-y-costo-por-venta): Dos divisiones simples que cuentan historias distintas. Con un ejemplo de tres campañas donde la consulta más barata no trae la venta más barata.
+- [CRM inmobiliario con IA: qué hace de verdad y qué no](https://quasor.io/guias/crm-inmobiliario-con-ia): Preguntarle a tus datos, cargar cambios contándolos y leer planillas: lo que la IA ya resuelve en inmobiliarias y concesionarias, y las preguntas para no comprar humo.
+- [CRM para concesionarias: qué tiene que tener](https://quasor.io/guias/crm-para-concesionarias): Lo que necesita una concesionaria oficial, un grupo multimarca o una agencia de usados para llegar de la consulta al boleto. Y lo que un CRM de ventas no hace.
+- [Leads de autos: de dónde vienen y cómo no perder ninguno](https://quasor.io/guias/leads-de-autos): Meta, Mercado Libre, la web, el salón y Google: qué trae cada canal, qué suele salir mal y cómo armar un proceso para que ninguna consulta quede sin dueño.
+- [Leads inmobiliarios: de dónde salen y cómo no perder ninguno](https://quasor.io/guias/leads-inmobiliarios): Portales, Meta, Google, Mercado Libre, tu web, carteles y referidos. Y un proceso para que ninguna consulta quede sin dueño ni sin respuesta.
+- [Meta Ads para inmobiliarias: qué medir, de la consulta a la venta](https://quasor.io/guias/meta-ads-para-inmobiliarias): No es un tutorial de anuncios. Es qué medir: de qué anuncio vino cada consulta, cuánto costó y qué campaña terminó en venta.
+- [Qué es un CRM inmobiliario y para qué sirve](https://quasor.io/guias/que-es-un-crm-inmobiliario): Qué hace un CRM en una inmobiliaria, en qué se diferencia de Tokko, de una planilla o del WhatsApp, y cómo darte cuenta de que lo necesitás.
+- [Tokko Broker y CRM: qué hace cada uno y cómo se conectan](https://quasor.io/guias/tokko-broker-y-crm): Tokko publica tus propiedades y recibe las consultas. Un CRM conectado encima las reparte, las sigue y mide la publicidad. Cómo funciona la conexión, paso a paso.
+
 ## Servicios
 - [Desarrollo a medida](https://quasor.io/a-medida): webs conectadas al CRM, tableros, automatizaciones y bots de WhatsApp, como desarrollos aparte.
 - [Webs para negocios](https://quasor.io/webs): la web de un comercio o consultorio en 7 días, con boceto sin cargo.

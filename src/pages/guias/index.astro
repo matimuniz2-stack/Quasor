@@ -1,0 +1,95 @@
+---
+// /guias: la lista de guías, con filtro por rubro (anda sin JS: sin JS se ven todas).
+// Cada guía responde una búsqueda real de quien maneja una inmobiliaria o una concesionaria.
+import { getCollection } from 'astro:content';
+import Pagina from '../../layouts/Pagina.astro';
+import { SITE_URL } from '../../site.js';
+import { RUBRO_LABEL, minutos, palabras } from '../../lib/guias';
+import { NOTA_DEMO } from '../../content/home';
+
+const guias = (await getCollection('guias')).sort((a, b) => b.data.publicado.getTime() - a.data.publicado.getTime() || a.data.titulo.localeCompare(b.data.titulo));
+const cuenta = (r: string) => guias.filter((g) => g.data.rubro === r || g.data.rubro === 'ambos').length;
+const FILTROS = [
+  { v: 'todas', label: 'Todas', n: guias.length },
+  { v: 'inmobiliaria', label: 'Inmobiliarias', n: cuenta('inmobiliaria') },
+  { v: 'concesionaria', label: 'Concesionarias', n: cuenta('concesionaria') },
+];
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Guías de Quasor',
+  itemListElement: guias.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/guias/${g.id}`, name: g.data.titulo })),
+};
+---
+<Pagina
+  title="Guías para inmobiliarias y concesionarias · Quasor"
+  description="Guías prácticas sobre CRM inmobiliario, CRM para concesionarias, leads, Tokko, Meta Ads y cómo medir el costo por venta de tu publicidad."
+  crumbs={[{ label: 'Guías' }]}
+  slug="guias"
+  label="guías"
+  h1="Guías para vender más"
+  h1Soft="con las consultas que ya tenés."
+  lead="Qué es un CRM, cómo elegirlo, de dónde salen los leads y cuánto te cuesta de verdad cada venta. Para inmobiliarias y concesionarias de Argentina."
+  note={NOTA_DEMO}
+  schema={[itemList]}
+>
+  <section class="sec" aria-labelledby="lista-t">
+    <div class="wrap">
+      <div class="sec-in" data-gl>
+        <h2 class="sr-only" id="lista-t">Todas las guías</h2>
+        <div class="fil" role="group" aria-label="Mostrar guías de">
+          {FILTROS.map((f, i) => (
+            <button type="button" data-f={f.v} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label} <span>{f.n}</span></button>
+          ))}
+        </div>
+        <ul class="gl" data-gesto>
+          {guias.map((g, i) => (
+            <li data-r={g.data.rubro} style={`--i:${i}`}>
+              <a href={`/guias/${g.id}`}>
+                <span class="meta">{RUBRO_LABEL[g.data.rubro].toLowerCase()} · {minutos(palabras(g.body ?? ''))} min</span>
+                <span class="gl-t">{g.data.titulo}</span>
+                <span class="gl-b">{g.data.bajada}</span>
+                <span class="gl-a" aria-hidden="true">Leer la guía →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gl]').forEach((root) => {
+    const bs = [...root.querySelectorAll<HTMLButtonElement>('[data-f]')];
+    const items = [...root.querySelectorAll<HTMLElement>('li[data-r]')];
+    bs.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.f;
+      bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((it) => { it.hidden = !(f === 'todas' || it.dataset.r === f || it.dataset.r === 'ambos'); });
+    }));
+  });
+</script>
+
+<style>
+  .fil { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fil button {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--white); font: inherit; font-size: 14px; font-weight: 500; color: var(--ink-2); cursor: pointer; transition: border-color .18s, background .18s;
+  }
+  .fil button span { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+  .fil button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .fil button[aria-pressed='true'] span { color: #c9ccd2; }
+  .gl { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .gl a {
+    display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 24px 24px 22px; border: 1px solid var(--line);
+    border-radius: 16px; background: var(--white); transition: border-color .2s, transform .25s var(--ease), box-shadow .25s;
+  }
+  .gl a:hover { border-color: var(--amber); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(20, 23, 28, .08); }
+  .gl .meta { margin: 0; }
+  .gl-t { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink); text-wrap: balance; }
+  .gl-b { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+  .gl-a { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 500; color: var(--amber-text); }
+  @media (max-width: 1023px) { .gl { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 767px) { .gl { grid-template-columns: 1fr; } }
+</style>

@@ -35,6 +35,7 @@ uploads/
 # Ignore ad-hoc scripts, but keep the ones the build uses
 scripts/*
 !scripts/check-legal.mjs
+!scripts/indexnow.mjs
 
 # Dead landing files
 index-old.html

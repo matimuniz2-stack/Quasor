@@ -118,6 +118,28 @@ export function breadcrumbList(crumbs: Crumb[], currentUrl: string): Schema {
   };
 }
 
+/** Una guía de /guias: Article con la organización como autora y editora. */
+export function articulo(opts: { titulo: string; descripcion: string; url: string; publicado: Date; actualizado?: Date; palabras: number; seccion: string }): Schema {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${opts.url}#articulo`,
+    headline: opts.titulo,
+    description: opts.descripcion,
+    url: opts.url,
+    mainEntityOfPage: opts.url,
+    inLanguage: 'es-AR',
+    datePublished: opts.publicado.toISOString().slice(0, 10),
+    dateModified: (opts.actualizado ?? opts.publicado).toISOString().slice(0, 10),
+    wordCount: opts.palabras,
+    articleSection: opts.seccion,
+    image: `${SITE_URL}/og-image.jpg`,
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    isPartOf: { '@id': SITE_ID },
+  };
+}
+
 export type FaqItem = { q: string; a: string };
 
 export function faqPage(items: FaqItem[]): Schema {

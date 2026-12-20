@@ -14,9 +14,9 @@ import { DEMO_MINUTOS } from '../lib/demo';
 import type { FaqItem } from '../lib/schema';
 
 export const meta = {
-  title: 'CRM para concesionarias: de la consulta al boleto · Quasor',
+  title: 'CRM para concesionarias y agencias de autos · Quasor',
   description:
-    'Cada consulta llega al vendedor que le toca. Presupuesto que avisa cuando lo abren, permuta con tasación, boleto de reserva y el reporte para la terminal.',
+    'CRM automotor para concesionarias: cada consulta al vendedor que le toca, presupuesto que avisa cuando lo abren, permuta, boleto y el reporte para la terminal.',
   url: 'https://quasor.io/concesionarias',
   audience: 'Concesionarias y agencias de autos',
 };

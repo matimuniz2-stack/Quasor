@@ -6,6 +6,7 @@
 import Pagina from '../layouts/Pagina.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Faq from '../components/Faq.astro';
+import GuiasRubro from '../components/GuiasRubro.astro';
 import DosNumeros from '../components/publicidad/DosNumeros.astro';
 import RubroSwitch from '../components/publicidad/RubroSwitch.astro';
 import Tabla from '../components/publicidad/Tabla.astro';
@@ -137,6 +138,8 @@ const ICONOS_PASOS = [
       </div>
     </div>
   </section>
+
+  <GuiasRubro rubro="ambos" slugs={['costo-por-consulta-y-costo-por-venta', 'meta-ads-para-inmobiliarias', 'leads-inmobiliarios']} />
 
   <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
     <div class="wrap">

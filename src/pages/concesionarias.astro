@@ -6,6 +6,7 @@
 // Quasor IA y el leasing quedan en las preguntas. Nunca se habla de comisiones en esta página.
 import Pagina from '../layouts/Pagina.astro';
 import Faq from '../components/Faq.astro';
+import GuiasRubro from '../components/GuiasRubro.astro';
 import DemoButton from '../components/DemoButton.astro';
 import Bloque from '../components/rubro/Bloque.astro';
 import Aviso from '../components/rubro/Aviso.astro';
@@ -77,6 +78,8 @@ import {
   </Bloque>
 
   <!-- Preguntas -->
+  <GuiasRubro rubro="concesionaria" slugs={['crm-para-concesionarias', 'leads-de-autos', 'crm-inmobiliario-con-ia']} />
+
   <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
     <div class="wrap">
       <div class="sec-in">

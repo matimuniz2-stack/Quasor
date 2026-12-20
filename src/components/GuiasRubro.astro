@@ -1,0 +1,56 @@
+---
+// Tres guías del rubro antes de las preguntas de una página de producto: enlazado interno
+// para que Google llegue a las guías (y quien lee, a lo que busca). Si se pasan `slugs`,
+// van esas en ese orden; si no, las del rubro (y las de los dos).
+import { getCollection } from 'astro:content';
+import { RUBRO_LABEL } from '../lib/guias';
+
+interface Props {
+  rubro: 'inmobiliaria' | 'concesionaria' | 'ambos';
+  slugs?: string[];
+  title?: string;
+}
+const { rubro, slugs, title = 'Para leer antes de la demo.' } = Astro.props;
+const todas = await getCollection('guias');
+const elegidas = (slugs
+  ? slugs.map((s) => todas.find((g) => g.id === s)).filter(Boolean)
+  : todas.filter((g) => rubro === 'ambos' || g.data.rubro === rubro || g.data.rubro === 'ambos')
+).slice(0, 3) as typeof todas;
+---
+{elegidas.length > 0 && (
+  <section class="sec" aria-labelledby="guias-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <div class="gr-h">
+          <h2 class="h2" id="guias-t">{title}</h2>
+          <a class="link-arrow" href="/guias"><span>Todas las guías</span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="gr" data-gesto>
+          {elegidas.map((g, i) => (
+            <li style={`--i:${i}`}>
+              <a href={`/guias/${g.id}`}>
+                <span class="meta">guía · {RUBRO_LABEL[g.data.rubro].toLowerCase()}</span>
+                <span class="gr-t">{g.data.titulo}</span>
+                <span class="gr-b">{g.data.bajada}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .gr-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
+  .gr { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .gr a {
+    display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 22px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--white); transition: border-color .2s, transform .25s var(--ease), box-shadow .25s;
+  }
+  .gr a:hover { border-color: var(--amber); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(20, 23, 28, .08); }
+  .gr .meta { margin: 0; }
+  .gr-t { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; color: var(--ink); }
+  .gr-b { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  @media (max-width: 1023px) { .gr { grid-template-columns: 1fr; } }
+</style>

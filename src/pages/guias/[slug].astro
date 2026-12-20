@@ -1,0 +1,207 @@
+---
+// /guias/<slug>: una guía. El texto sale de src/guias/<slug>.md (colección «guias», ver
+// src/content.config.ts). Arriba: migas, rubro, H1, bajada y fecha. Al costado, el índice
+// con los ## de la guía y Quasor leyendo. Abajo: las preguntas (con su FAQPage), las guías
+// relacionadas y el cierre de siempre. JSON-LD: Article + BreadcrumbList (+ FAQPage).
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Closing from '../../components/Closing.astro';
+import Faq from '../../components/Faq.astro';
+import Quasor from '../../components/Quasor.astro';
+import { SITE_URL } from '../../site.js';
+import { articulo, breadcrumbList } from '../../lib/schema';
+import { RUBRO_LABEL, fechaLarga, minutos, palabras } from '../../lib/guias';
+
+export async function getStaticPaths() {
+  const guias = await getCollection('guias');
+  return guias.map((g) => ({ params: { slug: g.id }, props: { guia: g, todas: guias } }));
+}
+
+const { guia, todas } = Astro.props;
+const d = guia.data;
+const { Content, headings } = await render(guia);
+const url = `${SITE_URL}/guias/${guia.id}`;
+const n = palabras(guia.body ?? '');
+const indice = headings.filter((h) => h.depth === 2);
+const crumbs = [{ label: 'Guías', href: '/guias' }, { label: d.titulo }];
+const relacionadas = [
+  ...d.relacionadas.map((s) => todas.find((g) => g.id === s)).filter(Boolean),
+  ...todas.filter((g) => g.id !== guia.id && !d.relacionadas.includes(g.id) && (g.data.rubro === d.rubro || g.data.rubro === 'ambos' || d.rubro === 'ambos')),
+].slice(0, 3) as typeof todas;
+const rubroDemo = d.rubro === 'ambos' ? undefined : d.rubro;
+---
+<Base
+  title={`${d.seo} · Quasor`}
+  description={d.descripcion}
+  ogType="article"
+  rubro={rubroDemo}
+  schema={[
+    breadcrumbList(crumbs, url),
+    articulo({ titulo: d.titulo, descripcion: d.descripcion, url, publicado: d.publicado, actualizado: d.actualizado, palabras: n, seccion: RUBRO_LABEL[d.rubro] }),
+  ]}
+>
+  <article class="gu" aria-labelledby="gu-h1">
+    <header class="gu-head">
+      <div class="wrap">
+        <Breadcrumbs crumbs={crumbs} />
+        <p class="meta gu-label">guía · {RUBRO_LABEL[d.rubro].toLowerCase()}</p>
+        <h1 class="h1 gu-h1" id="gu-h1">{d.titulo}</h1>
+        <p class="lead gu-lead">{d.bajada}</p>
+        <p class="meta gu-meta">
+          <span>Equipo Quasor</span>
+          <span><time datetime={d.publicado.toISOString().slice(0, 10)}>{fechaLarga(d.publicado)}</time></span>
+          <span>{minutos(n)} min de lectura</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="gu-grid">
+        <aside class="gu-side" aria-label="En esta guía">
+          {indice.length > 2 && (
+            <nav class="toc">
+              <p class="meta toc-t">en esta guía</p>
+              <ol>
+                {indice.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+              </ol>
+            </nav>
+          )}
+          <Quasor pose="sentado" size={112} bubble="¿Lo vemos con tus datos?" side="right" class="qz-gu" />
+        </aside>
+        <div class="gu-body prosa">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {d.preguntas.length > 0 && (
+    <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
+      <div class="wrap">
+        <div class="sec-in">
+          <Faq items={d.preguntas} lado />
+        </div>
+      </div>
+    </section>
+  )}
+
+  {relacionadas.length > 0 && (
+    <section class="sec" aria-labelledby="mas-t">
+      <div class="wrap">
+        <div class="sec-in">
+          <h2 class="h2" id="mas-t">Seguí leyendo.</h2>
+          <ul class="rel" data-gesto>
+            {relacionadas.map((g, i) => (
+              <li style={`--i:${i}`}>
+                <a href={`/guias/${g.id}`}>
+                  <span class="meta">{RUBRO_LABEL[g.data.rubro].toLowerCase()}</span>
+                  <span class="rel-t">{g.data.titulo}</span>
+                  <span class="rel-b">{g.data.bajada}</span>
+                  <span class="rel-a" aria-hidden="true">Leer la guía →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Closing lugar={`guia-${guia.id}-cierre`} rubro={rubroDemo} title="Miralo andando en 30 minutos." text="Te mostramos el recorrido entero, de la consulta a la venta, con el vocabulario de tu rubro." note="Son 30 minutos. La demo no cuesta nada." />
+</Base>
+
+<style>
+  .gu-head { padding-top: 16px; }
+  .gu-label { margin: 40px 0 16px; }
+  .gu-h1 { max-width: 22ch; font-size: clamp(36px, 4.4vw, 60px); }
+  .gu-lead { margin-top: 20px; max-width: 52ch; }
+  .gu-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 22px 0 0; }
+  .gu-meta span + span::before { content: '·'; margin-right: 18px; color: var(--line-2); }
+
+  .gu-grid {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+    margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); align-items: start;
+  }
+  .gu-side { grid-column: 1 / span 3; position: sticky; top: 96px; padding-right: 16px; }
+  .gu-body { grid-column: 4 / span 8; min-width: 0; max-width: 720px; }
+  .toc-t { margin: 0 0 12px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; display: grid; gap: 2px; border-left: 1px solid var(--line); }
+  .toc li { counter-increment: toc; }
+  .toc a {
+    display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent;
+    font-size: 14px; line-height: 1.4; color: var(--ink-2); transition: color .18s, border-color .18s;
+  }
+  .toc a:hover { color: var(--ink); }
+  .toc a.on { color: var(--ink); border-left-color: var(--amber); font-weight: 500; }
+  .gu-side :global(.qz-gu) { margin-top: 36px; }
+
+  .rel { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .rel a {
+    display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 22px 22px 20px; border: 1px solid var(--line);
+    border-radius: 14px; background: var(--white); transition: border-color .2s, transform .25s var(--ease), box-shadow .25s;
+  }
+  .rel a:hover { border-color: var(--amber); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(20, 23, 28, .08); }
+  .rel .meta { margin: 0; }
+  .rel-t { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; color: var(--ink); }
+  .rel-b { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .rel-a { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 500; color: var(--amber-text); }
+
+  /* el texto de la guía */
+  .prosa { font-size: 17.5px; line-height: 1.72; color: var(--ink-2); }
+  .prosa :global(> *:first-child) { margin-top: 0; }
+  .prosa :global(p) { margin: 0 0 18px; text-wrap: pretty; }
+  .prosa :global(h2) {
+    margin: 56px 0 14px; scroll-margin-top: 96px; font-size: clamp(24px, 2.3vw, 30px); line-height: 1.2;
+    letter-spacing: -0.025em; font-weight: 600; color: var(--ink); text-wrap: balance;
+  }
+  .prosa :global(h3) { margin: 34px 0 10px; scroll-margin-top: 96px; font-size: 20px; line-height: 1.3; letter-spacing: -0.015em; font-weight: 600; color: var(--ink); }
+  .prosa :global(strong) { color: var(--ink); font-weight: 600; }
+  .prosa :global(a) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .prosa :global(a:hover) { color: var(--amber-text); }
+  .prosa :global(ul), .prosa :global(ol) { margin: 0 0 20px; padding-left: 22px; }
+  .prosa :global(li) { margin: 6px 0; padding-left: 4px; }
+  .prosa :global(li::marker) { color: var(--amber-text); font-weight: 600; }
+  .prosa :global(blockquote) { margin: 24px 0; padding: 14px 20px; border-left: 3px solid var(--amber); background: #fff7ec; border-radius: 0 10px 10px 0; color: var(--ink); }
+  .prosa :global(blockquote p:last-child) { margin-bottom: 0; }
+  .prosa :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+  .prosa :global(code) { font-family: var(--mono); font-size: .88em; padding: 2px 6px; border-radius: 6px; background: var(--bg-2); color: var(--ink); }
+  .prosa :global(table) {
+    width: 100%; margin: 26px 0 28px; border-collapse: separate; border-spacing: 0;
+    font-size: 15px; line-height: 1.5; border: 1px solid var(--line); border-radius: 12px; background: var(--white); overflow: hidden;
+  }
+  .prosa :global(th), .prosa :global(td) { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .prosa :global(th) { font-family: var(--mono); font-size: 12px; font-weight: 500; text-transform: lowercase; color: var(--ink-3); background: var(--bg); white-space: nowrap; }
+  .prosa :global(tr:last-child td) { border-bottom: 0; }
+  .prosa :global(td:first-child) { color: var(--ink); font-weight: 500; }
+
+  @media (max-width: 1023px) {
+    .gu-side { display: none; }
+    .gu-body { grid-column: 1 / -1; max-width: 68ch; }
+    .rel { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .gu-label { margin-top: 24px; }
+    .gu-grid { margin-top: 36px; padding-top: 28px; }
+    .prosa { font-size: 16.5px; }
+    .prosa :global(h2) { margin-top: 44px; }
+    .prosa :global(table) { display: block; overflow-x: auto; font-size: 14px; }
+    .prosa :global(th), .prosa :global(td) { min-width: 118px; padding: 10px 12px; }
+  }
+</style>
+
+<script>
+  // El índice marca la sección que se está leyendo.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  if (links.length) {
+    const ids = links.map((a) => decodeURIComponent(a.hash.slice(1)));
+    const secs = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const marcar = () => {
+      let actual = 0;
+      secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 160) actual = i; });
+      links.forEach((a, i) => a.classList.toggle('on', i === actual));
+    };
+    addEventListener('scroll', marcar, { passive: true });
+    marcar();
+  }
+</script>

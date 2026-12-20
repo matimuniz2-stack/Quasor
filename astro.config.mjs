@@ -46,6 +46,8 @@ function gitDate(paths) {
 function sourcesFor(path) {
   if (SOURCES[path]) return SOURCES[path];
   if (path.startsWith('/legal/')) return [`legal${path.slice('/legal'.length)}.html`];
+  if (path === '/guias') return ['src/pages/guias/index.astro', 'src/guias'];
+  if (path.startsWith('/guias/')) return [`src/guias/${path.slice('/guias/'.length)}.md`, 'src/pages/guias/[slug].astro'];
   const page = `src/pages${path}.astro`;
   return existsSync(page) ? [page, `src/content${path}.ts`] : [];
 }

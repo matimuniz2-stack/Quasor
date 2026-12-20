@@ -27,6 +27,7 @@ export const NAV = [
   { href: '/concesionarias', label: 'Concesionarias' },
   { href: '/medir-publicidad', label: 'Medir la publicidad' },
   { href: '/integraciones', label: 'Integraciones' },
+  { href: '/guias', label: 'Guías' },
 ];
 
 /** Columnas del pie (contenido/global.md §2). Legales va aparte: sale de LEGAL_DOCS. */
@@ -38,6 +39,7 @@ export const FOOTER_COLUMNS = [
       { href: '/inmobiliarias', label: 'Inmobiliarias' },
       { href: '/concesionarias', label: 'Concesionarias' },
       { href: '/medir-publicidad', label: 'Medir la publicidad' },
+      { href: '/guias', label: 'Guías' },
     ],
   },
   {

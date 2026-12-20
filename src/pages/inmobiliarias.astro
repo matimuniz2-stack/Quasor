@@ -6,6 +6,7 @@
 import Pagina from '../layouts/Pagina.astro';
 import Panel from '../components/Panel.astro';
 import Faq from '../components/Faq.astro';
+import GuiasRubro from '../components/GuiasRubro.astro';
 import Bloque from '../components/rubro/Bloque.astro';
 import Aviso from '../components/rubro/Aviso.astro';
 import Comparacion from '../components/rubro/Comparacion.astro';
@@ -78,6 +79,8 @@ import {
   </Bloque>
 
   <!-- 7 · Preguntas (también Quasor IA y la puesta en marcha) -->
+  <GuiasRubro rubro="inmobiliaria" slugs={['que-es-un-crm-inmobiliario', 'tokko-broker-y-crm', 'leads-inmobiliarios']} />
+
   <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
     <div class="wrap">
       <div class="sec-in">

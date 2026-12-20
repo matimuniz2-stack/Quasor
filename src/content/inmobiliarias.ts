@@ -11,9 +11,9 @@ import { DEMO_MINUTOS } from '../lib/demo';
 import type { FaqItem } from '../lib/schema';
 
 export const meta = {
-  title: 'CRM para inmobiliarias: consultas, visitas y ventas · Quasor',
+  title: 'CRM para inmobiliarias en Argentina, con Tokko · Quasor',
   description:
-    'Quasor trae las consultas de Tokko (y de Zonaprop y Argenprop a través de Tokko), Meta, Google y tu web, las reparte entre tus vendedores y sigue cada visita.',
+    'CRM inmobiliario para Argentina: Quasor trae las consultas de Tokko (con Zonaprop y Argenprop), Meta, Google y tu web, las reparte y sigue cada visita.',
   url: 'https://quasor.io/inmobiliarias',
   audience: 'Inmobiliarias',
 };
