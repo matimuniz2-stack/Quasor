@@ -103,9 +103,9 @@
 #como-funciona .rail { background: #f0d6b3; }
 #como-funciona .f-stages li.now { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
 #publicidad .stage { background: #d4eee6; }
-#publicidad .cpv .bar { background: #e3f2ee; }
-#publicidad .cpv .bar i { background: var(--v-teal); }
-#publicidad tr:has(.mejor) .bar i { background: var(--amber); }
+#publicidad .bar { background: #e3f2ee; }
+#publicidad .bar i { background: var(--v-teal); }
+#publicidad tr:has(.mejor) .m-cv .bar i { background: var(--amber); }
 #publicidad .cifra { color: var(--v-ink); }
 #rubros .card { border-color: #d6e0fb; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
 #rubros .card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -28px rgba(47, 107, 255, .55); }
@@ -271,8 +271,8 @@
 
   /* la fila que se atrasa titila una vez */
   #gerencia .tab.in .alerta .v { animation: alerta 1.2s ease-in-out .9s 2; }
-  /* la que mejor vende, un saltito */
-  #publicidad .tab.in .mejor { animation: salto .6s var(--v-spring) 1.2s 1 both; }
+  /* la que mejor vende, un saltito cada vez que la tabla se mira por costo por venta */
+  #publicidad .tab.in[data-modo="venta"] .v.mejor { animation: salto .6s var(--v-spring) .75s 1 both; }
 }
 @keyframes sube { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes alerta { 0%, 100% { box-shadow: 0 0 0 0 rgba(179, 38, 30, 0); } 50% { box-shadow: 0 0 0 6px rgba(179, 38, 30, .18); } }

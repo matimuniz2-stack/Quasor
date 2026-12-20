@@ -1,22 +1,32 @@
 ---
 // 5 · Publicidad (firma 2, «qué campaña vende»): la tabla de campañas con valores
-// calculados (content/home.ts), grande y sobre un stage, una barra por costo por venta
-// que crece una vez al entrar, la celda que mejor vende en ámbar (el único ámbar de la
-// pantalla: «la que importa») y la cifra grande con la lectura.
+// calculados (content/home.ts), sobre un stage, con un selector para mirarla de las dos
+// formas: por costo por consulta (Google parece la peor) o por costo por venta (Google es
+// la que mejor vende). Al cambiar, las filas se reordenan solas, la columna elegida se
+// prende con su barra y sus etiquetas, la línea de abajo lo dice y Quasor, con la lupa, lo
+// comenta. Cambia solo cada unos segundos hasta que lo tocás. Sin JS o con movimiento
+// reducido queda en «costo por venta», que es la lectura que importa.
 // La plataforma va debajo del nombre de la campaña. Las columnas se van escondiendo
 // según el ancho y siempre quedan las tres que cuentan la historia: campaña, costo por
-// consulta y costo por venta (en el celu, sin la barra).
+// consulta y costo por venta (en el celu, sin las barras).
 import SectionHead from '../SectionHead.astro';
 import Quasor from '../Quasor.astro';
 import { publicidad as p } from '../../content/home';
 import { captionCorta } from '../../lib/caption';
 
 const t = p.tabla;
+const n = (s: string) => (s.startsWith('$') ? Number(s.replace(/\D/g, '')) : null);
+const filas = t.filas.map((f, i) => ({ ...f, i, cc: n(f.costoConsulta)!, cv: n(f.costoVenta) }));
+const maxCc = Math.max(...filas.map((f) => f.cc));
+const minCc = Math.min(...filas.map((f) => f.cc));
+// En el HTML van ordenadas por costo por venta (la lectura de base); las sin ventas, al final.
+const porVenta = [...filas].sort((a, b) => (a.cv ?? Infinity) - (b.cv ?? Infinity) || a.i - b.i);
 // Qué columna es cada una, por posición, como las escribe content/home.ts: campaña,
 // plataforma, inversión, consultas, costo por consulta, ventas y costo por venta.
 // `c-1280`: solo desde 1280 px; `c-1024`: solo desde 1024 px. La plataforma no lleva
 // columna propia: va debajo de la campaña.
-const COL = ['', 'plat', 'c-1280', 'c-1280', '', 'c-1024', 'cpv'];
+const COL = ['', 'plat', 'c-1280', 'c-1280', 'm-cc', 'c-1024', 'm-cv'];
+const modos = p.modos;
 ---
 <section class="sec" id="publicidad" aria-labelledby="publicidad-t">
   <div class="wrap">
@@ -26,10 +36,15 @@ const COL = ['', 'plat', 'c-1280', 'c-1280', '', 'c-1024', 'cpv'];
         {p.text.map((x) => <p>{x}</p>)}
       </SectionHead>
 
-      <figure class="tab stage" data-gesto>
+      <figure class="tab stage" data-gesto data-ads data-modo="venta" data-modos={JSON.stringify(modos)}>
         <div class="panel">
           <figcaption class="head">
             <span class="head-t">Costo por campaña</span>
+            <span class="modo" role="group" aria-label="Ordenar la tabla por">
+              <span class="modo-k" aria-hidden="true">mirá por</span>
+              <button type="button" data-m="consulta" aria-pressed="false">{modos.consulta.label}</button>
+              <button type="button" data-m="venta" aria-pressed="true">{modos.venta.label}</button>
+            </span>
             <span class="ejemplo">{captionCorta(t.caption)}</span>
           </figcaption>
           <div class="scroll" tabindex="0" role="region" aria-label="Costo por campaña, datos de ejemplo">
@@ -38,16 +53,27 @@ const COL = ['', 'plat', 'c-1280', 'c-1280', '', 'c-1024', 'cpv'];
                 <tr>{t.columnas.map((col, i) => i !== 1 && <th class:list={['th', COL[i], { l: i === 0 }]} scope="col">{col}</th>)}</tr>
               </thead>
               <tbody>
-                {t.filas.map((f) => (
-                  <tr>
+                {porVenta.map((f) => (
+                  <tr data-cc={f.cc} data-cv={f.cv ?? ''} data-i={f.i}>
                     <th scope="row" class="l">{f.nombre}<span class="plat-m">{f.plataforma}</span></th>
                     <td class="c-1280">{f.inversion}</td>
                     <td class="c-1280">{f.consultas}</td>
-                    <td>{f.costoConsulta}</td>
+                    <td class="m-cc">
+                      {f.cc === minCc && <span class="tg tg-c bien">la más barata</span>}
+                      {f.cc === maxCc && <span class="tg tg-c mal">la más cara</span>}
+                      <span class="cel">
+                        <span class="bar" aria-hidden="true"><i class:list={{ mal: f.cc === maxCc }} style={`--w:${((f.cc / maxCc) * 100).toFixed(1)}%`}></i></span>
+                        <span class="v">{f.costoConsulta}</span>
+                      </span>
+                    </td>
                     <td class="c-1024">{f.ventas}</td>
-                    <td class="cpv">
-                      <span class="bar" aria-hidden="true"><i style={`--w:${(f.barra * 100).toFixed(1)}%`}></i></span>
-                      <span class:list={['v', { mejor: f.mejor }]}>{f.costoVenta}</span>
+                    <td class="m-cv">
+                      {f.mejor && <span class="tg tg-v mejor-t">la que mejor vende</span>}
+                      {f.cv === null && <span class="tg tg-v nada"><span class="nada-c">{f.consultas} consultas, </span>0 ventas</span>}
+                      <span class="cel">
+                        <span class="bar" aria-hidden="true"><i style={`--w:${(f.barra * 100).toFixed(1)}%`}></i></span>
+                        <span class:list={['v', { mejor: f.mejor }]}>{f.costoVenta}</span>
+                      </span>
                     </td>
                   </tr>
                 ))}
@@ -57,19 +83,20 @@ const COL = ['', 'plat', 'c-1280', 'c-1280', '', 'c-1024', 'cpv'];
                   <th scope="row" class="l">Total</th>
                   <td class="c-1280">{t.total.inversion}</td>
                   <td class="c-1280">{t.total.consultas}</td>
-                  <td>{t.total.costoConsulta}</td>
+                  <td class="m-cc"><span class="v">{t.total.costoConsulta}</span></td>
                   <td class="c-1024">{t.total.ventas}</td>
-                  <td class="cpv"><span class="v">{t.total.costoVenta}</span></td>
+                  <td class="m-cv"><span class="v">{t.total.costoVenta}</span></td>
                 </tr>
               </tfoot>
             </table>
           </div>
+          <p class="veredicto"><span class="pul" aria-hidden="true"></span><span class="ve">{modos.venta.texto}</span></p>
         </div>
       </figure>
 
       <div class="lectura">
         <p class="big"><span class="cifra">{p.cifra}</span><span class="body">{p.cifraTexto}</span></p>
-        <Quasor pose="lupa" size={150} bubble="Esta vende más barato." side="top" class="qz-lupa" />
+        <Quasor pose="lupa" size={150} bubble={modos.venta.dice} side="top" class="qz-lupa" />
         <div class="txt">
           <p class="body">{p.lectura}</p>
           <a class="link-arrow" href={p.link.href}><span>{p.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
@@ -79,27 +106,145 @@ const COL = ['', 'plat', 'c-1280', 'c-1280', '', 'c-1024', 'cpv'];
   </div>
 </section>
 
+<script>
+  type Modo = 'consulta' | 'venta';
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-ads]').forEach((root) => {
+    const modos = JSON.parse(root.dataset.modos || '{}') as Record<Modo, { texto: string; dice: string }>;
+    const tbody = root.querySelector('tbody')!;
+    const rows = Array.from(tbody.querySelectorAll<HTMLElement>('tr')).map((el) => ({
+      el, i: Number(el.dataset.i), cc: Number(el.dataset.cc), cv: el.dataset.cv ? Number(el.dataset.cv) : Infinity,
+    }));
+    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-m]'));
+    const ve = root.querySelector<HTMLElement>('.veredicto')!;
+    const sec = root.closest('section')!;
+    const bub = sec.querySelector<HTMLElement>('.qz-lupa .qz-b');
+    const restart = (el: Element, cls: string) => { el.classList.remove(cls); void (el as HTMLElement).offsetWidth; el.classList.add(cls); };
+
+    function say(text: string) {
+      if (!bub) return;
+      const s = document.createElement('span');
+      s.className = 'qz-bt';
+      s.textContent = text;
+      bub.style.setProperty('--n', String(text.length));
+      bub.querySelector('.qz-bt')?.replaceWith(s);
+      restart(bub, 'qz-dice');
+    }
+    function set(m: Modo, anim: boolean) {
+      if (root.dataset.modo === m) return;
+      root.dataset.modo = m;
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+      // reordena: la más barata arriba; las sin ventas, al final
+      const key = (r: (typeof rows)[number]) => (m === 'venta' ? r.cv : r.cc);
+      const sorted = [...rows].sort((a, b) => key(a) - key(b) || a.i - b.i);
+      const before = new Map(rows.map((r) => [r.el, r.el.getBoundingClientRect().top]));
+      sorted.forEach((r) => tbody.appendChild(r.el));
+      if (anim && !REDUCED) {
+        sorted.forEach((r) => {
+          const dy = before.get(r.el)! - r.el.getBoundingClientRect().top;
+          if (Math.abs(dy) > 1) r.el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.3, .7, .25, 1)' });
+        });
+      }
+      const s = document.createElement('span');
+      s.className = 've';
+      s.textContent = modos[m].texto;
+      ve.querySelector('.ve')?.replaceWith(s);
+      if (anim) { restart(ve, 'cambia'); say(modos[m].dice); }
+    }
+
+    // a mano: se queda donde lo dejaste
+    let auto = !REDUCED, timer = 0;
+    btns.forEach((b) => b.addEventListener('click', () => { auto = false; clearTimeout(timer); set(b.dataset.m as Modo, true); }));
+    if (REDUCED) return;
+
+    // solo: arranca por costo por consulta y da vuelta la tabla, una y otra vez, mientras se ve
+    set('consulta', false);
+    say(modos.consulta.dice);
+    let vis = false;
+    const loop = () => {
+      if (!auto) return;
+      if (!vis || document.hidden) { timer = 0; return; }
+      const next: Modo = root.dataset.modo === 'consulta' ? 'venta' : 'consulta';
+      set(next, true);
+      timer = window.setTimeout(loop, next === 'venta' ? 6000 : 3600);
+    };
+    new IntersectionObserver((es) => {
+      vis = es[0].isIntersecting;
+      if (vis && auto && !timer) timer = window.setTimeout(loop, 2600);
+    }, { threshold: 0.45 }).observe(root);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && vis && auto && !timer) timer = window.setTimeout(loop, 1200); });
+  });
+</script>
+
 <style>
   .tab { margin: 48px 0 0; min-width: 0; padding: 40px 48px; }
+  .panel { position: relative; }
   .head {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
-    padding: 16px 20px 14px; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap;
+    padding: 12px 20px; border-bottom: 1px solid var(--line);
   }
   .head-t { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .modo { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border-radius: 999px; background: var(--bg-2); margin-left: auto; }
+  .modo-k { font: 500 11px/1 var(--mono); color: var(--ink-3); padding: 0 8px 0 10px; }
+  .modo button {
+    font: 600 13px/1 var(--sans); letter-spacing: -0.01em; color: var(--ink-2); background: transparent; border: 0; cursor: pointer;
+    padding: 8px 12px; border-radius: 999px; transition: background-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .modo button:hover { color: var(--ink); }
+  .modo button[aria-pressed="true"] { background: var(--white); color: var(--ink); box-shadow: 0 1px 2px rgba(20, 23, 28, .12), 0 0 0 1px var(--line); }
+  .modo button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
   table { width: 100%; border-collapse: collapse; }
-  th, td { padding: 16px 20px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-size: 16px; }
-  thead th { background: var(--bg); padding-top: 13px; padding-bottom: 11px; font-size: 11px; }
+  th, td { padding: 14px 20px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-size: 16px; vertical-align: middle; }
+  thead th { background: var(--bg); padding-top: 13px; padding-bottom: 11px; font-size: 11px; transition: color .4s var(--ease), background-color .4s var(--ease); }
   .l { text-align: left; }
   tbody th { font-weight: 500; line-height: 1.3; }
+  /* mismo alto en los dos modos: la etiqueta de arriba del valor no mueve la fila */
+  tbody th { height: 81px; }
   td { color: var(--ink-2); }
+  tbody tr { position: relative; background: var(--white); }
   .plat-m { display: block; margin-top: 4px; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--ink-3); }
-  .cpv .bar { display: inline-block; vertical-align: middle; width: 120px; height: 6px; margin-right: 16px; background: var(--bg-2); border-radius: 3px; overflow: hidden; }
-  .cpv .bar i { display: block; height: 100%; width: var(--w); background: var(--line-2); border-radius: 3px; transform-origin: left; }
+
+  .cel { display: inline-flex; align-items: center; justify-content: flex-end; }
+  .bar { display: inline-block; vertical-align: middle; width: 110px; height: 6px; margin-right: 14px; background: var(--bg-2); border-radius: 3px; overflow: hidden; transition: opacity .4s var(--ease), width .5s var(--ease), margin .5s var(--ease); }
+  .bar i { display: block; height: 100%; width: var(--w); background: var(--line-2); border-radius: 3px; transform-origin: left; }
   :global(html.js) .tab:not(:global(.in)) .bar i { transform: scaleX(0); }
   .tab:global(.in) .bar i { transition: transform 1s var(--ease) .15s; }
-  .v { display: inline-block; min-width: 90px; }
-  .v.mejor { padding: 3px 8px; margin: -3px -8px -3px 0; border-radius: 6px; background: #fdf0dc; color: var(--amber-text); font-weight: 600; min-width: 0; }
-  tfoot th, tfoot td { font-weight: 600; color: var(--ink); border-bottom: 0; }
+  .v { display: inline-block; min-width: 82px; transition: color .4s var(--ease); }
+  .v.mejor { padding: 3px 8px; margin: -3px -8px -3px 0; border-radius: 6px; min-width: 0; }
+  tfoot th, tfoot td { font-weight: 600; color: var(--ink); border-bottom: 0; background: var(--white); }
+
+  /* la columna que se está mirando se prende; la otra se apaga */
+  .tg { display: none; width: fit-content; margin: 0 0 6px auto; font: 600 10px/1 var(--mono); padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
+  .tg.bien { background: #e3f6ee; color: #0b7a4b; }
+  .tg.mal { background: #fbeaea; color: var(--neg); }
+  .tg.mejor-t { background: var(--amber); color: var(--ink); }
+  .tg.nada { background: var(--bg-2); color: var(--ink-3); }
+  .tab[data-modo="consulta"] .tg-c, .tab[data-modo="venta"] .tg-v { display: block; }
+  .tab[data-modo="consulta"] .m-cv .bar, .tab[data-modo="venta"] .m-cc .bar { width: 0; margin-right: 0; opacity: 0; }
+  .tab[data-modo="consulta"] th.m-cc, .tab[data-modo="venta"] th.m-cv { color: var(--ink); background: #fff7ea; }
+  .tab[data-modo="consulta"] td.m-cc .v, .tab[data-modo="venta"] td.m-cv .v { color: var(--ink); font-weight: 600; }
+  .tab[data-modo="consulta"] td.m-cv .v, .tab[data-modo="venta"] td.m-cc .v { color: var(--ink-3); }
+  .tab[data-modo="consulta"] .v.mejor { background: transparent; color: var(--ink-3); font-weight: 400; }
+  .tab[data-modo="venta"] .v.mejor { background: #fdf0dc; color: var(--amber-text); }
+  .bar i.mal { background: var(--neg) !important; }
+
+  /* la lectura de la tabla, en una línea */
+  .veredicto {
+    display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 20px; border-top: 1px solid var(--line);
+    background: var(--bg); border-radius: 0 0 var(--r-panel) var(--r-panel); font-size: 14.5px; font-weight: 500; color: var(--ink); min-height: 46px;
+  }
+  .pul { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+  .ve { display: inline-block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pul { animation: adpul 1.6s ease-out infinite; }
+    .veredicto:global(.cambia) .ve { animation: adve .5s var(--ease); }
+    .tg { animation: adtg .45s var(--v-spring, var(--ease)); }
+  }
+  @keyframes adpul { 0% { box-shadow: 0 0 0 0 rgba(255, 145, 0, .55); } 100% { box-shadow: 0 0 0 9px rgba(255, 145, 0, 0); } }
+  @keyframes adve { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes adtg { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
 
   .lectura { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; margin-top: 48px; align-items: start; }
   .big { grid-column: 1 / span 5; margin: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -112,17 +257,25 @@ const COL = ['', 'plat', 'c-1280', 'c-1280', '', 'c-1024', 'cpv'];
   }
   @media (max-width: 1023px) {
     .tab { padding: 28px; }
-    .c-1024, .cpv .bar { display: none; }
+    .c-1024, .bar { display: none; }
     .v { min-width: 0; }
     .big, .txt { grid-column: 1 / -1; }
-    th, td { padding: 15px 16px; }
+    th, td { padding: 14px 16px; }
     tbody th { white-space: normal; }
   }
   @media (max-width: 767px) {
     .tab { margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); padding: 16px 12px; border-radius: 0; }
-    .head { padding: 12px 14px 10px; }
+    .head { padding: 10px 12px; }
     .head-t { font-size: 15px; }
-    th, td { padding: 13px 12px; font-size: 15px; }
+    .modo { margin-left: 0; width: 100%; }
+    .modo-k { display: none; }
+    .modo button { flex: 1; font-size: 12.5px; padding: 8px 6px; }
+    .head-t { order: -2; }
+    .ejemplo { order: -1; margin-left: auto; }
+    th, td { padding: 12px 10px; font-size: 14.5px; }
     thead th { white-space: normal; vertical-align: bottom; line-height: 1.35; }
+    .tg { font-size: 9.5px; padding: 3px 6px; }
+    .nada-c { display: none; }
+    .veredicto { font-size: 13px; padding: 10px 12px; }
   }
 </style>

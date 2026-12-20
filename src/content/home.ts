@@ -284,6 +284,19 @@ export const publicidad = {
   cifraTexto: `cuesta cada venta de ${mejor.plataforma.replace(' Ads', '')}, la campaña con la consulta más cara.`,
   lectura: `La consulta de Google cuesta el doble que la de Meta: ${pesos(mejor.costoConsulta)} contra ${pesos(meta0.costoConsulta)}. Mirando solo ese número, cortarías la campaña que mejor vende.`,
   link: { href: '/medir-publicidad', label: 'Cómo se mide la publicidad' },
+  // Las dos formas de mirar la misma tabla: el selector de arriba la reordena.
+  modos: {
+    consulta: {
+      label: 'Costo por consulta',
+      texto: `Por costo por consulta, ${mejor.plataforma.replace(' Ads', '')} parece la peor: ${pesos(mejor.costoConsulta)} contra ${pesos(meta0.costoConsulta)}.`,
+      dice: `Así cortarías ${mejor.plataforma.replace(' Ads', '')}…`,
+    },
+    venta: {
+      label: 'Costo por venta',
+      texto: `Por costo por venta, ${mejor.plataforma.replace(' Ads', '')} es la que mejor vende: ${pesos(mejor.costoVenta!)} cada venta.`,
+      dice: 'Esta vende más barato.',
+    },
+  },
 };
 
 /* --------------------------------------------------------- 6 · para tu rubro */
