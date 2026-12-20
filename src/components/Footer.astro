@@ -2,9 +2,10 @@
 // El pie: todas las páginas de la V1 (aunque alguna todavía no exista), servicios,
 // contacto y los legales. Los links salen de src/site.js. Las tres legales en inglés
 // se juntan en un solo «English» (la política en inglés enlaza las otras dos): en el
-// celu el pie ocupaba pantalla y media.
+// celu el pie ocupaba pantalla y media. Quasor saluda parado sobre la línea de abajo.
 import { CONTACT, FOOTER_COLUMNS, legalLinks } from '../site.js';
 import Wordmark from './Wordmark.astro';
+import Quasor from './Quasor.astro';
 
 type FooterLink = { href: string; label: string; external?: boolean; ingresar?: boolean; lang?: string };
 
@@ -40,6 +41,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="bar">
+      <Quasor pose="saludando" size={92} bubble="¡Nos vemos!" side="left" class="qz-chau" />
       <Wordmark href="/" label="Quasor, ir al inicio" />
       <p class="meta">{CONTACT.city} · © {year}</p>
     </div>
@@ -59,8 +61,9 @@ const year = new Date().getFullYear();
   .col a:hover, .col a[aria-current='page'] { color: var(--ink); }
   .bar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px;
-    margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line);
+    margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); position: relative;
   }
+  .bar :global(.qz-chau) { position: absolute; right: 12px; top: 1px; transform: translateY(-100%); margin: 0; }
   .bar .meta { margin: 0; }
 
   @media (max-width: 1023px) {
@@ -70,6 +73,7 @@ const year = new Date().getFullYear();
     .foot { padding-top: 40px; }
     .cols { grid-template-columns: 1fr 1fr; }
     .col a { min-height: 44px; }
-    .bar { margin-top: 32px; }
+    .bar { margin-top: 96px; }
+    .bar :global(.qz-chau) { right: 4px; }
   }
 </style>
