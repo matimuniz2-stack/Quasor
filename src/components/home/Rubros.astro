@@ -1,26 +1,57 @@
 ---
-// 6 · Para tu rubro: dos tarjetas de texto que llevan a /inmobiliarias y
-// /concesionarias, y abajo la franja de Quasor IA con la tarjeta de confirmación
-// (quieta, datos de ejemplo).
+// 6 · Para tu rubro: dos tarjetas que llevan a /inmobiliarias y /concesionarias, cada una
+// con una pantalla chica de lo que más la distingue (el informe para el propietario y el
+// aviso de que el cliente abrió el presupuesto, con los mismos datos de ejemplo que esas
+// páginas). Abajo, Quasor IA: el chat cuenta dos ejemplos en vivo, uno de inmobiliaria
+// (un cambio de etapa que se guarda recién al tocar Confirmar) y uno de concesionaria
+// (una lista filtrada que se abre en Leads). Sin JS o con movimiento reducido queda quieto
+// en el primero.
 import SectionHead from '../SectionHead.astro';
 import Quasor from '../Quasor.astro';
 import { rubros as r } from '../../content/home';
+import { informe } from '../../content/inmobiliarias';
+import { presupuesto } from '../../content/concesionarias';
 const ia = r.ia;
+const h = informe.hoja;
+const av = presupuesto.aviso;
+const [inmo, conce] = r.tarjetas;
 ---
 <section class="sec" id="rubros" aria-labelledby="rubros-t">
   <div class="wrap">
     <div class="sec-in">
       <SectionHead title={r.title} id="rubros-t" />
 
-      <div class="cards">
-        {r.tarjetas.map((t) => (
-          <article class="card">
-            <p class="meta">{t.rubro.toLowerCase()}</p>
-            <h3 class="h3 ct">{t.title}</h3>
-            <p class="body">{t.text}</p>
-            <a class="link-arrow" href={t.link.href}><span>{t.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
-          </article>
-        ))}
+      <div class="cards" data-gesto>
+        <article class="card c-inmo">
+          <p class="meta">{inmo.rubro.toLowerCase()}</p>
+          <h3 class="h3 ct">{inmo.title}</h3>
+          <p class="body">{inmo.text}</p>
+          <div class="mini hoja" aria-hidden="true">
+            <p class="hj-h"><span>{h.encabezado}</span><span class="hj-ab">abierto {h.aperturas} veces</span></p>
+            <p class="hj-p">{h.propiedad}</p>
+            <div class="hj-k">
+              {h.kpis.map((k) => <p><b>{k.valor}</b><span>{k.label.toLowerCase()}</span><em>{k.cambio.split(' ')[0]}</em></p>)}
+            </div>
+            <ul class="hj-f">
+              {h.fuentes.map((f, i) => <li style={`--w:${f.ancho.toFixed(3)};--i:${i}`}><span>{f.fuente}</span><i></i><b>{f.n}</b></li>)}
+            </ul>
+          </div>
+          <a class="link-arrow" href={inmo.link.href}><span>{inmo.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card c-conce">
+          <p class="meta">{conce.rubro.toLowerCase()}</p>
+          <h3 class="h3 ct">{conce.title}</h3>
+          <p class="body">{conce.text}</p>
+          <div class="mini noti-w" aria-hidden="true">
+            <div class="noti">
+              <span class="n-ic"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 15a1 1 0 0 0 .9 1.5h13.4a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6Zm-2 15a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="n-tx"><span class="n-top"><b>{av.app}</b><span>{av.cuando}</span></span><span class="n-t">{av.titulo}</span><span class="n-c">{av.cuerpo}</span></span>
+            </div>
+            <p class="formas"><span>Contado</span><span>Plan de ahorro</span><span>Leasing</span></p>
+          </div>
+          <a class="link-arrow" href={conce.link.href}><span>{conce.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
+        </article>
       </div>
 
       <div class="ia">
@@ -30,26 +61,79 @@ const ia = r.ia;
           {ia.text.map((x) => <p class="body">{x}</p>)}
           <Quasor pose="celular" size={120} class="qz-ia" />
         </div>
-        <figure class="ia-fig">
+        <figure class="ia-fig" data-chat>
           <div class="stage chat">
-            <p class="msg yo"><span class="meta who">vos</span><span class="bubble">{ia.pedido}</span></p>
-            <div class="msg bot">
-              <span class="meta who">quasor ia</span>
-              <p class="bot-t">{ia.respuesta}</p>
-              <div class="propuesta">
-                <p class="p-t">{ia.tarjeta.titulo}</p>
-                <p class="p-s">{ia.tarjeta.sujeto}</p>
-                <p class="p-st"><span>{ia.tarjeta.desde}</span><span class="arr" aria-hidden="true">→</span><span class="to">{ia.tarjeta.hasta}</span></p>
-                <p class="p-b"><span class="b b-ghost">Cancelar</span><span class="b b-ok">Confirmar</span></p>
+            <div class="conv" data-c="0">
+              <p class="msg yo"><span class="meta who">vos</span><span class="bubble">{ia.pedido}</span></p>
+              <p class="pens" aria-hidden="true"><i></i><i></i><i></i></p>
+              <div class="msg bot">
+                <span class="meta who">quasor ia</span>
+                <p class="bot-t">{ia.respuesta}</p>
+                <div class="propuesta">
+                  <p class="p-t">{ia.tarjeta.titulo}</p>
+                  <p class="p-s">{ia.tarjeta.sujeto}</p>
+                  <p class="p-st"><span>{ia.tarjeta.desde}</span><span class="arr" aria-hidden="true">→</span><span class="to">{ia.tarjeta.hasta}</span></p>
+                  <p class="p-b"><span class="b b-ghost">Cancelar</span><span class="b b-ok">Confirmar</span></p>
+                  <p class="p-ok" aria-hidden="true"><span class="tick">✓</span>{ia.listo}</p>
+                </div>
+              </div>
+            </div>
+            <div class="conv" data-c="1" aria-hidden="true">
+              <p class="msg yo"><span class="meta who">vos</span><span class="bubble">{ia.auto.pedido}</span></p>
+              <p class="pens"><i></i><i></i><i></i></p>
+              <div class="msg bot">
+                <span class="meta who">quasor ia</span>
+                <p class="bot-t">{ia.auto.respuesta}</p>
+                <div class="propuesta">
+                  <ul class="l-l">
+                    {ia.auto.lista.map((x) => <li><span class="l-n">{x.nombre}</span><span class="l-c">{x.canal}</span><span class="l-h">{x.hace}</span></li>)}
+                  </ul>
+                  <p class="p-b"><span class="b b-ok b-abre">{ia.auto.boton} <span aria-hidden="true">→</span></span></p>
+                </div>
               </div>
             </div>
           </div>
-          <figcaption class="ejemplo">inmobiliaria · datos de ejemplo</figcaption>
+          <figcaption class="ejemplo"><span class="rub-c">inmobiliaria</span> · datos de ejemplo</figcaption>
         </figure>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-chat]').forEach((fig) => {
+    if (REDUCED) return;
+    const convs = Array.from(fig.querySelectorAll<HTMLElement>('.conv'));
+    const rub = fig.querySelector<HTMLElement>('.rub-c')!;
+    const RUB = ['inmobiliaria', 'concesionaria'];
+    fig.classList.add('vivo');
+    let c = 0, vis = false, timers: number[] = [], corriendo = false;
+    const at = (ms: number, fn: () => void) => { timers.push(window.setTimeout(fn, ms)); };
+
+    function jugar() {
+      corriendo = true;
+      convs.forEach((v, k) => { v.className = 'conv'; v.toggleAttribute('aria-hidden', k !== c); });
+      const v = convs[c];
+      rub.textContent = RUB[c];
+      v.classList.add('ve');
+      at(150, () => v.classList.add('s1'));       // tu pregunta
+      at(900, () => v.classList.add('s2'));       // pensando
+      at(2000, () => v.classList.add('s3'));      // la respuesta
+      at(3400, () => v.classList.add('s4'));      // confirmar / abrir
+      at(4100, () => v.classList.add('s5'));      // listo
+      at(7600, () => {
+        v.classList.add('sale');
+        at(450, () => { c = (c + 1) % convs.length; if (vis && !document.hidden) jugar(); else corriendo = false; });
+      });
+    }
+    new IntersectionObserver((es) => {
+      vis = es[0].isIntersecting;
+      if (vis && !corriendo) jugar();
+    }, { threshold: 0.35 }).observe(fig);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && vis && !corriendo) jugar(); });
+  });
+</script>
 
 <style>
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
@@ -62,6 +146,35 @@ const ia = r.ia;
   .card .body { margin-top: 10px; }
   .card .link-arrow { margin-top: auto; padding-top: 14px; align-self: flex-start; }
 
+  /* las pantallas chicas de cada tarjeta */
+  .mini { margin: 18px 0 4px; border-radius: 12px; padding: 14px 16px; }
+  .mini p { margin: 0; }
+  .hoja { background: #f2fbfb; border: 1px solid #cfeeee; }
+  .hj-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .hj-ab { font: 500 11px/1 var(--mono); color: #006f6f; }
+  .hj-p { margin-top: 3px !important; font-size: 13px; color: var(--ink-2); }
+  .hj-k { display: flex; gap: 22px; margin-top: 10px; }
+  .hj-k p { display: flex; align-items: baseline; gap: 6px; }
+  .hj-k b { font-size: 22px; letter-spacing: -0.02em; color: var(--ink); }
+  .hj-k span { font-size: 12.5px; color: var(--ink-2); }
+  .hj-k em { font: 600 11px/1 var(--mono); font-style: normal; color: #0b7a4b; background: #e3f6ee; padding: 3px 6px; border-radius: 999px; }
+  .hj-f { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 5px; }
+  .hj-f li { display: grid; grid-template-columns: 82px 1fr 18px; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-2); }
+  .hj-f i { display: block; height: 6px; border-radius: 3px; background: var(--v-teal, #00a3a3); width: calc(var(--w) * 100%); transform-origin: left; }
+  .hj-f b { font: 600 11.5px/1 var(--mono); color: var(--ink); text-align: right; }
+
+  .noti-w { background: #f1f5ff; border: 1px solid #d6e0fb; }
+  .noti { display: flex; gap: 11px; align-items: flex-start; padding: 11px 12px; border-radius: 12px; background: var(--white); box-shadow: 0 10px 24px -16px rgba(31, 79, 209, .45); }
+  .n-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: #fff; flex-shrink: 0; }
+  .n-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .n-top { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--ink-3); }
+  .n-top b { color: var(--ink); font-weight: 600; }
+  .n-t { font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .n-c { font-size: 12.5px; color: var(--ink-2); }
+  .formas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px !important; }
+  .formas span { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--white); border: 1px solid #c9d6fb; color: #1f4fd1; }
+
+  /* Quasor IA */
   .ia { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; margin-top: 72px; align-items: center; }
   .ia-copy { grid-column: 1 / span 5; }
   .ia-copy .meta { margin: 0; }
@@ -71,24 +184,69 @@ const ia = r.ia;
   .ia-fig { grid-column: 7 / span 6; margin: 0; }
   .ia-fig .ejemplo { display: block; margin-top: 10px; text-align: right; }
 
-  .chat { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .chat { padding: 24px; position: relative; display: grid; }
+  .conv { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 16px; }
   .msg { margin: 0; display: flex; flex-direction: column; gap: 6px; }
   .who { font-size: 12px; }
   .yo { align-items: flex-end; }
-  .bubble { background: var(--ink); color: var(--white); padding: 10px 14px; border-radius: 12px 12px 4px 12px; font-size: 15px; max-width: 34ch; }
+  .bubble { background: var(--ink); color: var(--white); padding: 10px 14px; border-radius: 12px 12px 4px 12px; font-size: 15px; max-width: 48ch; }
   .bot-t { margin: 0; font-size: 15px; color: var(--ink); }
   .propuesta { margin-top: 4px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 14px 16px; }
   .propuesta p { margin: 0; }
   .p-t { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
   .p-s { margin-top: 2px !important; font-size: 14px; color: var(--ink-2); }
   .p-st { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px !important; font-size: 14px; }
-  .p-st span:not(.arr) { padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
+  .p-st span:not(.arr) { padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); transition: all .4s var(--ease); }
   .p-st .to { border-color: var(--ink) !important; color: var(--ink) !important; }
   .p-st .arr { color: var(--ink-3); }
   .p-b { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px !important; }
-  .b { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: var(--r-btn); font-size: 14px; font-weight: 500; }
+  .b { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: var(--r-btn); font-size: 14px; font-weight: 500; transition: transform .2s var(--ease), box-shadow .3s var(--ease), background-color .3s var(--ease); }
   .b-ghost { border: 1px solid var(--line-2); color: var(--ink-2); }
   .b-ok { background: var(--ink); color: var(--white); }
+  .p-ok { display: none; align-items: center; gap: 8px; margin-top: 12px !important; font-size: 14px; font-weight: 600; color: #0b7a4b; }
+  .tick { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #12b76a; color: #fff; font-size: 12px; }
+  .l-l { list-style: none; margin: 0; padding: 0; }
+  .l-l li { display: flex; align-items: center; gap: 10px; padding: 7px 6px; margin: 0 -6px; border-bottom: 1px solid var(--line); border-radius: 6px; transition: background-color .4s var(--ease); }
+  .l-l li:first-child { padding-top: 2px; }
+  .l-l li:last-child { border-bottom: 0; }
+  .l-n { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .l-c { font-size: 12.5px; color: var(--ink-2); margin-right: auto; }
+  .l-h { font: 500 11.5px/1 var(--mono); color: var(--neg); background: #fbeaea; padding: 4px 7px; border-radius: 999px; }
+  .pens { display: none; margin: 0; gap: 4px; padding: 10px 12px; width: fit-content; border-radius: 12px 12px 12px 4px; background: var(--white); border: 1px solid var(--line); }
+  .pens i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
+
+  /* sin JS: el primer ejemplo, quieto. Con JS: el segundo existe para la animación */
+  .conv[data-c="1"] { visibility: hidden; }
+  .vivo .conv { visibility: hidden; opacity: 0; transition: opacity .45s var(--ease); }
+  .vivo .conv:global(.ve) { visibility: visible; opacity: 1; }
+  .vivo .conv:global(.sale) { opacity: 0; }
+  .vivo .conv .yo, .vivo .conv .bot, .vivo .conv .propuesta { opacity: 0; transform: translateY(10px); transition: opacity .45s var(--ease), transform .55s var(--v-spring, var(--ease)); }
+  .vivo .conv:global(.s1) .yo { opacity: 1; transform: none; }
+  .vivo .conv:global(.s2) .pens { display: flex; }
+  .vivo .conv:global(.s3) .pens { display: none; }
+  .vivo .conv:global(.s3) .bot { opacity: 1; transform: none; }
+  .vivo .conv:global(.s3) .propuesta { opacity: 1; transform: none; transition-delay: .25s; }
+  .vivo .conv:global(.s4) .b-ok { transform: scale(.94); box-shadow: 0 0 0 4px rgba(255, 145, 0, .35); }
+  .vivo .conv:global(.s5) .b-ok { transform: none; box-shadow: none; }
+  .vivo .conv[data-c="0"]:global(.s5) .p-b { display: none; }
+  .vivo .conv[data-c="0"]:global(.s5) .p-ok { display: flex; animation: rbok .5s var(--v-spring, var(--ease)); }
+  .vivo .conv[data-c="0"]:global(.s5) .p-st span:not(.arr):not(.to) { opacity: .45; text-decoration: line-through; }
+  .vivo .conv[data-c="0"]:global(.s5) .p-st .to { background: #e3f6ee; border-color: #12b76a !important; color: #0b7a4b !important; }
+  .vivo .conv[data-c="1"]:global(.s5) .l-l li { background: #fff7ea; }
+  .pens i { animation: rbpens 1s ease-in-out infinite; }
+  .pens i:nth-child(2) { animation-delay: .15s; }
+  .pens i:nth-child(3) { animation-delay: .3s; }
+  @keyframes rbpens { 0%, 100% { opacity: .3; transform: none; } 50% { opacity: 1; transform: translateY(-3px); } }
+  @keyframes rbok { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .cards:not(:global(.in)) .hj-f i { transform: scaleX(0); }
+    .cards:global(.in) .hj-f i { transition: transform .9s cubic-bezier(.3, .7, .25, 1) calc(.4s + var(--i) * 90ms); }
+    :global(html.js) .cards:not(:global(.in)) .noti { opacity: 0; transform: translateY(-10px) scale(.97); }
+    .cards:global(.in) .noti { transition: opacity .5s var(--ease) .6s, transform .6s var(--v-spring, var(--ease)) .6s; }
+    .cards:global(.in) .n-ic svg { animation: rbcamp 1s ease-in-out 1.3s 2; transform-origin: 50% 15%; }
+  }
+  @keyframes rbcamp { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(14deg); } 40% { transform: rotate(-12deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }
 
   @media (max-width: 1023px) {
     .ia-copy, .ia-fig { grid-column: 1 / -1; }
@@ -96,7 +254,10 @@ const ia = r.ia;
   @media (max-width: 767px) {
     .cards { grid-template-columns: 1fr; }
     .card { padding: 20px 18px 14px; }
+    .mini { padding: 12px; }
     .ia { margin-top: 56px; }
     .chat { padding: 16px; }
+    .l-c { display: none; }
+    .l-n { margin-right: auto; }
   }
 </style>

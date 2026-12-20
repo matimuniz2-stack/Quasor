@@ -334,6 +334,18 @@ export const rubros = {
       desde: 'Visita agendada',
       hasta: 'Visitó la propiedad',
     },
+    listo: 'Listo: Carla B. está en Visitó la propiedad.',
+    // El segundo ejemplo del chat, de concesionaria: Quasor IA abre una lista filtrada.
+    auto: {
+      pedido: '¿Qué consultas del Cronos siguen sin contactar?',
+      respuesta: 'Son 3. Te las dejo filtradas en Leads.',
+      lista: [
+        { nombre: 'Valeria P.', canal: 'Meta Ads', hace: 'hace 12 min' },
+        { nombre: 'Jorge M.', canal: 'Mercado Libre', hace: 'hace 40 min' },
+        { nombre: 'Ana S.', canal: 'Tu web', hace: 'hace 1 h' },
+      ],
+      boton: 'Abrir en Leads',
+    },
   },
 };
 
