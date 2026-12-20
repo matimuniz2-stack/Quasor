@@ -92,7 +92,7 @@ const iniciales = (n: string) => n.split(/\s+/).map((p) => p[0]).join('').replac
       anim.onfinish = () => {
         n[quien]++;
         hasta.querySelector('.ct')!.textContent = String(n[quien]);
-        hasta.classList.remove('llega');
+        ven.forEach((v) => v.classList.remove('llega'));
         void hasta.offsetWidth;
         hasta.classList.add('llega');
         ult.textContent = `${c.nombre} → ${hasta.querySelector('.nm')!.firstChild!.textContent}`;
