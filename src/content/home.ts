@@ -386,17 +386,23 @@ export const precio = {
   label: '',
   title: 'Un abono por mes,',
   soft: 'según el tamaño de tu equipo.',
+  // `id` elige la pantalla chica de cada tarjeta en Pricing.astro.
   renglones: [
-    { b: 'Sin permanencia.', t: 'El contrato es mensual.' },
-    { b: 'La puesta en marcha la hacemos nosotros.', t: 'Conectamos tus canales y capacitamos a tu equipo en 1 o 2 semanas.' },
-    { b: 'Tus datos son tuyos.', t: 'Consultas, propiedades o autos, tareas y ventas se exportan en CSV cuando quieras.' },
-    { b: 'El número te lo pasamos en la demo.', t: 'Depende de cuántos vendedores usan Quasor.' },
+    { id: 'mes', b: 'Sin permanencia.', t: 'El contrato es mensual.' },
+    { id: 'puesta', b: 'La puesta en marcha la hacemos nosotros.', t: 'Conectamos tus canales y capacitamos a tu equipo en 1 o 2 semanas.' },
+    { id: 'datos', b: 'Tus datos son tuyos.', t: 'Consultas, propiedades o autos, tareas y ventas se exportan en CSV cuando quieras.' },
+    { id: 'numero', b: 'El número te lo pasamos en la demo.', t: 'Depende de cuántos vendedores usan Quasor.' },
   ],
+  // Lo que hacemos en la puesta en marcha (las mismas palabras que la pregunta «¿Cuánto tarda?»).
+  puesta: ['Conectamos Meta, Google, Mercado Libre y Tokko', 'Cargamos tus propiedades o tu stock', 'Armamos el reparto', 'Capacitamos a tus vendedores'],
+  archivos: ['consultas.csv', 'ventas.csv', 'tareas.csv'],
   nota: 'No hay prueba gratis: hay una demo, y la demo no cuesta nada.',
 };
 
-export const preguntas: { label: string; items: FaqItem[] } = {
+export const preguntas: { label: string; cortas: string[]; items: FaqItem[] } = {
   label: 'Preguntas',
+  // Lo que dice Quasor cuando se abre cada pregunta, en el mismo orden que `items`.
+  cortas: ['Depende de tu equipo.', 'Meta, al instante.', 'Lo mandás vos.', '1 o 2 semanas.', 'Son tuyos.', 'Se instala como app.'],
   items: [
     {
       q: '¿Cuánto cuesta?',

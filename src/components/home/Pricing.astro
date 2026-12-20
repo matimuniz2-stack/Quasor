@@ -1,10 +1,21 @@
 ---
 // 8 · Cómo se cobra (sin monto) + Preguntas (con su FAQPage, mismo texto).
+// Cómo se cobra: 4 tarjetas, cada una con una pantalla chica que la muestra (los meses
+// sueltos, la puesta en marcha que se va tildando, los CSV que se bajan y el equipo de
+// vendedores del que depende el número), y al lado la nota y «Pedí una demo».
+// Preguntas: el titular y Quasor a la izquierda (contesta corto la pregunta que abrís) y
+// la lista a la derecha, numerada, que se abre suave donde el navegador lo permite.
 import SectionHead from '../SectionHead.astro';
 import Quasor from '../Quasor.astro';
 import Faq from '../Faq.astro';
 import DemoButton from '../DemoButton.astro';
 import { precio as p, preguntas } from '../../content/home';
+
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun'];
+const EQUIPO = [
+  { ini: 'LF', c: '#2F6BFF' }, { ini: 'MR', c: '#12B76A' }, { ini: 'SV', c: '#FF5A5F' },
+  { ini: 'DT', c: '#00A3A3' }, { ini: 'PG', c: '#14171C' }, { ini: 'JM', c: '#7A5AF8' },
+];
 ---
 <section class="sec" id="precio" aria-labelledby="precio-t">
   <div class="wrap">
@@ -13,9 +24,25 @@ import { precio as p, preguntas } from '../../content/home';
       <Quasor pose="mate" size={116} bubble="Sin permanencia." side="left" class="qz-stand" />
       <SectionHead title={p.title} soft={p.soft} id="precio-t" />
       <div class="grid">
-        <ul class="renglones">
+        <ul class="renglones" data-gesto>
           {p.renglones.map((r) => (
-            <li><p class="h3">{r.b} <span class="cont">{r.t}</span></p></li>
+            <li class:list={['rg', `rg-${r.id}`]}>
+              <div class="vis" aria-hidden="true">
+                {r.id === 'mes' && (
+                  <p class="meses">{MESES.map((m, i) => <span style={`--i:${i}`}>{m}</span>)}</p>
+                )}
+                {r.id === 'puesta' && (
+                  <ol class="pasos">{p.puesta.map((x, i) => <li style={`--i:${i}`}><i>✓</i>{x}</li>)}</ol>
+                )}
+                {r.id === 'datos' && (
+                  <p class="archivos">{p.archivos.map((f, i) => <span style={`--i:${i}`}><svg viewBox="0 0 16 16" width="13" height="13"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{f}</span>)}</p>
+                )}
+                {r.id === 'numero' && (
+                  <p class="equipo">{EQUIPO.map((v, i) => <span class="av" style={`--c:${v.c};--i:${i}`}>{v.ini}</span>)}<span class="av mas">+</span></p>
+                )}
+              </div>
+              <p class="h3">{r.b} <span class="cont">{r.t}</span></p>
+            </li>
           ))}
         </ul>
         <div class="cta">
@@ -31,22 +58,105 @@ import { precio as p, preguntas } from '../../content/home';
   <div class="wrap">
     <div class="sec-in">
       <span id="faq" aria-hidden="true"></span>{/* ancla de la home anterior: quasor.io/#faq */}
-      <Quasor pose="auriculares" size={124} bubble="¿Dudas?" side="left" class="qz-stand" />
-      <Faq items={preguntas.items} id="preguntas" title="Preguntas frecuentes." />
+      <div class="pq" data-pq data-cortas={JSON.stringify(preguntas.cortas)}>
+        <div class="pq-h">
+          <SectionHead title="Preguntas frecuentes." id="preguntas-t" />
+          <Quasor pose="auriculares" size={124} bubble="¿Dudas?" side="right" class="qz-pq" />
+        </div>
+        <div class="pq-l">
+          <Faq items={preguntas.items} id="preguntas-lista" head={false} />
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pq]').forEach((root) => {
+    const cortas: string[] = JSON.parse(root.dataset.cortas || '[]');
+    const bub = root.querySelector<HTMLElement>('.qz-pq .qz-b');
+    const items = Array.from(root.querySelectorAll<HTMLDetailsElement>('details'));
+    function say(text: string) {
+      if (!bub) return;
+      const s = document.createElement('span');
+      s.className = 'qz-bt';
+      s.textContent = text;
+      bub.style.setProperty('--n', String(text.length));
+      bub.querySelector('.qz-bt')?.replaceWith(s);
+      bub.classList.remove('qz-dice'); void bub.offsetWidth; bub.classList.add('qz-dice');
+    }
+    items.forEach((d, i) => d.addEventListener('toggle', () => {
+      if (d.open && cortas[i]) say(cortas[i]);
+      else if (!items.some((x) => x.open)) say('¿Dudas?');
+    }));
+  });
+</script>
+
 <style>
   .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; margin-top: 40px; align-items: end; }
-  .renglones { grid-column: 1 / span 8; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .renglones li { padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .renglones .h3 { font-weight: 600; }
+  .renglones { grid-column: 1 / span 9; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rg { display: flex; flex-direction: column; gap: 18px; padding: 20px 22px 22px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-panel); }
+  .rg .h3 { margin: 0; font-weight: 600; font-size: 19px; line-height: 1.35; }
+  .rg .cont { display: block; margin-top: 4px; font-weight: 400; font-size: 16px; color: var(--ink-2); }
+  .vis { min-height: 66px; display: flex; align-items: center; }
+  .vis p, .vis ol { margin: 0; }
+
+  .meses { display: flex; gap: 6px; flex-wrap: wrap; }
+  .meses span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; font: 600 12px/1 var(--mono); color: var(--ink-2); background: var(--bg-2); border: 1px dashed var(--line-2); }
+  .meses span:first-child { background: var(--amber); border: 1px solid var(--amber); color: var(--ink); }
+
+  .pasos { list-style: none; padding: 0; display: grid; gap: 5px; font-size: 13.5px; color: var(--ink-2); }
+  .pasos li { display: flex; align-items: center; gap: 8px; }
+  .pasos i { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #12b76a; color: #fff; font-size: 10px; font-style: normal; flex-shrink: 0; }
+
+  .archivos { display: flex; flex-wrap: wrap; gap: 8px; }
+  .archivos span { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border-radius: 9px; font: 500 12.5px/1 var(--mono); color: var(--ink); background: #f2fbfb; border: 1px solid #cfeeee; }
+  .archivos svg { color: #006f6f; }
+
+  .equipo { display: flex; align-items: center; }
+  .av { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c); color: #fff; font: 700 12px/1 var(--sans); border: 3px solid var(--white); margin-left: -5px; }
+  .av:first-child { margin-left: 0; }
+  .av.mas { background: var(--bg-2); color: var(--ink-2); font-size: 18px; font-weight: 500; border-style: solid; }
+
   .cta { grid-column: 10 / span 3; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .renglones:not(:global(.in)) .meses span,
+    :global(html.js) .renglones:not(:global(.in)) .archivos span,
+    :global(html.js) .renglones:not(:global(.in)) .av { opacity: 0; transform: translateY(8px) scale(.9); }
+    :global(html.js) .renglones:not(:global(.in)) .pasos li { opacity: 0; transform: translateX(-8px); }
+    :global(html.js) .renglones:not(:global(.in)) .pasos i { transform: scale(0); }
+    .renglones:global(.in) .meses span,
+    .renglones:global(.in) .archivos span,
+    .renglones:global(.in) .av { transition: opacity .4s var(--ease) calc(.3s + var(--i, 6) * 80ms), transform .5s var(--v-spring, var(--ease)) calc(.3s + var(--i, 6) * 80ms); }
+    .renglones:global(.in) .pasos li { transition: opacity .4s var(--ease) calc(.4s + var(--i) * 260ms), transform .5s var(--ease) calc(.4s + var(--i) * 260ms); }
+    .renglones:global(.in) .pasos i { transition: transform .4s var(--v-spring, var(--ease)) calc(.65s + var(--i) * 260ms); }
+  }
+
+  /* preguntas */
+  .pq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; align-items: start; }
+  .pq-h { grid-column: 1 / span 4; position: sticky; top: 104px; }
+  .pq-h :global(.qz-pq) { margin-top: 28px; }
+  .pq-l { grid-column: 6 / span 7; }
+  .pq-l :global(.list) { counter-reset: pq; }
+  .pq-l :global(.it) { counter-increment: pq; }
+  .pq-l :global(summary) { justify-content: flex-start; }
+  .pq-l :global(summary)::before { content: counter(pq, decimal-leading-zero); font: 500 12px/1 var(--mono); color: var(--ink-3); width: 28px; flex-shrink: 0; margin-right: -8px; }
+  .pq-l :global(summary .pm) { margin-left: auto; }
+  .pq-l :global(.it[open] summary)::before { color: var(--amber-text); }
+  .pq-l :global(.it .body) { padding-left: 44px; }
+
   @media (max-width: 1023px) {
     .renglones, .cta { grid-column: 1 / -1; }
+    .pq-h, .pq-l { grid-column: 1 / -1; position: static; }
+    .pq-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    .pq-h :global(.qz-pq) { margin-top: 0; }
   }
   @media (max-width: 767px) {
+    .renglones { grid-template-columns: 1fr; gap: 12px; }
+    .rg { padding: 18px 16px 18px; }
     .cta { align-items: stretch; }
+    .pq-h :global(.qz-pq .qz-b) { display: none; }
+    .pq-l :global(.it .body) { padding-left: 0; }
   }
 </style>

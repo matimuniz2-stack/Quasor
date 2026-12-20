@@ -50,4 +50,12 @@ const { items, id = 'preguntas', title = 'Preguntas frecuentes.', soft, head = t
   .pm::after { transform: rotate(90deg); }
   .it[open] .pm::after { transform: rotate(0deg); }
   .it .body { padding: 0 0 22px; max-width: 68ch; }
+  /* abre y cierra suave donde el navegador lo permite (si no, como siempre) */
+  @supports (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      .it { interpolate-size: allow-keywords; }
+      .it::details-content { block-size: 0; overflow-y: clip; transition: block-size .35s var(--ease), content-visibility .35s allow-discrete; }
+      .it[open]::details-content { block-size: auto; }
+    }
+  }
 </style>
