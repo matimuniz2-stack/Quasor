@@ -1,0 +1,185 @@
+---
+// La tira de abajo del hero: la vuelta a Meta. Quasor le avisa a Meta cada paso de la consulta, hasta la
+// venta con su valor (API de Conversiones de Meta). Cada etapa sale como el
+// evento estándar de Meta: Lead, Contact, Schedule y Purchase. Una consulta de ejemplo
+// avanza por las etapas; en cada una, el aviso vuela hasta Meta; con la venta, Meta se
+// prende. Quasor, con el megáfono, se lo grita.
+import metaLogo from '../../assets/logos/meta.svg';
+import Quasor from '../Quasor.astro';
+const ETAPAS = [
+  { t: 'Consulta', ev: 'Lead' },
+  { t: 'Contactado', ev: 'Contact' },
+  { t: 'Turno', ev: 'Schedule' },
+  { t: 'Venta', ev: 'Purchase' },
+];
+---
+<section class="vm" aria-labelledby="vm-t" data-vm>
+  <div class="wrap in">
+    <div class="tx">
+      <p class="k">si vende, Meta se entera</p>
+      <p class="big" id="vm-t">Vendiste.<span>Meta se entera.</span></p>
+      <p class="p">Quasor le avisa a Meta cada paso de la consulta, hasta la venta y su valor. Así Meta optimiza tus anuncios con las consultas que venden, no con las que solo llenan un formulario.</p>
+      <p class="m">API de Conversiones de Meta · en el momento</p>
+    </div>
+    <div class="st" data-st aria-hidden="true">
+      <svg class="arcs" data-arcs></svg>
+      <div class="meta" data-meta>
+        <span class="tile"><img src={metaLogo.src} width="22" height="22" alt="" decoding="async" /></span>
+        <span class="mt"><b>Meta Ads</b><em data-mt>esperando…</em></span>
+        <span class="ap">optimiza con ventas reales</span>
+      </div>
+      <ol class="row">
+        {ETAPAS.map((e, i) => (
+          <li data-node style={`--x:${[30, 51, 72, 92][i]}%`} class:list={{ fin: i === 3 }}>
+            <i></i><b>{e.t}</b><code>{e.ev}</code>
+          </li>
+        ))}
+      </ol>
+      <div class="tok" data-tok><span class="dot"></span>Valeria P. · Fiat Cronos 0 km</div>
+      {ETAPAS.map((e, i) => <span class:list={['pill', { buy: i === 3 }]} data-pill>{i === 3 ? 'Purchase + valor' : e.ev}</span>)}
+      <Quasor pose="megafono" size={96} flip class="vm-qz" />
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vm]').forEach((root) => {
+    const st = root.querySelector<HTMLElement>('[data-st]')!;
+    const svg = root.querySelector<SVGSVGElement>('[data-arcs]')!;
+    const meta = root.querySelector<HTMLElement>('[data-meta]')!;
+    const mt = root.querySelector<HTMLElement>('[data-mt]')!;
+    const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-node]'));
+    const pills = Array.from(root.querySelectorAll<HTMLElement>('[data-pill]'));
+    const tok = root.querySelector<HTMLElement>('[data-tok]')!;
+    const qz = root.querySelector<HTMLElement>('.vm-qz');
+    const EV = ['Lead', 'Contact', 'Schedule', 'Purchase'];
+    let paths: string[] = [], xs: number[] = [], rowY = 0, stW = 0;
+
+    const layout = () => {
+      const s = st.getBoundingClientRect(), m = meta.getBoundingClientRect();
+      const mx = m.right - s.left, my = m.top - s.top + m.height / 2;
+      xs = nodes.map((n) => { const r = n.querySelector('i')!.getBoundingClientRect(); return r.left - s.left + r.width / 2; });
+      rowY = nodes[0].querySelector('i')!.getBoundingClientRect().top - s.top;
+      stW = s.width;
+      paths = xs.map((x) => `M ${x.toFixed(1)} ${(rowY - 4).toFixed(1)} C ${x.toFixed(1)} ${(my + 12).toFixed(1)}, ${(mx + 70).toFixed(1)} ${my.toFixed(1)}, ${(mx + 4).toFixed(1)} ${my.toFixed(1)}`);
+      svg.setAttribute('viewBox', `0 0 ${s.width.toFixed(0)} ${s.height.toFixed(0)}`);
+      svg.innerHTML = paths.map((d, i) => `<path d="${d}" class="${i === 3 ? 'buy' : ''}" />`).join('');
+      pills.forEach((p, i) => { p.style.offsetPath = `path('${paths[i]}')`; });
+    };
+    layout();
+    new ResizeObserver(layout).observe(st);
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      nodes.forEach((n) => n.classList.add('on'));
+      meta.classList.add('aprende'); mt.textContent = 'recibió la venta';
+      return;
+    }
+    let vis = false;
+    new IntersectionObserver((es) => { vis = es[0].isIntersecting; }, { threshold: 0.3 }).observe(root);
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const visible = async () => { while (!vis || document.hidden) await sleep(250); };
+    // centrada sobre la etapa, sin salirse del escenario
+    const tokAt = (x: number) => {
+      const w = tok.offsetWidth, l = Math.max(0, Math.min(stW - w, x - w / 2));
+      return `translate3d(${l.toFixed(1)}px, ${(rowY - tok.offsetHeight - 16).toFixed(1)}px, 0)`;
+    };
+    const fly = (i: number) => {
+      const p = pills[i];
+      p.classList.add('vuela');
+      const a = p.animate([{ offsetDistance: '0%', opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.88 }, { offsetDistance: '100%', opacity: 0 }],
+        { duration: i === 3 ? 1400 : 1100, easing: 'cubic-bezier(.45,.05,.3,1)' });
+      a.onfinish = () => {
+        p.classList.remove('vuela');
+        mt.textContent = `recibió ${EV[i]}`;
+        meta.classList.remove('ping'); void meta.offsetWidth; meta.classList.add('ping');
+        if (i === 3) { meta.classList.add('aprende'); mt.textContent = 'recibió la venta'; }
+      };
+    };
+    (async () => {
+      await sleep(600);
+      for (;;) {
+        await visible();
+        nodes.forEach((n) => n.classList.remove('on'));
+        meta.classList.remove('aprende'); mt.textContent = 'esperando…';
+        tok.style.transition = 'none'; tok.style.transform = tokAt(xs[0] - 60); tok.style.opacity = '0';
+        void tok.offsetWidth;
+        tok.style.transition = 'transform .9s cubic-bezier(.45,.05,.3,1), opacity .3s';
+        tok.style.opacity = '1';
+        await sleep(500);
+        for (let i = 0; i < 4; i++) {
+          await visible();
+          tok.style.transform = tokAt(xs[i]);
+          await sleep(950);
+          nodes[i].classList.add('on');
+          if (i === 3 && qz) { qz.classList.remove('qz-hop'); void qz.offsetWidth; qz.classList.add('qz-hop'); }
+          fly(i);
+          await sleep(i === 3 ? 1500 : 700);
+        }
+        await sleep(2800);
+        tok.style.opacity = '0';
+        await sleep(500);
+      }
+    })();
+  });
+</script>
+
+<style>
+  .vm { margin-top: 40px; background: var(--v-ink, #0f1217); color: #fff; padding: 60px 0 56px; overflow: hidden; }
+  .in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
+  .tx { grid-column: 1 / span 4; }
+  .k { margin: 0 0 12px; font: 400 12px/1 var(--mono); color: var(--amber); text-transform: uppercase; letter-spacing: .06em; }
+  .big { margin: 0; font-size: clamp(30px, 3.2vw, 44px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; }
+  .big span { display: block; color: var(--amber); }
+  .p { margin: 16px 0 0; color: #b4bac4; font-size: 15.5px; line-height: 1.5; max-width: 40ch; }
+  .m { margin: 14px 0 0; font: 400 11.5px/1.4 var(--mono); color: #959dab; }
+  .st { grid-column: 5 / -1; position: relative; height: 270px; }
+  .arcs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .arcs :global(path) { fill: none; stroke: #2b313b; stroke-width: 1.5; stroke-dasharray: 3 5; }
+  .arcs :global(path.buy) { stroke: rgba(255, 145, 0, .45); }
+  .meta {
+    position: absolute; left: 0; top: 6px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 14px;
+    background: #171b22; box-shadow: 0 0 0 1px #2b313b; transition: box-shadow .4s var(--ease), background-color .4s var(--ease);
+  }
+  .tile { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 11px; background: #fff; }
+  .mt { display: flex; flex-direction: column; line-height: 1.25; }
+  .mt b { font-family: var(--sans); font-size: 15px; font-weight: 600; color: #fff; }
+  .mt em { font-style: normal; font: 400 11.5px/1.3 var(--mono); color: #8b93a1; }
+  .ap { position: absolute; left: 8px; top: calc(100% + 8px); white-space: nowrap; font: 600 11px/1 var(--mono); color: var(--ink);
+    background: var(--amber); padding: 5px 9px; border-radius: 999px; opacity: 0; transform: translateY(-4px) scale(.9); transition: opacity .3s, transform .45s var(--v-spring, var(--ease)); }
+  .meta.aprende { box-shadow: 0 0 0 1.5px var(--amber), 0 0 34px -4px rgba(255, 145, 0, .55); background: #1d1a15; }
+  .meta.aprende .mt em { color: var(--amber); }
+  .meta.aprende .ap { opacity: 1; transform: none; }
+  .meta.ping { animation: vmping .6s var(--ease); }
+  @keyframes vmping { 0% { transform: scale(1); } 35% { transform: scale(1.05); } 100% { transform: scale(1); } }
+  .row { position: absolute; left: 0; right: 0; bottom: 6px; height: 64px; margin: 0; padding: 0; list-style: none; }
+  .row::before { content: ""; position: absolute; left: 4%; right: 6%; top: 6px; height: 2px; background: #2b313b; border-radius: 2px; }
+  .row li { position: absolute; left: var(--x); top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .row i { width: 14px; height: 14px; border-radius: 50%; background: #0f1217; box-shadow: 0 0 0 2px #3a414c; transition: background-color .3s, box-shadow .3s; }
+  .row b { font-size: 13px; font-weight: 600; color: #8b93a1; transition: color .3s; }
+  .row code { font: 500 11px/1 var(--mono); color: #5d6572; }
+  .row li:global(.on) i { background: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 7px rgba(255, 255, 255, .12); }
+  .row li:global(.on) b { color: #fff; }
+  .row li.fin:global(.on) i { background: var(--amber); box-shadow: 0 0 0 2px var(--amber), 0 0 0 8px rgba(255, 145, 0, .2); }
+  .row li.fin:global(.on) b { color: var(--amber); }
+  .tok { position: absolute; left: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: 7px; white-space: nowrap;
+    padding: 6px 11px 6px 8px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 600; opacity: 0;
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .6); }
+  .tok .dot { width: 8px; height: 8px; border-radius: 50%; background: #2F6BFF; }
+  .pill { position: absolute; left: 0; top: 0; z-index: 4; offset-rotate: 0deg; offset-anchor: 50% 50%; opacity: 0; pointer-events: none;
+    font: 600 11.5px/1 var(--mono); color: #fff; background: #222833; padding: 5px 9px; border-radius: 999px; box-shadow: 0 0 0 1px #3a414c; white-space: nowrap; }
+  .pill.buy { background: var(--amber); color: var(--ink); box-shadow: 0 0 22px rgba(255, 145, 0, .6); font-size: 12.5px; padding: 6px 11px; }
+  .vm :global(.vm-qz) { position: absolute; right: 0; top: -14px; }
+  @media (max-width: 1023px) {
+    .tx { grid-column: 1 / -1; margin-bottom: 28px; }
+    .st { grid-column: 1 / -1; }
+  }
+  @media (max-width: 767px) {
+    .vm { padding: 44px 0 40px; margin-top: 28px; }
+    .st { height: 250px; }
+    .row b { font-size: 11.5px; }
+    .row code { font-size: 9.5px; }
+    .tok { font-size: 11px; padding: 5px 9px 5px 7px; }
+    .vm :global(.vm-qz) { right: -4px; top: -6px; }
+    .pill { font-size: 10.5px; }
+  }
+</style>

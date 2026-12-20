@@ -1,0 +1,23 @@
+---
+// «quasor.» en minúscula con el punto en ámbar (manual §8). Es el único ámbar que
+// no cuenta para la regla de «uno por pantalla».
+interface Props {
+  href?: string;
+  label?: string;
+  size?: 'md' | 'xl';
+}
+const { href, label = 'Quasor', size = 'md' } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+<Tag class:list={['wm', `wm-${size}`]} href={href} aria-label={href ? label : undefined}>quasor<span class="dot" aria-hidden="true">.</span></Tag>
+
+<style>
+  .wm {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-weight: 700; letter-spacing: -0.045em; line-height: 1; color: var(--ink);
+  }
+  .wm-md { font-size: 24px; }
+  .wm-xl { font-size: clamp(72px, 16vw, 220px); letter-spacing: -0.06em; min-height: 0; }
+  .dot { color: var(--amber); }
+  @media (max-width: 767px) { .wm-md { font-size: 22px; } }
+</style>

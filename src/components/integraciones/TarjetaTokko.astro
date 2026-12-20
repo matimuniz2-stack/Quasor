@@ -1,0 +1,71 @@
+---
+// Figura del hero de /integraciones/tokko, quieta: la tarjeta de Tokko Broker en
+// Integraciones (con las etiquetas de la app) y dos filas de Leads con su fuente.
+// Los botones son dibujo, no se tocan.
+import { Image } from 'astro:assets';
+import tokkoLogo from '../../assets/logos/tokko.png';
+import { tokko } from '../../content/integraciones';
+
+const { tarjeta: t, leads } = tokko.figura;
+---
+<figure class="tk" aria-label="Tokko Broker conectado en Quasor y dos consultas que entraron por Tokko. Datos de ejemplo">
+  <figcaption class="ejemplo cap">inmobiliaria · integraciones · datos de ejemplo</figcaption>
+  <div class="panel card">
+    <div class="c-top">
+      <span class="lg"><Image src={tokkoLogo} alt="" width={22} densities={[1, 2]} loading="eager" /></span>
+      <div>
+        <p class="c-n">{t.nombre} <span class="ok">{t.estado}</span></p>
+        <p class="c-d">{t.descripcion}</p>
+      </div>
+    </div>
+    <p class="c-sync">{t.sync}</p>
+    <div class="c-btns" aria-hidden="true">
+      <span class="b-x">{t.botones[0]}</span>
+      <span class="b-o">{t.botones[1]}</span>
+    </div>
+  </div>
+
+  <div class="panel leads">
+    <table>
+      <thead><tr><th class="th" scope="col">Nombre completo</th><th class="th" scope="col">Fuente</th></tr></thead>
+      <tbody>
+        {leads.map((l) => (
+          <tr>
+            <th scope="row"><span class="ln">{l.nombre}</span><span class="li">{l.interes}</span></th>
+            <td><span class="chip">{l.fuente}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<style>
+  .tk { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .cap { margin: 0 0 -2px; }
+  .card { padding: 18px 18px 16px; }
+  .c-top { display: flex; align-items: flex-start; gap: 12px; }
+  .lg { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--bg-2); }
+  .lg :global(img) { width: 22px; height: auto; }
+  .c-n { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .ok { font-size: 12px; font-weight: 500; line-height: 1; padding: 4px 7px; border-radius: 999px; background: #e3f1ea; color: var(--pos); }
+  .c-d { margin: 4px 0 0; font-size: 14px; color: var(--ink-3); }
+  .c-sync { margin: 14px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; color: var(--ink-3); }
+  .c-btns { display: flex; gap: 8px; margin-top: 14px; }
+  .c-btns span { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 12px; border-radius: 6px; font-size: 14px; font-weight: 500; }
+  .b-x { color: var(--neg); }
+  .b-o { flex: 1; border: 1px solid var(--line-2); color: var(--ink); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 11px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  thead th { background: var(--bg); padding-top: 10px; padding-bottom: 8px; font-size: 11px; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  td { text-align: right; }
+  thead th:last-child { text-align: right; }
+  .ln { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .li { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--ink-3); }
+  .chip { display: inline-block; font-size: 13px; line-height: 1; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); white-space: nowrap; }
+  @media (max-width: 767px) {
+    th, td { padding: 10px 12px; }
+  }
+</style>

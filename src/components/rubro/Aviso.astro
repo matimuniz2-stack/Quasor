@@ -1,0 +1,29 @@
+---
+// La notificación que le llega al vendedor en el celular (quieta): app y hora arriba,
+// título en negrita y el cuerpo, como la arma la app. Datos de ejemplo.
+interface Props {
+  app: string;
+  cuando: string;
+  titulo: string;
+  cuerpo: string;
+  class?: string;
+}
+const { app, cuando, titulo, cuerpo, class: cls = '' } = Astro.props;
+---
+<div class:list={['av', cls]}>
+  <p class="meta av-h"><span class="av-app">{app}</span><span>{cuando}</span></p>
+  <p class="av-t">{titulo}</p>
+  <p class="av-b">{cuerpo}</p>
+</div>
+
+<style>
+  .av {
+    background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 15px;
+    box-shadow: 0 1px 2px rgba(20, 23, 28, .04);
+  }
+  .av p { margin: 0; }
+  .av-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; }
+  .av-app { color: var(--ink); font-weight: 500; }
+  .av-t { margin-top: 10px !important; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+  .av-b { margin-top: 2px !important; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+</style>

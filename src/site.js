@@ -1,156 +1,93 @@
-// Navegación y datos de contacto del sitio — fuente ÚNICA.
+// Navegación, pie y datos de contacto del sitio — fuente ÚNICA.
 //
-// Los consumen tres lugares y por eso viven acá y no dentro de un componente:
+// Lo leen la barra (src/components/Nav.astro), el pie (src/components/Footer.astro),
+// la hoja de «Pedí una demo» (src/lib/demo.ts), el JSON-LD (src/lib/schema.ts) y las
+// páginas legales, que se arman con el mismo layout que el resto: cuando cambia un
+// link acá, cambia en todas las páginas a la vez.
 //
-//   · src/components/sections/Nav.jsx      (la barra de la landing)
-//   · src/components/sections/Footer.jsx   (el cierre de la landing)
-//   · scripts/gen-legal.mjs                (el cromado de las 6 páginas legales)
-//
-// El tercero es el motivo del archivo: las legales son HTML estático generado
-// por un script de Node, no React, así que la única forma de que no se queden
-// atrás cuando cambia la navegación es que lean los mismos arrays. Cuando el
-// rediseño tocó la landing, la nav y el footer de las legales quedaron a mano y
-// se desincronizaron; con esto no puede volver a pasar.
-//
-// Los `href` de sección se guardan como hash suelto (`#producto`) porque la
-// landing los resuelve dentro de la misma página. Las legales viven en otra URL
-// y necesitan el prefijo: para eso está `absolute()`.
-//
-// Cada entrada trae su etiqueta en los dos idiomas (`es` / `en`): las tres
-// páginas legales en inglés usan el mismo cromado y no hay un home en inglés,
-// así que la nav en inglés apunta al home en español a propósito — el rótulo
-// dice a dónde vas, no en qué idioma está lo que hay del otro lado.
+// Las páginas de la V1 que todavía no existen ya están enlazadas (PLAN.md, «Páginas
+// de la V1»): se construyen con src/layouts/Pagina.astro (ver docs/web.md).
 
-/** `#producto` → `/#producto`. Los que ya son absolutos o externos no se tocan. */
-export const absolute = (href) => (href.startsWith("#") ? `/${href}` : href);
-
-/** Toma la etiqueta del idioma pedido, con el español como respaldo. */
-export const t = (item, lang = "es") => item[lang] || item.es;
-
-// El descriptor del wordmark. Entra recién en xl en la landing: abajo de ese
-// ancho los ocho enlaces ya se comen el espacio.
-export const DESCRIPTOR = {
-  es: "CRM + Atribución de ads",
-  en: "CRM + ad attribution",
-};
-
-export const CTA = {
-  es: "Coordinar 30 min",
-  en: "Book 30 min",
-};
-
-// Los ocho anclas de la landing, en orden de aparición.
-export const NAV_LINKS = [
-  { href: "#producto", es: "Producto", en: "Product" },
-  { href: "#ads", es: "Atribución", en: "Attribution" },
-  { href: "#casos", es: "Casos", en: "Cases" },
-  { href: "#servicios", es: "Servicios", en: "Services" },
-  { href: "#por-que", es: "Por qué", en: "Why Quasor" },
-  { href: "#proceso", es: "Proceso", en: "Process" },
-  { href: "#precios", es: "Planes", en: "Plans" },
-  { href: "#faq", es: "FAQ", en: "FAQ" },
-];
+export const SITE_URL = 'https://quasor.io';
+export const APP_URL = 'https://quasor.app';
 
 export const CONTACT = {
-  email: "ventas@quasor.io",
-  phone: "+54 9 223 551 5498",
-  tel: "tel:+5492235515498",
-  whatsapp: "https://wa.me/5492235515498",
-  instagram: "https://www.instagram.com/quasortech/",
-  city: { es: "Mar del Plata, AR", en: "Mar del Plata, AR" },
+  email: 'ventas@quasor.io',
+  whatsappNumber: '5492235515498',
+  whatsappLabel: '223 551-5498',
+  phoneSchema: '+54-9-223-551-5498',
+  instagram: 'https://www.instagram.com/quasortech/',
+  instagramHandle: '@quasortech',
+  city: 'Mar del Plata, Argentina',
 };
 
-export const BLURB = {
-  es: "Quasor CRM: pipeline de ventas y atribución publicitaria para inmobiliarias y concesionarias. Desde Mar del Plata, para toda la Argentina.",
-  en: "Quasor CRM: sales pipeline and ad attribution for real estate agencies and car dealerships. From Mar del Plata, for all of Argentina.",
-};
-
-// ------------------------------------------------------------------ FOOTER ---
-
-export const FOOTER_PRODUCTO = [
-  { href: "#producto", es: "Sistema", en: "The system" },
-  { href: "#ads", es: "Atribución de ads", en: "Ad attribution" },
-  { href: "#casos", es: "Casos de uso", en: "Use cases" },
-  { href: "#servicios", es: "Servicios", en: "Services" },
-  { href: "#precios", es: "Planes", en: "Plans" },
-  { href: "#faq", es: "FAQ", en: "FAQ" },
+/** La barra: 4 links, «Ingresar» y el botón de demo. */
+export const NAV = [
+  { href: '/inmobiliarias', label: 'Inmobiliarias' },
+  { href: '/concesionarias', label: 'Concesionarias' },
+  { href: '/medir-publicidad', label: 'Medir la publicidad' },
+  { href: '/integraciones', label: 'Integraciones' },
 ];
 
-// Los legales viven una sola vez. Cada documento se declara con sus DOS
-// idiomas juntos, así el par es↔en es estructural: no puede desalinearse como
-// pasaba con dos arrays espejo que dependían de "mismo orden, misma cantidad".
-//
-// Las URL son limpias (sin `.html`) porque Vercel corre con `cleanUrls: true` y
-// la versión con extensión responde con un 301. De estas mismas URL sale la
-// tabla de archivos de scripts/gen-legal.mjs, así que cada ruta legal se
-// escribe UNA vez en todo el repo.
+/** Columnas del pie (contenido/global.md §2). Legales va aparte: sale de LEGAL_DOCS. */
+export const FOOTER_COLUMNS = [
+  {
+    title: 'Producto',
+    links: [
+      { href: '/', label: 'Inicio' },
+      { href: '/inmobiliarias', label: 'Inmobiliarias' },
+      { href: '/concesionarias', label: 'Concesionarias' },
+      { href: '/medir-publicidad', label: 'Medir la publicidad' },
+    ],
+  },
+  {
+    title: 'Integraciones',
+    links: [
+      { href: '/integraciones', label: 'Todas' },
+      { href: '/integraciones/tokko', label: 'Tokko + Quasor' },
+      { href: '/integraciones/meta', label: 'Meta' },
+      { href: '/integraciones/mercado-libre', label: 'Mercado Libre' },
+      { href: '/integraciones/google-ads', label: 'Google Ads' },
+    ],
+  },
+  {
+    title: 'Servicios',
+    links: [
+      { href: '/a-medida', label: 'A medida' },
+      { href: '/webs', label: 'Webs para negocios' },
+    ],
+  },
+  {
+    title: 'Contacto',
+    links: [
+      { href: `https://wa.me/${CONTACT.whatsappNumber}`, label: `WhatsApp ${CONTACT.whatsappLabel}`, external: true },
+      { href: `mailto:${CONTACT.email}`, label: CONTACT.email },
+      { href: CONTACT.instagram, label: `Instagram ${CONTACT.instagramHandle}`, external: true },
+      { href: APP_URL, label: 'Ingresar', ingresar: true },
+    ],
+  },
+];
+
+// Los legales viven una sola vez. Cada documento se declara con sus DOS idiomas
+// juntos: el par es↔en no se puede desalinear. De acá salen las rutas que arma
+// src/pages/legal/[...slug].astro (fuente: legal/<ruta>.html) y los links del pie.
 export const LEGAL_DOCS = [
   {
-    es: { href: "/legal/privacidad", label: "Privacidad" },
-    en: { href: "/legal/en/privacy", label: "Privacy" },
+    es: { href: '/legal/privacidad', label: 'Privacidad' },
+    en: { href: '/legal/en/privacy', label: 'Privacy policy' },
   },
   {
-    es: { href: "/legal/terminos", label: "Términos" },
-    en: { href: "/legal/en/terms", label: "Terms" },
+    es: { href: '/legal/terminos', label: 'Términos' },
+    en: { href: '/legal/en/terms', label: 'Terms' },
   },
   {
-    es: { href: "/legal/eliminar-datos", label: "Eliminar mis datos" },
-    en: { href: "/legal/en/data-deletion", label: "Delete my data" },
+    es: { href: '/legal/eliminar-datos', label: 'Eliminar mis datos' },
+    en: { href: '/legal/en/data-deletion', label: 'Data deletion' },
   },
 ];
 
-/**
- * Los legales del idioma pedido, con la misma forma `{href, es, en}` que el
- * resto de las entradas del pie — así los consumidores no distinguen una
- * columna de legales de cualquier otra.
- */
-export const legalLinks = (lang = "es") =>
-  LEGAL_DOCS.map((doc) => ({
-    href: doc[lang].href,
-    es: doc.es.label,
-    en: doc.en.label,
-  }));
+/** Los legales de un idioma, como links del pie. */
+export const legalLinks = (lang = 'es') => LEGAL_DOCS.map((doc) => doc[lang]);
 
-export const FOOTER_EMPRESA = [
-  { href: "#por-que", es: "Por qué Quasor", en: "Why Quasor" },
-  { href: "#proceso", es: "Puesta en marcha", en: "Onboarding" },
-  { href: "#contacto", es: "Contacto", en: "Contact" },
-];
-
-export const FOOTER_REDES = [
-  {
-    href: CONTACT.instagram,
-    es: "Instagram",
-    en: "Instagram",
-    external: true,
-    aria: {
-      es: "Instagram de Quasor — abre en una pestaña nueva",
-      en: "Quasor on Instagram — opens in a new tab",
-    },
-  },
-  {
-    href: CONTACT.whatsapp,
-    es: "WhatsApp",
-    en: "WhatsApp",
-    external: true,
-    aria: {
-      es: "WhatsApp de Quasor — abre en una pestaña nueva",
-      en: "Quasor on WhatsApp — opens in a new tab",
-    },
-  },
-  {
-    href: `mailto:${CONTACT.email}`,
-    es: "Email",
-    en: "Email",
-    aria: {
-      es: `Escribir a ${CONTACT.email}`,
-      en: `Email ${CONTACT.email}`,
-    },
-  },
-];
-
-export const FOOTER_TITLES = {
-  producto: { es: "Producto", en: "Product" },
-  empresa: { es: "Empresa", en: "Company" },
-  redes: { es: "Redes", en: "Social" },
-};
+/** Los seis legales (primero los de castellano): la columna «Legales» del pie. */
+export const allLegalLinks = () => [...legalLinks('es'), ...legalLinks('en')];

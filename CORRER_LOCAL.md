@@ -1,8 +1,10 @@
-# Correr la landing en local
+# Correr la web en local
 
-Landing estática **Vite 6 + React 18 + Tailwind v4**. No necesita variables de entorno ni backend.
+Web estática **Astro 7 + Tailwind v4** (sin React). No necesita variables de entorno ni backend.
+Cómo se arma una página y las reglas de diseño: [`docs/web.md`](docs/web.md).
 
-Todo corre dentro de Docker (no hace falta tener Node/npm en la máquina).
+Con Node 24 instalado alcanza con `npm ci`, `npm run dev` (http://localhost:4321) y
+`npm run build && npm run preview` (http://localhost:4173). Si no querés instalar Node, todo corre en Docker:
 
 ## Puertos
 
@@ -18,7 +20,7 @@ Elegidos para **no chocar** con la Quasor app (el devcontainer del `main_app_rep
 
 ## Uso rápido
 
-Desde la carpeta del repo (`quasor-landing/`):
+Desde la carpeta del repo:
 
 ```bash
 # Levantar el dev server con hot-reload
@@ -53,15 +55,16 @@ docker compose run --rm dev npm run build
 ## Detalles
 
 - La primera vez, el contenedor corre `npm ci` automáticamente si no existe `node_modules`.
-- Usamos el **mismo puerto adentro y afuera** del contenedor (`5180:5180`) a propósito: así el websocket de HMR de Vite apunta al puerto correcto y no al server del main app en el 5173.
-- Imagen base: `node:22`.
+- Usamos el **mismo puerto adentro y afuera** del contenedor (`5180:5180`) a propósito: así el websocket de recarga de Astro apunta al puerto correcto y no al server del main app en el 5173.
+- Imagen base: `node:24` (Astro 7 pide Node 22.23.4 o más nuevo).
+- `npm run build` primero valida las 6 legales (`scripts/check-legal.mjs`) y después corre `astro build`.
 
 ### Comandos sueltos (sin compose)
 
 ```bash
 # Instalar deps manualmente
-docker run --rm -v "$PWD":/app -w /app node:22 npm ci
+docker run --rm -v "$PWD":/app -w /app node:24 npm ci
 
 # Agregar una dependencia (mantiene el lockfile en sync)
-docker run --rm -v "$PWD":/app -w /app node:22 npm install <paquete>
+docker run --rm -v "$PWD":/app -w /app node:24 npm install <paquete>
 ```

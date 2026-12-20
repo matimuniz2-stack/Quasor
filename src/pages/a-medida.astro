@@ -1,0 +1,194 @@
+---
+// /a-medida: el 20 % (webs, tableros, automatizaciones y bots de WhatsApp como
+// desarrollo aparte). Usa Base y no Pagina porque su botón no es «Pedí una demo»
+// (la hoja pregunta rubro y vendedores, que acá no aplican): es «Contanos qué
+// necesitás», a WhatsApp con «A MEDIDA.». El hero y el cierre copian los de Pagina.
+// Textos: src/content/a-medida.ts (contenido/a-medida.md).
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Faq from '../components/Faq.astro';
+import Pasos from '../components/publicidad/Pasos.astro';
+import Filas from '../components/integraciones/Filas.astro';
+import Enlaces from '../components/integraciones/Enlaces.astro';
+import BotonMedida from '../components/a-medida/BotonMedida.astro';
+import Esquema from '../components/a-medida/Esquema.astro';
+import Charla from '../components/a-medida/Charla.astro';
+import { SITE_URL } from '../site.js';
+import { breadcrumbList, service } from '../lib/schema';
+import { bot, cierre, comoTrabajamos, filas, hero, meta, preguntas, webs } from '../content/a-medida';
+
+const crumbs = [{ label: 'A medida' }];
+const url = `${SITE_URL}/a-medida`;
+const schema = [
+  breadcrumbList(crumbs, url),
+  service({ name: meta.serviceName, description: meta.description, url }),
+];
+---
+<Base title={meta.title} description={meta.description} schema={schema}>
+  <section class="p-hero" aria-labelledby="p-h1">
+    <div class="wrap">
+      <Breadcrumbs crumbs={crumbs} />
+      <div class="p-grid">
+        <div class="p-copy">
+          <h1 class="h1" id="p-h1">{hero.h1} <span class="soft">{hero.h1Soft}</span></h1>
+          <p class="lead p-lead">{hero.lead}</p>
+          <div class="p-cta">
+            <BotonMedida lugar="a-medida-hero" label={hero.boton} />
+          </div>
+        </div>
+        <nav class="p-fig" aria-label="Qué hacemos">
+          <ul class="rub">
+            {hero.rubros.map((r) => (
+              <li><a href={`#${r.id}`}><span class="meta">{r.label.toLowerCase()}</span><span class="arr" aria-hidden="true">↓</span></a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="webs" aria-labelledby="webs-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <SectionHead title={webs.title} id="webs-t" />
+        <div class="webs">
+          <div class="webs-x">
+            {webs.paras.map((p) => <p class="body">{p}</p>)}
+            <p class="meta ej-l">{webs.ejemplosLabel.toLowerCase()}</p>
+            <ul class="ej">{webs.ejemplos.map((e) => <li>{e}</li>)}</ul>
+            <a class="link-arrow" href={webs.link.href}><span>{webs.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
+          </div>
+          <div class="webs-f"><Esquema /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Tableros y automatizaciones">
+    <div class="wrap">
+      <div class="sec-in">
+        <Filas items={filas} />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="bot" aria-labelledby="bot-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <div class="bot">
+          <div class="bot-x">
+            <p class="meta bot-l">{bot.label.toLowerCase()}</p>
+            <h2 class="h2" id="bot-t">{bot.title}</h2>
+            {bot.paras.map((p) => <p class="body">{p}</p>)}
+          </div>
+          <div class="bot-f"><Charla /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="como-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <SectionHead title={comoTrabajamos.title} soft={comoTrabajamos.soft} id="como-t" />
+        <Pasos pasos={comoTrabajamos.pasos} />
+        <p class="body precio">{comoTrabajamos.cierre}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <Faq items={preguntas} />
+        <div class="enl"><Enlaces links={[webs.link, { href: '/integraciones', label: 'Las integraciones de Quasor' }]} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="cierre-t" data-cierre>
+    <div class="wrap">
+      <div class="cierre on-dark">
+        <div class="c-t">
+          <h2 class="h2" id="cierre-t">{cierre.title}</h2>
+          <p class="lead">{cierre.text}</p>
+          <p class="crm">
+            {cierre.crm}{' '}
+            {cierre.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}
+          </p>
+        </div>
+        <div class="c-a">
+          <BotonMedida lugar="a-medida-cierre" />
+        </div>
+      </div>
+    </div>
+  </section>
+  <BotonMedida slot="barra" lugar="barra-celu" variant="dark" class="barra-btn" />
+</Base>
+
+<style>
+  /* Hero: el mismo que src/layouts/Pagina.astro. */
+  .p-hero { padding-top: 16px; }
+  .p-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; margin-top: 48px; align-items: end; }
+  .p-copy { grid-column: 1 / span 8; }
+  .p-label { margin: 0 0 18px; }
+  .p-lead { margin-top: 22px; max-width: 40ch; }
+  .p-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .p-fig { grid-column: 10 / span 3; }
+  .rub { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rub li { border-bottom: 1px solid var(--line); }
+  .rub a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+  .rub a .meta { color: var(--ink-2); font-size: 14px; }
+  .rub a .arr { color: var(--ink-3); transition: transform .2s var(--ease); }
+  .rub a:hover .meta { color: var(--ink); }
+  .rub a:hover .arr { transform: translateY(2px); color: var(--ink); }
+
+  .webs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; margin-top: 40px; align-items: start; }
+  .webs-x { grid-column: 1 / span 5; }
+  .webs-x .body + .body { margin-top: 12px; }
+  .ej-l { margin: 28px 0 8px; }
+  .ej { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--line); }
+  .ej li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .webs-f { grid-column: 7 / span 6; min-width: 0; }
+
+
+  .bot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; align-items: start; }
+  .bot-x { grid-column: 1 / span 6; }
+  .bot-l { margin: 0 0 14px; }
+  .bot-x .body { margin-top: 14px; }
+  .bot-x .h2 + .body { margin-top: 20px; }
+  .bot-f { grid-column: 8 / span 5; min-width: 0; }
+
+  .precio { margin-top: 28px; color: var(--ink); font-weight: 500; }
+  .enl { margin-top: 40px; }
+
+  /* Cierre: el mismo dibujo que src/components/Closing.astro, con el botón de esta página. */
+  .cierre {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; align-items: end;
+    background: var(--dk-bg); color: var(--dk-ink); border-radius: var(--r-stage); padding: 72px 64px;
+  }
+  .c-t { grid-column: 1 / span 7; }
+  .c-a { grid-column: 9 / span 4; justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .cierre .h2 { color: var(--dk-ink); }
+  .cierre .lead { margin-top: 18px; color: var(--dk-ink-2); max-width: 46ch; }
+  .crm { margin: 20px 0 0; font-size: 15px; line-height: 1.5; color: var(--dk-ink-2); }
+  .crm a { display: inline-flex; align-items: center; min-height: 40px; color: var(--dk-ink); text-decoration: underline; text-decoration-color: var(--dk-soft); text-underline-offset: 3px; }
+
+  @media (max-width: 1023px) {
+    .p-copy, .p-fig { grid-column: 1 / -1; }
+    .p-fig { max-width: 420px; }
+    .webs-x, .webs-f, .bot-x, .bot-f { grid-column: 1 / -1; }
+    .cierre { padding: 56px 40px; }
+    .c-t, .c-a { grid-column: 1 / -1; }
+    .c-a { justify-self: start; align-items: flex-start; }
+  }
+  @media (max-width: 767px) {
+    .p-grid { margin-top: 28px; row-gap: 32px; }
+    .p-cta :global(.btn) { flex: 1 1 100%; }
+    .p-fig { max-width: none; }
+    .cierre { padding: 44px 24px; border-radius: 14px; }
+    .c-a { width: 100%; }
+    .c-a :global(.btn) { width: 100%; }
+  }
+</style>

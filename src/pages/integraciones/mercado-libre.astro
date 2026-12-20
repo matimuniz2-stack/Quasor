@@ -1,0 +1,54 @@
+---
+// /integraciones/mercado-libre: los contactos que dejan los compradores en los avisos.
+// Textos: src/content/integraciones.ts (contenido/integraciones.md § D).
+import Pagina from '../../layouts/Pagina.astro';
+import Faq from '../../components/Faq.astro';
+import ActividadML from '../../components/integraciones/ActividadML.astro';
+import Filas from '../../components/integraciones/Filas.astro';
+import YaLoUsan from '../../components/integraciones/YaLoUsan.astro';
+import Enlaces from '../../components/integraciones/Enlaces.astro';
+import { mercadoLibre as x } from '../../content/integraciones';
+import { NOTA_DEMO, cierre } from '../../content/home';
+---
+<Pagina
+  title={x.title}
+  description={x.description}
+  crumbs={[{ label: 'Integraciones', href: '/integraciones' }, { label: x.crumb }]}
+  slug="mercadolibre"
+  h1={x.h1}
+  h1Soft={x.h1Soft}
+  lead={x.lead}
+  note={NOTA_DEMO}
+  closing={cierre}
+>
+  <ActividadML slot="figure" />
+
+  <section class="sec" aria-label="Cómo funciona">
+    <div class="wrap">
+      <div class="sec-in">
+        <Filas items={x.filas} />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label={x.usan.label}>
+    <div class="wrap">
+      <div class="sec-in">
+        <YaLoUsan {...x.usan} />
+        <div class="enl"><Enlaces links={x.enlaces} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <Faq items={x.preguntas} />
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .enl { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); }
+</style>

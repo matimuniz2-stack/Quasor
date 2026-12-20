@@ -1,0 +1,133 @@
+---
+// 3 · Cómo funciona (firma 1, «el recorrido de una consulta»): cuatro pasos sobre un
+// riel; al entrar en pantalla un punto ámbar lo recorre una sola vez. Cada paso tiene un
+// fragmento quieto del producto (inmobiliaria, datos de ejemplo). Abajo, una línea mono con
+// cada cuánto entra cada canal (antes era una tabla de una pantalla entera, que repetía el
+// paso 01 y la pregunta frecuente). La /ig enlaza a esta sección: el id «como-funciona» no
+// se cambia.
+import SectionHead from '../SectionHead.astro';
+import Quasor from '../Quasor.astro';
+import { comoFunciona as c, publicidad } from '../../content/home';
+
+const mejor = publicidad.tabla.filas.find((f) => f.mejor)!;
+const verbos = ['entra', 'se asigna', 'avanza', 'se mide'];
+---
+<section class="sec" id="como-funciona" aria-labelledby="como-t">
+  <div class="wrap">
+    <div class="sec-in">
+      <SectionHead title={c.title} soft={c.soft} id="como-t" />
+
+      <div class="steps-w" data-gesto>
+      <span class="rail" aria-hidden="true"><span class="pulse"></span></span>
+      <Quasor pose="corriendo" size={96} class="qz-walk" />
+      <ol class="steps">
+        {c.pasos.map((p, i) => (
+          <li class="step">
+            <span class="node" aria-hidden="true"></span>
+            <p class="meta k">{p.n} · {verbos[i]}</p>
+            <h3 class="h3">{p.title}</h3>
+            <p class="txt">{p.text}</p>
+            <div class="frag" aria-hidden="true">
+              {i === 0 && (
+                <div class="f-ficha">
+                  <p class="f-name">Carla B.</p>
+                  <p class="f-sub">Departamento 2 amb en Plaza Colón</p>
+                  <p class="f-chips"><span>Meta Ads</span><span>Tu web</span></p>
+                  <p class="meta f-meta">una sola ficha · 2 canales</p>
+                </div>
+              )}
+              {i === 1 && (
+                <div class="f-push">
+                  <p class="f-push-h meta"><span class="f-app">{c.aviso.app}</span><span>{c.aviso.cuando}</span></p>
+                  <p class="f-push-t">{c.aviso.titulo}</p>
+                  <p class="f-push-b">{c.aviso.cuerpo}</p>
+                </div>
+              )}
+              {i === 2 && (
+                <ul class="f-stages">
+                  {c.etapas.map((e, k) => (
+                    <li class:list={[{ done: k < c.etapaActual, now: k === c.etapaActual }]}>{e}</li>
+                  ))}
+                </ul>
+              )}
+              {i === 3 && (
+                <div class="f-cost">
+                  <p class="meta">costo por venta · {mejor.plataforma}</p>
+                  <p class="f-cost-n num">{mejor.costoVenta}</p>
+                  <p class="meta">{mejor.nombre}</p>
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      </div>
+      <p class="ejemplo foot">inmobiliaria · datos de ejemplo</p>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .steps-w { position: relative; margin-top: 48px; }
+  .steps {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: 24px;
+  }
+  .rail { position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: var(--line-2); }
+  .pulse {
+    position: absolute; top: -4px; left: 0; width: 9px; height: 9px; margin-left: -4px; border-radius: 50%;
+    background: var(--amber); opacity: 0;
+  }
+  .steps-w:global(.in) .pulse { animation: pasa 2.4s var(--ease) .2s 1 both; }
+  @keyframes pasa {
+    0% { left: 0; opacity: 0; }
+    8% { opacity: 1; }
+    88% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+  }
+  .step { position: relative; display: grid; grid-row: span 5; grid-template-rows: subgrid; min-width: 0; }
+  .node {
+    width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--ink); position: relative; z-index: 1;
+  }
+  .k { margin: 18px 0 0; }
+  .step .h3 { margin-top: 8px; text-wrap: balance; }
+  .txt { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); max-width: 32ch; }
+  .frag { display: flex; padding-top: 24px; }
+  .frag > * {
+    flex: 1; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 14px 16px; margin: 0;
+  }
+  .frag p { margin: 0; }
+  .f-name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .f-sub { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-top: 2px !important; }
+  .f-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px !important; }
+  .f-chips span { font-size: 13px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
+  .f-meta { margin-top: 12px !important; font-size: 12px; }
+  .f-push-h { display: flex; justify-content: space-between; font-size: 12px; }
+  .f-app { color: var(--ink); font-weight: 500; }
+  .f-push-t { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin-top: 8px !important; }
+  .f-push-b { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-top: 2px !important; }
+  .f-stages { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .f-stages li {
+    font-size: 14px; line-height: 1; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line);
+    color: var(--ink-3); align-self: flex-start;
+  }
+  .f-stages li.done { color: var(--ink-2); }
+  .f-stages li.now { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .f-cost-n { font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin: 8px 0 6px !important; }
+  .foot { margin: 14px 0 0; text-align: right; }
+
+
+  @media (max-width: 1023px) {
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; row-gap: 40px; }
+    .step { display: flex; flex-direction: column; grid-row: auto; }
+    .frag { margin-top: auto; }
+    .rail, .node { display: none; }
+    .k { margin-top: 0; }
+  }
+  @media (max-width: 767px) {
+    .steps-w { margin-top: 36px; }
+    .steps { grid-template-columns: 1fr; row-gap: 36px; }
+    .canales-l { flex-direction: column; }
+  }
+</style>

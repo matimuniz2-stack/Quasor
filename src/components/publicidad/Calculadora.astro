@@ -1,0 +1,228 @@
+---
+// Calculadora de consultas sin responder (isla de JS sin framework, ≈2 KB con gzip).
+// Sin JS se ve el ejemplo resuelto, quieto: los campos muestran el dato de ejemplo como
+// texto y los resultados salen de las mismas funciones (./calculo.ts) que usa el
+// navegador. Con JS, los campos se editan y la cuenta se rehace a los 300 ms de dejar
+// de escribir. Nada se guarda ni se manda: solo el número de consultas sin contestar
+// viaja en el botón (data-sin-responder), para el mensaje de WhatsApp.
+import DemoButton from '../DemoButton.astro';
+import { calculadora as k } from '../../content/medir-publicidad';
+import { EJEMPLO, LIMITES, calcular, enCampo, type Campo } from './calculo';
+
+const r = calcular(EJEMPLO);
+if (r.estado !== 'ok') throw new Error('El ejemplo de la calculadora tiene que dar un resultado.');
+
+type CampoDef = { id: string; label: string; ayuda: string; tipo: string };
+const pre = (c: CampoDef) => (c.tipo === 'pesos' ? '$' : null);
+const suf = (c: CampoDef) => (c.tipo === 'decimal' ? 'de 100' : c.tipo === 'porcentaje' ? '%' : null);
+const valor = (c: CampoDef) => enCampo(EJEMPLO[c.id as Campo], LIMITES[c.id as Campo].dec);
+const modo = (c: CampoDef) => (c.tipo === 'decimal' || c.tipo === 'porcentaje' ? 'decimal' : 'numeric');
+const todos: CampoDef[] = [...k.campos];
+const q: CampoDef = k.ajustar.campo;
+---
+<div class="calc" data-calc>
+  <form class="c-datos" action="#" novalidate aria-label="Tus datos">
+    <p class="meta c-rot">{k.rotuloDatos.toLowerCase()}</p>
+    {[...todos, q].map((c) => {
+      const field = (
+        <div class="campo" data-campo={c.id}>
+          <label class="c-lab" for={`calc-${c.id}`}>{c.label}</label>
+          <div class:list={['c-box', { 'has-pre': pre(c), 'has-suf': suf(c) }]}>
+            {pre(c) && <span class="c-pre" aria-hidden="true">{pre(c)}</span>}
+            <input
+              class="c-in"
+              id={`calc-${c.id}`}
+              name={c.id}
+              type="text"
+              inputmode={modo(c)}
+              autocomplete="off"
+              spellcheck="false"
+              value={valor(c)}
+              aria-describedby={`calc-${c.id}-ayuda`}
+            />
+            <span class="c-static" aria-hidden="true">{valor(c)}</span>
+            {suf(c) && <span class="c-suf" aria-hidden="true">{suf(c)}</span>}
+          </div>
+          <p class="c-ayuda" id={`calc-${c.id}-ayuda`} data-ayuda={c.ayuda}>{c.ayuda}</p>
+        </div>
+      );
+      return c.id === q.id
+        ? <details class="ajustar"><summary>{k.ajustar.resumen}<span class="pm" aria-hidden="true"></span></summary>{field}</details>
+        : field;
+    })}
+  </form>
+
+  <div class="c-res panel">
+    <div class="c-out" aria-live="polite">
+      <p class="c-aviso" data-r="aviso" hidden></p>
+      <div data-r="ok">
+        <div class="bl bl-sin">
+          <p class="r-h"><span data-r="sin-pre">{r.sin.pre}</span><b data-r="sin-b">{r.sin.b}</b><span data-r="sin-post">{r.sin.post}</span></p>
+          <p class="f" data-r="sin-f">{r.sinF}</p>
+        </div>
+        <div class="bl">
+          <h3 class="h3 bl-t">{k.cuenta1.label} <span class="meta tag">{k.cuenta1.nota}</span></h3>
+          <p class="r-h" data-r="c1-h"><span data-r="c1-pre">{r.c1!.pre}</span><b data-r="c1-b">{r.c1!.b}</b><span data-r="c1-post">{r.c1!.post}</span></p>
+          <p class="r-h" data-r="c1-aviso" hidden></p>
+          <ul class="fs" data-r="c1-f">{r.c1F.map((l) => <li>{l}</li>)}</ul>
+        </div>
+        <div class="bl">
+          <h3 class="h3 bl-t">{k.cuenta2.label} <span class="meta tag">{k.cuenta2.nota}</span></h3>
+          <p class="r-h"><span data-r="c2-pre">{r.c2.pre}</span><b data-r="c2-b">{r.c2.b}</b><span data-r="c2-post">{r.c2.post}</span></p>
+          <ul class="fs" data-r="c2-f">{r.c2F.map((l) => <li>{l}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+    <ul class="notas">{k.notas.map((n) => <li>{n}</li>)}</ul>
+    <div class="c-cta">
+      <DemoButton lugar="calculadora" label={k.boton} />
+    </div>
+  </div>
+</div>
+
+<script>
+  import { LIMITES, calcular, enCampo, errorCampo, leer, type Campo, type Datos } from './calculo';
+
+  const root = document.querySelector<HTMLElement>('[data-calc]');
+  if (root) {
+    const ids = Object.keys(LIMITES) as Campo[];
+    const input = (id: Campo) => root.querySelector<HTMLInputElement>(`#calc-${id}`)!;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+    const btn = root.querySelector<HTMLElement>('[data-demo]');
+    const setText = (k: string, v: string) => { const el = out(k); if (el.textContent !== v) el.textContent = v; };
+    const setList = (k: string, lines: string[]) => {
+      const ul = out(k);
+      if ([...ul.children].map((li) => li.textContent).join('\n') === lines.join('\n')) return;
+      ul.replaceChildren(...lines.map((l) => Object.assign(document.createElement('li'), { textContent: l })));
+    };
+
+    const datos = (): Datos => Object.fromEntries(ids.map((id) => [id, leer(input(id).value, LIMITES[id].dec)])) as Datos;
+
+    function marcarCampos(d: Datos) {
+      for (const id of ids) {
+        const err = errorCampo(id, d[id]);
+        const el = input(id);
+        const ayuda = root!.querySelector<HTMLElement>(`#calc-${id}-ayuda`)!;
+        if (err) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+        ayuda.classList.toggle('is-err', !!err);
+        ayuda.textContent = err ?? ayuda.dataset.ayuda ?? '';
+        if (err) root!.querySelector<HTMLDetailsElement>('.ajustar:has(.is-err)')?.setAttribute('open', '');
+      }
+    }
+
+    function render() {
+      const d = datos();
+      marcarCampos(d);
+      const r = calcular(d);
+      const ok = r.estado === 'ok';
+      out('aviso').hidden = ok;
+      out('ok').hidden = !ok;
+      if (!ok) {
+        setText('aviso', r.aviso);
+        btn?.removeAttribute('data-sin-responder');
+        return;
+      }
+      setText('sin-pre', r.sin.pre); setText('sin-b', r.sin.b); setText('sin-post', r.sin.post);
+      setText('sin-f', r.sinF);
+      out('c1-h').hidden = !r.c1;
+      out('c1-aviso').hidden = !r.c1Aviso;
+      if (r.c1) { setText('c1-pre', r.c1.pre); setText('c1-b', r.c1.b); setText('c1-post', r.c1.post); }
+      setText('c1-aviso', r.c1Aviso ?? '');
+      setList('c1-f', r.c1F);
+      setText('c2-pre', r.c2.pre); setText('c2-b', r.c2.b); setText('c2-post', r.c2.post);
+      setList('c2-f', r.c2F);
+      btn?.setAttribute('data-sin-responder', String(r.sinContestar));
+    }
+
+    let usada = false;
+    let espera = 0;
+    root.addEventListener('input', () => {
+      if (!usada) { usada = true; window.plausible?.('Calculadora usada'); }
+      clearTimeout(espera);
+      espera = window.setTimeout(render, 300);
+    });
+    // Al salir del campo: separador de miles en los montos y un decimal en los porcentajes.
+    root.addEventListener('change', (e) => {
+      const el = e.target;
+      if (!(el instanceof HTMLInputElement) || !el.classList.contains('c-in')) return;
+      const id = el.name as Campo;
+      const v = leer(el.value, LIMITES[id].dec);
+      if (v !== null && errorCampo(id, v) === null) el.value = enCampo(v, LIMITES[id].dec);
+    });
+    root.querySelector('form')?.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(espera); render(); });
+    // Si el navegador devolvió valores (volver atrás), la cuenta se rehace con esos.
+    render();
+  }
+</script>
+
+<style>
+  .calc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; margin-top: 40px; align-items: start; }
+  .c-datos { grid-column: 1 / span 5; }
+  .c-res { grid-column: 7 / span 6; padding: 28px 28px 24px; }
+  .c-rot { margin: 0 0 8px; }
+
+  .campo { padding: 16px 0 14px; border-top: 1px solid var(--line); }
+  .c-lab { display: block; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink); }
+  .c-box { position: relative; display: flex; align-items: center; margin-top: 10px; max-width: 320px; }
+  .c-in, .c-static {
+    width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--r-btn);
+    background: var(--white); color: var(--ink); font: inherit; font-size: 18px; font-weight: 500; letter-spacing: -0.01em;
+  }
+  .c-static { display: flex; align-items: center; background: var(--bg-2); border-color: var(--line); }
+  .has-pre .c-in, .has-pre .c-static { padding-left: 30px; }
+  .has-suf .c-in, .has-suf .c-static { padding-right: 72px; }
+  .c-in:hover { border-color: var(--ink-3); }
+  .c-in:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+  .c-in[aria-invalid] { border-color: var(--neg); }
+  .c-pre, .c-suf { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; color: var(--ink-3); font-size: 16px; pointer-events: none; }
+  .c-pre { left: 14px; }
+  .c-suf { right: 14px; font-family: var(--mono); font-size: 13px; }
+  .c-ayuda { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-3); max-width: 44ch; }
+  .c-ayuda:global(.is-err) { color: var(--neg); }
+  /* Sin JS: el dato de ejemplo como texto quieto. Con JS: el campo. */
+  :global(html:not(.js)) .c-in { display: none; }
+  :global(html.js) .c-static { display: none; }
+
+  .ajustar { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ajustar summary {
+    display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; list-style: none;
+    font-size: 15px; font-weight: 500; color: var(--ink-2);
+  }
+  .ajustar summary::-webkit-details-marker { display: none; }
+  .ajustar summary:hover { color: var(--ink); }
+  .ajustar .campo { padding-top: 4px; border-top: 0; }
+  .pm { position: relative; width: 12px; height: 12px; }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 0; top: 5.5px; width: 12px; height: 1.5px; background: var(--ink-3); transition: transform .2s var(--ease); }
+  .pm::after { transform: rotate(90deg); }
+  .ajustar[open] .pm::after { transform: rotate(0deg); }
+
+  .c-aviso { margin: 0; font-size: 20px; line-height: 1.4; letter-spacing: -0.015em; color: var(--ink); }
+  .bl + .bl { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .bl-sin .r-h { font-size: 24px; }
+  .bl-t { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: 16px; color: var(--ink-2); font-weight: 500; }
+  .tag { font-size: 12px; }
+  .r-h { margin: 8px 0 0; font-size: 20px; line-height: 1.35; letter-spacing: -0.015em; color: var(--ink-2); }
+  .bl-sin .r-h { margin-top: 0; }
+  .r-h b { color: var(--ink); font-weight: 600; }
+  .f, .fs { margin: 10px 0 0; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; color: var(--ink-3); overflow-wrap: anywhere; }
+  .fs { list-style: none; padding: 0; }
+  .fs li + li { margin-top: 4px; }
+
+  .notas { margin: 24px 0 0; padding: 18px 0 0; list-style: none; border-top: 1px solid var(--line); }
+  .notas li { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+  .notas li + li { margin-top: 8px; }
+  .notas li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--line-2); }
+  .c-cta { margin-top: 22px; }
+
+  @media (max-width: 1023px) {
+    .c-datos, .c-res { grid-column: 1 / -1; }
+    .c-box { max-width: none; }
+  }
+  @media (max-width: 767px) {
+    .calc { margin-top: 28px; row-gap: 24px; }
+    .c-res { padding: 20px 16px 18px; margin-left: calc(-1 * var(--gut) + 8px); margin-right: calc(-1 * var(--gut) + 8px); }
+    .bl-sin .r-h { font-size: 21px; }
+    .r-h, .c-aviso { font-size: 18px; }
+    .c-cta :global(.btn) { width: 100%; white-space: normal; text-align: center; line-height: 1.25; padding-top: 8px; padding-bottom: 8px; }
+  }
+</style>

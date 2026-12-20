@@ -1,0 +1,66 @@
+---
+// «Ya lo usan»: una línea de texto y los logos de los clientes que la usan, chicos y en
+// gris (como en la home). Sin cifras. Senderos va en texto porque no hay logo.
+import { Image } from 'astro:assets';
+import zamboni from '../../assets/clientes/cl-zamboni.png';
+import mg from '../../assets/clientes/cl-mg.png';
+import chery from '../../assets/clientes/cl-chery.png';
+import fiat from '../../assets/clientes/cl-fiat.svg';
+import type { Cliente } from '../../content/integraciones';
+
+interface Props {
+  label: string;
+  texto: string;
+  clientes: Cliente[];
+}
+const { label, texto, clientes } = Astro.props;
+const LOGOS = {
+  zamboni: { img: zamboni, alt: 'Zamboni Negocios Inmobiliarios', h: 30 },
+  mg: { img: mg, alt: 'MG', h: 34 },
+  chery: { img: chery, alt: 'Chery', h: 20 },
+  fiat: { img: fiat, alt: 'Fiat', h: 24 },
+  senderos: { img: null, alt: 'Senderos', h: 0 },
+} as const;
+---
+<div class="usan">
+  <div class="u-t">
+    <p class="meta">{label.toLowerCase()}</p>
+    <p class="u-x">{texto}</p>
+  </div>
+  <ul class="u-l">
+    {clientes.map((c) => {
+      const l = LOGOS[c];
+      return (
+        <li>
+          {l.img
+            ? <Image src={l.img} alt={l.alt} height={l.h} densities={[1, 2]} loading="lazy" />
+            : <span class="txt-logo">{l.alt}</span>}
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+<style>
+  .usan { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 20px; align-items: center; }
+  .u-t { grid-column: 1 / span 6; }
+  .u-t .meta { margin: 0 0 8px; }
+  .u-x { margin: 0; font-size: 18px; line-height: 1.45; letter-spacing: -0.01em; max-width: 46ch; }
+  .u-l { grid-column: 7 / span 6; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .u-l li {
+    display: grid; place-items: center; min-width: 120px; height: 72px; padding: 0 22px;
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--r-panel);
+  }
+  img, .txt-logo { filter: grayscale(1); opacity: .72; transition: filter .3s var(--ease), opacity .3s var(--ease); }
+  .u-l li:hover img, .u-l li:hover .txt-logo { filter: none; opacity: 1; }
+  img { width: auto; }
+  .txt-logo { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  @media (max-width: 1023px) {
+    .u-t, .u-l { grid-column: 1 / -1; }
+  }
+  @media (max-width: 767px) {
+    .u-x { font-size: 17px; }
+    .u-l { gap: 8px; }
+    .u-l li { min-width: 0; flex: 1 1 100px; height: 64px; padding: 0 12px; }
+  }
+</style>

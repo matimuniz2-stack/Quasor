@@ -1,0 +1,45 @@
+---
+// Dos columnas de texto con un filete al medio («En Tokko | En Quasor», «Hoy | Con
+// Quasor»). Es texto, no una pantalla del producto: sin íconos ni logos. En la compu es una
+// tabla; en el celu cada fila se apila (primero la de la izquierda, en gris).
+interface Props {
+  columnas: [string, string];
+  filas: [string, string][];
+  label?: string;
+}
+const { columnas, filas, label } = Astro.props;
+---
+<div class="cmp" role="table" aria-label={label ?? `${columnas[0]} y ${columnas[1]}`}>
+  <div class="cmp-r cmp-head" role="row">
+    <span class="th" role="columnheader">{columnas[0]}</span>
+    <span class="th" role="columnheader">{columnas[1]}</span>
+  </div>
+  {filas.map(([a, b]) => (
+    <div class="cmp-r" role="row">
+      <span class:list={['cmp-a', { vacia: !a }]} role="cell" data-col={columnas[0]}>{a ? a : <span class="sr-only">—</span>}</span>
+      <span class="cmp-b" role="cell" data-col={columnas[1]}>{b}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .cmp { margin-top: 40px; border-top: 1px solid var(--line); }
+  .cmp-r { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+  .cmp-r > span { padding: 16px 24px 16px 0; font-size: 16px; line-height: 1.5; }
+  .cmp-r > span + span { padding-left: 24px; border-left: 1px solid var(--line); }
+  .cmp-head > span { padding-top: 12px; padding-bottom: 10px; }
+  .cmp-a { color: var(--ink-3); }
+  .cmp-b { color: var(--ink); font-weight: 500; }
+  @media (max-width: 767px) {
+    .cmp { margin-top: 28px; }
+    .cmp-head { display: none; }
+    .cmp-r { grid-template-columns: 1fr; padding: 14px 0; }
+    .cmp-r > span, .cmp-r > span + span { padding: 0; border-left: 0; font-size: 15px; }
+    .cmp-r > span::before {
+      content: attr(data-col); display: block; margin-bottom: 2px;
+      font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--ink-3); text-transform: lowercase;
+    }
+    .cmp-r > span + span { margin-top: 10px; }
+    .cmp-a.vacia { display: none; }
+  }
+</style>

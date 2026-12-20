@@ -1,0 +1,90 @@
+---
+// /integraciones: una fila por integración (no tarjetas iguales con ícono). En la
+// compu es una tabla de cuatro columnas; en el celu cada fila se apila. Logos en gris
+// (en color al pasar el mouse), solo de Meta, Tokko, Mercado Libre y Google.
+import { Image } from 'astro:assets';
+import meta from '../../assets/logos/meta.svg';
+import tokko from '../../assets/logos/tokko.png';
+import mercadolibre from '../../assets/logos/mercadolibre.svg';
+import google from '../../assets/logos/google-ads.svg';
+import { indice } from '../../content/integraciones';
+
+const LOGOS = { meta, tokko, mercadolibre, google } as const;
+const { columnas, filas, nota } = indice.lista;
+---
+<div class="li">
+  <div class="panel">
+    <table>
+      <thead>
+        <tr>{columnas.map((c) => <th class="th" scope="col">{c}</th>)}</tr>
+      </thead>
+      <tbody>
+        {filas.map((f) => (
+          <tr class:list={[{ link: f.href }]}>
+            <th scope="row">
+              <span class="nm">
+                <span class="lg" aria-hidden="true">
+                  {f.logo
+                    ? <Image src={LOGOS[f.logo as keyof typeof LOGOS]} alt="" width={24} densities={[1, 2]} loading="lazy" />
+                    : <svg viewBox="0 0 24 24" width="24" height="24"><rect x="4" y="5" width="16" height="14" rx="2" /><path d="M4 9h16M8 13h8M8 16h5" /></svg>}
+                </span>
+                {f.href
+                  ? <a href={f.href}><span class="nm-t">{f.nombre}</span><span class="arr" aria-hidden="true">→</span></a>
+                  : <span class="tx">{f.nombre}</span>}
+              </span>
+            </th>
+            <td data-l={columnas[1]}>{f.trae}</td>
+            <td data-l={columnas[2]}>{f.cuando}</td>
+            <td data-l={columnas[3]} class="rb">{f.rubro}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="nota body">{nota}</p>
+</div>
+
+<style>
+  .li { margin-top: 40px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 18px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 15px; line-height: 1.5; }
+  thead th { background: var(--bg); padding-top: 12px; padding-bottom: 10px; font-size: 11px; line-height: 1.4; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  td { color: var(--ink-2); }
+  thead th:nth-child(1) { width: 24%; }
+  thead th:nth-child(2) { width: 36%; }
+  thead th:nth-child(4) { width: 12%; }
+  .rb { color: var(--ink-3); }
+  tbody th { font-weight: 600; letter-spacing: -0.01em; }
+  .nm { display: flex; align-items: flex-start; gap: 12px; }
+  /* Logos a 24 px (antes 16 a 20: no se reconocían). */
+  .lg { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); margin-top: -4px; }
+  .lg :global(img) { width: 24px; height: auto; filter: grayscale(1); opacity: .8; transition: filter .25s var(--ease), opacity .25s var(--ease); }
+  .lg svg { fill: none; stroke: var(--ink-3); stroke-width: 1.4; stroke-linecap: round; }
+  tr:hover .lg :global(img) { filter: none; opacity: 1; }
+  .nm a, .tx { display: inline-flex; align-items: flex-start; gap: 6px; min-height: 40px; padding-top: 1px; }
+  .nm a { color: var(--ink); }
+  .nm-t { border-bottom: 1px solid var(--line-2); transition: border-color .18s var(--ease); }
+  .nm a:hover .nm-t { border-color: var(--ink); }
+  .nm a .arr { color: var(--ink-3); transition: transform .2s var(--ease); }
+  .nm a:hover .arr { transform: translateX(3px); color: var(--ink); }
+  /* Toda la fila lleva a la página (el link estira su área). */
+  tr.link { position: relative; }
+  tr.link .nm a::after { content: ''; position: absolute; inset: 0; }
+  tr.link:hover { background: var(--bg); }
+  .nota { margin-top: 16px; font-size: 14.5px; }
+
+  @media (max-width: 767px) {
+    .li { margin-top: 28px; }
+    thead { display: none; }
+    table, tbody, tr, th, td { display: block; }
+    tr { padding: 16px 16px 14px; border-bottom: 1px solid var(--line); }
+    tbody tr:last-child { border-bottom: 0; }
+    th, td { padding: 0; border: 0; }
+    td { margin-top: 10px; font-size: 14.5px; }
+    td::before { content: attr(data-l); display: block; margin-bottom: 2px; font-family: var(--mono); font-size: 12px; color: var(--ink-3); text-transform: lowercase; }
+    .nm { align-items: center; }
+    .lg { margin-top: 0; }
+    .nm a, .tx { align-items: center; padding-top: 0; }
+  }
+</style>

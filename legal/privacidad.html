@@ -602,7 +602,7 @@
     <div class="kicker">LEGAL</div>
     <h1>Política de <em>privacidad</em>.</h1>
 
-    <div class="updated">Última actualización: 23 de mayo de 2026</div>
+    <div class="updated">Última actualización: 19 de diciembre de 2026</div>
 
     <p>En Quasor ofrecemos un CRM para inmobiliarias y concesionarias argentinas. Eso implica que manejamos datos —los tuyos, y los de tus clientes. Esta política explica <strong>qué hacemos con esos datos, cómo los protegemos, y qué derechos tenés</strong> sobre ellos. Está escrita en español llano, no en lenguaje legal impenetrable. Si algo no queda claro, escribinos a <a href="mailto:privacidad@quasor.io">privacidad@quasor.io</a>.</p>
 
@@ -612,10 +612,10 @@
 
     <h2><span class="num">01</span>Qué datos recopilamos</h2>
     <h3>Datos que nos das directamente</h3>
-    <p>Cuando contratás Quasor nos compartís información de tu empresa: nombre, email, teléfono, dirección fiscal, y las credenciales de las plataformas que integramos (Meta Business, Google Ads, tu CRM actual, WhatsApp Business, etc.). Esta información es necesaria para configurar y operar el sistema.</p>
+    <p>Cuando contratás Quasor nos compartís información de tu empresa: nombre, email, teléfono, dirección fiscal, los permisos de acceso a las plataformas que conectás (Meta, Google Ads, Google Calendar y Mercado Libre, que se autorizan por OAuth, o la clave de API de Tokko Broker) y, si querés traerlos, los datos de tu sistema anterior para importarlos. Esta información es necesaria para configurar y operar el sistema.</p>
 
     <h3>Datos generados por el uso del sistema</h3>
-    <p>Una vez que el CRM está en marcha, la plataforma almacena los datos operativos del día a día de tu inmobiliaria o concesionaria: <strong>leads</strong> recibidos desde tus integraciones, <strong>asignación de cada lead a un vendedor</strong> de tu equipo y a una <strong>propiedad o unidad</strong> del catálogo, <strong>agendas</strong> de visitas y reuniones, <strong>recibos</strong> y datos de cobro, interacciones registradas con el cliente, métricas de conversión, y cualquier información que fluya desde tus integraciones externas (formularios de Meta Lead Ads, Google Ads, WhatsApp Business, Tokobroker, etc.).</p>
+    <p>Una vez que el CRM está en marcha, la plataforma almacena los datos operativos del día a día de tu inmobiliaria o concesionaria: <strong>leads</strong> recibidos desde tus integraciones, <strong>asignación de cada lead a un vendedor</strong> de tu equipo y a una <strong>propiedad o unidad</strong> del catálogo, <strong>tareas</strong>, visitas y seguimientos, <strong>presupuestos</strong>, reservas y ventas, interacciones registradas con el cliente (incluido cuándo abre un presupuesto o una ficha que le mandaste por link), métricas de conversión y de inversión publicitaria, las conversaciones con <strong>Quasor IA</strong> si la usás, y la información que llega desde tus integraciones (formularios de Meta y de Google Ads, Mercado Libre, Tokko Broker, el formulario de tu sitio web, los formularios de Quasor que compartís por QR o link, etc.).</p>
 
     <h3>Datos técnicos y de uso</h3>
     <p>Recopilamos automáticamente datos técnicos básicos: dirección IP, navegador, dispositivo, páginas visitadas dentro del sistema, y timestamps de actividad. Los usamos para monitoreo, seguridad y mejora del producto.</p>
@@ -632,23 +632,37 @@
     <h2><span class="num">03</span>Qué NO hacemos con los datos</h2>
     <ul>
       <li><strong>No los vendemos</strong> a terceros. Ni a brokers de datos, ni a anunciantes, ni a nadie.</li>
-      <li><strong>No los usamos para entrenar modelos de IA</strong> genéricos. Si dentro de tu cuenta usamos IA (scoring de leads, por ejemplo), el modelo corre sobre tus datos, para darte a vos el beneficio, sin mezclarlos con otros clientes.</li>
+      <li><strong>No los usamos para entrenar modelos de IA</strong> genéricos. Si usás Quasor IA, el asistente trabaja sobre los datos de tu empresa para responderte a vos, sin mezclarlos con los de otros clientes. Los proveedores de IA que usamos (Anthropic y OpenAI, ver el punto 04) reciben esos datos por su API, en condiciones que no les permiten usarlos para entrenar sus modelos.</li>
       <li><strong>No compartimos con terceros</strong>, salvo las excepciones puntuales del próximo punto.</li>
     </ul>
 
     <h2><span class="num">04</span>Con quién compartimos datos</h2>
-    <p>Sólo con proveedores necesarios para operar el servicio, y sólo lo mínimo indispensable:</p>
+    <p>Sólo con proveedores necesarios para operar el servicio, y sólo lo mínimo indispensable. Los proveedores que tratan datos por cuenta nuestra los usan únicamente para prestarnos ese servicio, bajo sus propias condiciones de seguridad y protección de datos:</p>
     <ul>
-      <li><strong>Proveedores de infraestructura</strong> (Google Cloud): para alojar la base de datos y los servidores. Firman acuerdos de confidencialidad con nosotros.</li>
-      <li><strong>Plataformas que vos conectás:</strong> cuando autorizás una integración con Meta (Facebook/Instagram), Google Ads, WhatsApp Business, <strong>Tokobroker</strong> u otra plataforma, los datos fluyen entre esas plataformas y Quasor según los permisos puntuales que otorgaste durante la autenticación. Nunca accedemos a páginas, cuentas o datos que no hayas conectado expresamente, y nunca publicamos contenido en tu nombre. Cumplimos con las <a href="https://developers.facebook.com/terms" target="_blank" rel="noopener noreferrer">Platform Terms de Meta</a> y sus Developer Policies.</li>
+      <li><strong>Railway</strong> (Estados Unidos): aloja los servidores, la base de datos y la caché del sistema, en la región US East (Virginia).</li>
+      <li><strong>Cloudflare</strong> (Estados Unidos): guarda en <strong>Cloudflare R2</strong> los archivos que se cargan (fotos, PDF y adjuntos) y la copia de seguridad diaria de la base, protege la red y los dominios, y filtra robots en los formularios públicos con <strong>Turnstile</strong>.</li>
+      <li><strong>Sentry</strong> (Estados Unidos): recibe los reportes de errores técnicos del servidor para que podamos arreglarlos. Está configurado para no enviar direcciones IP, cookies, datos del usuario ni el contenido de los pedidos.</li>
+      <li><strong>Anthropic</strong> (Estados Unidos): procesa los pedidos a <strong>Quasor IA</strong>, el asistente que cada empresa puede activar, y algunas clasificaciones automáticas (por ejemplo, reconocer por qué propiedad o modelo consultó un lead a partir del nombre del anuncio o de una respuesta del formulario).</li>
+      <li><strong>OpenAI</strong> (Estados Unidos): pasa a texto los audios que un usuario le dicta a Quasor IA (con el micrófono de la app o con notas de voz por Telegram).</li>
+      <li><strong>MailerSend</strong>: envía los mails del sistema (por ejemplo, aviso de lead asignado, tareas o recuperación de contraseña).</li>
+      <li><strong>Telegram</strong>: si un usuario vincula su cuenta, el bot de Quasor le manda avisos y recibe sus mensajes y audios para Quasor IA.</li>
+      <li><strong>OpenStreetMap (Nominatim)</strong>: ubica en el mapa las direcciones que se cargan. Sólo recibe la dirección.</li>
+      <li><strong>Notificaciones en el celular o la compu:</strong> si un usuario las activa, viajan cifradas por el servicio de notificaciones de su navegador (Google, Apple o Mozilla).</li>
+      <li><strong>Plataformas que vos conectás:</strong> cuando autorizás una integración con Meta (Facebook/Instagram), Google Ads, Google Calendar, Mercado Libre, <strong>Tokko Broker</strong> u otra plataforma, los datos fluyen entre esas plataformas y Quasor según los permisos puntuales que otorgaste durante la autenticación. Nunca accedemos a páginas, cuentas o datos que no hayas conectado expresamente, y nunca publicamos contenido en tu nombre sin que lo pidas: lo único que sale de Quasor hacia una plataforma por acción de un usuario es la respuesta a una pregunta de Mercado Libre que ese usuario escribe y envía. Cumplimos con las <a href="https://developers.facebook.com/terms" target="_blank" rel="noopener noreferrer">Platform Terms de Meta</a> y sus Developer Policies.</li>
+      <li><strong>WhatsApp:</strong> Quasor tiene un botón que abre el chat con el lead en el WhatsApp del vendedor, con un mensaje ya escrito. Esa conversación pasa por WhatsApp, no por Quasor: no la recibimos ni la guardamos.</li>
       <li><strong>Autoridades</strong>: si una autoridad judicial argentina nos lo exige mediante orden válida, cumplimos la ley. Te avisaríamos salvo que la orden lo prohíba.</li>
     </ul>
 
     <h2><span class="num">05</span>Integración con Meta (Facebook e Instagram)</h2>
-    <p>Cuando un cliente de Quasor conecta su cuenta de Meta Business a la plataforma, accedemos a través de las APIs oficiales de Meta (Graph API, Marketing API, Lead Ads API) a los siguientes datos:</p>
+    <p>Cuando un cliente de Quasor conecta su cuenta de Meta Business a la plataforma, accedemos a través de las APIs oficiales de Meta (Graph API, Marketing API, Lead Ads API y, si la empresa activa Conversiones, Conversions API) a los siguientes datos:</p>
     <ul>
       <li><strong>Lista de páginas que el usuario administra</strong> (permiso <code>pages_show_list</code>): para que el cliente pueda elegir cuál o cuáles páginas conectar a Quasor.</li>
+      <li><strong>Páginas y cuentas publicitarias del portfolio comercial</strong> (permiso <code>business_management</code>): para listar las páginas y cuentas publicitarias que la empresa administra desde su portfolio comercial de Meta (Business Manager), que de otra forma no aparecerían, y que pueda elegir cuáles conectar.</li>
+      <li><strong>Nombre e ID de las páginas</strong> (permiso <code>pages_read_engagement</code>): para mostrar de qué página entra cada lead y elegir qué páginas de la cuenta publicitaria se conectan.</li>
+      <li><strong>Suscripción de la página a Quasor</strong> (permiso <code>pages_manage_metadata</code>): suscribimos la app a las páginas elegidas para que cada lead nuevo llegue al instante. No cambiamos ningún otro dato ni ajuste de la página.</li>
       <li><strong>Leads de formularios de Lead Ads</strong> (permiso <code>leads_retrieval</code>): nombre, email, teléfono y respuestas que el lead completó en el formulario, junto con el ID del lead, ID del formulario, ID de la página y fecha/hora del envío.</li>
+      <li><strong>Campañas y resultados de las cuentas publicitarias</strong> (permiso <code>ads_read</code>): nombres de las campañas, conjuntos y anuncios, y sus métricas (inversión, impresiones, clics y resultados), para atribuir cada lead al anuncio que lo trajo y calcular el costo por consulta y por venta.</li>
+      <li><strong>Conversiones, sólo si la empresa las activa</strong> (permiso <code>ads_management</code>): creamos o elegimos un conjunto de datos (dataset) en la cuenta publicitaria de la empresa y le enviamos a Meta, por la Conversions API, el avance de cada lead en el CRM (por ejemplo, cuando es contactado, agenda una visita o compra), para que Meta optimice las campañas de esa empresa hacia las consultas que avanzan. Cada evento lleva la etapa, la fecha, el valor y la moneda de la venta cuando corresponde y, para identificar a la persona, el ID del lead de Meta o su email, teléfono y nombre cifrados con hash SHA-256 (nunca en texto plano), más el identificador de clic de Meta si lo hay. No creamos, editamos ni pausamos anuncios, campañas, presupuestos ni públicos.</li>
       <li><strong>Perfil público</strong> (permiso <code>public_profile</code>): nombre y foto del perfil de Facebook del usuario que conectó la cuenta, usados sólo para mostrarlo como usuario autenticado en Quasor.</li>
     </ul>
     <p>Estos datos se sincronizan automáticamente al CRM del cliente. Aclaraciones importantes:</p>
@@ -662,9 +676,10 @@
     <p><strong>¿Cómo elimino mis datos?</strong> Si sos un lead que completó un formulario y querés que tus datos sean eliminados, seguí las instrucciones en <a href="/legal/eliminar-datos">Eliminar mis datos</a>.</p>
 
     <h2><span class="num">06</span>Integración con Google</h2>
-    <p>Cuando un cliente de Quasor conecta su cuenta de Google a la plataforma, accedemos a través de la <strong>Google Ads API</strong> a los siguientes datos, según los permisos que el cliente otorgue durante la autenticación OAuth:</p>
+    <p>Cuando un cliente de Quasor conecta su cuenta de Google a la plataforma, accedemos a través de la <strong>Google Ads API</strong> y, si el usuario conecta su calendario, de la <strong>Google Calendar API</strong>, a los siguientes datos, según los permisos que el cliente otorgue durante la autenticación OAuth:</p>
     <ul>
-      <li><strong>Google Ads</strong> (scope <code>https://www.googleapis.com/auth/adwords</code>): cuentas de Google Ads que el usuario administra, campañas, lead form assets configurados, y los datos de los <strong>leads</strong> que completaron formularios (nombre, email, teléfono y respuestas del formulario, junto con el ID del lead, ID del formulario, ID de la campaña y fecha/hora del envío). Usamos este acceso únicamente para sincronizar los leads al CRM del cliente.</li>
+      <li><strong>Google Ads</strong> (scope <code>https://www.googleapis.com/auth/adwords</code>): cuentas de Google Ads que el usuario administra, campañas, lead form assets configurados, las métricas de esas campañas (inversión, impresiones, clics y conversiones) y los datos de los <strong>leads</strong> que completaron formularios (nombre, email, teléfono y respuestas del formulario, junto con el ID del lead, ID del formulario, ID de la campaña y fecha/hora del envío). Usamos este acceso únicamente para sincronizar los leads al CRM del cliente y mostrarle cuánto le costó cada consulta y cada venta. No creamos ni modificamos campañas, anuncios ni presupuestos.</li>
+      <li><strong>Google Calendar</strong> (scope <code>https://www.googleapis.com/auth/calendar.app.created</code>), sólo si el usuario lo conecta: Quasor crea en su cuenta un calendario secundario llamado «Quasor» y trabaja sólo sobre ese calendario. Copia ahí las tareas del usuario que tienen fecha (título, fecha y hora, descripción, el nombre del lead, contacto u oportunidad vinculados y un link a la tarea) y, si el usuario mueve, renombra o borra uno de esos eventos desde Google, actualiza la tarea en Quasor. Este permiso no da acceso al resto de su agenda, y los eventos que no creó Quasor se ignoran.</li>
       <li><strong>Identificación de la cuenta</strong> (scopes <code>openid</code>, <code>https://www.googleapis.com/auth/userinfo.email</code>): email de la cuenta de Google del usuario que conectó la integración, usado sólo para identificar qué cuenta autenticó la conexión dentro de Quasor.</li>
     </ul>
 
@@ -684,22 +699,25 @@
       <li>No accedemos a cuentas que el usuario no haya conectado explícitamente.</li>
       <li>No almacenamos contraseñas de Google (la autenticación es vía OAuth).</li>
       <li>Si el usuario revoca los permisos desde <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>, dejamos de sincronizar nuevos datos de inmediato.</li>
+      <li>Si el usuario desconecta Google Calendar desde Quasor, borramos los tokens y los vínculos. El calendario «Quasor» y sus eventos quedan en su cuenta de Google, y los puede borrar desde ahí.</li>
     </ul>
     <p><strong>Roles de tratamiento:</strong> respecto a los datos de los leads obtenidos vía Google Ads Lead Forms, Quasor actúa como <em>encargado de tratamiento</em> (data processor) y la empresa que contrata el servicio es la <em>responsable</em> (data controller), tal como aclaramos para los datos provenientes de Meta.</p>
     <p><strong>¿Cómo elimino mis datos?</strong> Si sos un lead que completó un formulario de Google Ads y querés que tus datos sean eliminados, seguí las instrucciones en <a href="/legal/eliminar-datos">Eliminar mis datos</a>.</p>
 
-    <h2><span class="num">07</span>Integración con Tokobroker</h2>
-    <p>Cuando una inmobiliaria conecta su cuenta de <strong>Tokobroker</strong> a Quasor, sincronizamos automáticamente la información del catálogo de propiedades que la inmobiliaria administra en esa plataforma: dirección, características, fotos, precio y estado de cada propiedad. Esos datos se usan dentro del CRM para vincular cada lead con la propiedad por la que consultó y operar el resto del flujo (agendas de visita, recibos, asignación al vendedor).</p>
-    <p>No accedemos a información de Tokobroker que no sea estrictamente la del catálogo de la inmobiliaria que autorizó la conexión, y la sincronización se interrumpe en el momento en que la inmobiliaria revoca la integración o cancela el servicio.</p>
+    <h2><span class="num">07</span>Integraciones con Tokko Broker y Mercado Libre</h2>
+    <p>Cuando una inmobiliaria conecta su cuenta de <strong>Tokko Broker</strong> a Quasor (con su clave de API), sincronizamos automáticamente dos cosas: el catálogo de propiedades que administra en esa plataforma (dirección, características, fotos, precio y estado de cada propiedad) y las consultas que recibe ahí, incluidas las que le llegan desde portales a través de Tokko Broker (nombre, email, teléfono, mensaje, propiedad consultada y origen). Esos datos se usan dentro del CRM para crear el lead, vincularlo con la propiedad por la que consultó y operar el resto del flujo (tareas y visitas, asignación al vendedor).</p>
+    <p>No accedemos a información de Tokko Broker que no sea la del catálogo y las consultas de la inmobiliaria que autorizó la conexión, y la sincronización se interrumpe en el momento en que la inmobiliaria revoca la integración o cancela el servicio.</p>
+    <p>Cuando una empresa conecta su cuenta de <strong>Mercado Libre</strong> (por OAuth), sincronizamos sus publicaciones para vincularlas con el catálogo y recibimos las consultas que le hacen los interesados en esas publicaciones (preguntas, pedidos de contacto o de visita, y clics en llamar o en WhatsApp), con el nombre, el email y el teléfono que Mercado Libre comparta. Desde Quasor un usuario puede responder una pregunta, y esa respuesta se publica en Mercado Libre con la cuenta de la empresa. Si la empresa desconecta la integración, revocamos la autorización en Mercado Libre.</p>
 
     <h2><span class="num">08</span>Dónde viven tus datos</h2>
-    <p>Alojamos los datos en la infraestructura de <strong>Google Cloud</strong>, en la región <strong>US East (Virginia, Estados Unidos)</strong>, con redundancia diaria. Google Cloud es una de las plataformas de nube más usadas y certificadas del mundo (ISO 27001, SOC 1/2/3, entre otras), lo que garantiza estándares de seguridad de nivel empresarial para tu información.</p>
+    <p>Alojamos los servidores y la base de datos en <strong>Railway</strong>, en la región <strong>US East (Virginia, Estados Unidos)</strong>. Los archivos que se cargan (fotos, PDF y adjuntos) y la copia de seguridad diaria de la base, que se guarda 30 días en un depósito privado separado, están en <strong>Cloudflare R2</strong>. Como varios de los proveedores del punto 04 están en Estados Unidos, tus datos se procesan fuera de la Argentina.</p>
 
     <h2><span class="num">09</span>Cómo los protegemos</h2>
     <ul>
-      <li>Encriptación en tránsito (TLS 1.3) y en reposo (AES-256).</li>
-      <li>Accesos al sistema con autenticación de dos factores.</li>
-      <li>Logs de auditoría de cualquier acceso administrativo.</li>
+      <li>Conexiones cifradas (HTTPS/TLS) en todo el sistema, y archivos y copias de seguridad cifrados en reposo en Cloudflare R2.</li>
+      <li>Cada empresa tiene su propio espacio separado dentro de la base de datos.</li>
+      <li>Contraseñas guardadas con hash (bcrypt) y límite de intentos de inicio de sesión.</li>
+      <li>Registro de cada inicio de sesión (fecha, dirección IP y navegador).</li>
       <li>Backups automáticos diarios con retención de 30 días.</li>
       <li>El equipo de Quasor firma NDAs y accede a datos sólo cuando es estrictamente necesario para soporte.</li>
     </ul>
@@ -710,7 +728,7 @@
       <li><strong>Acceder</strong> a los datos que tenemos sobre vos o tu empresa.</li>
       <li><strong>Rectificar</strong> información incorrecta.</li>
       <li><strong>Eliminar</strong> datos cuando dejan de ser necesarios.</li>
-      <li><strong>Exportar</strong> todos tus datos en formato estándar (CSV, JSON) en cualquier momento.</li>
+      <li><strong>Exportar</strong> todos tus datos en formato estándar (CSV) en cualquier momento.</li>
       <li><strong>Oponerte</strong> a usos específicos que no aceptás.</li>
     </ul>
     <p>Para ejercer cualquiera de estos derechos escribinos a <a href="mailto:privacidad@quasor.io">privacidad@quasor.io</a>. Respondemos en 72 horas hábiles como máximo.</p>
@@ -730,6 +748,7 @@
 
     <h2><span class="num">13</span>Cookies y tracking</h2>
     <p>Usamos cookies técnicas esenciales (sesión, preferencias de idioma) y una sola herramienta de analítica: <strong>Plausible</strong>, que no usa cookies y no rastrea individualmente. No usamos Google Analytics, Meta Pixel, ni herramientas de fingerprinting.</p>
+    <p><strong>Script de formularios en el sitio web de una empresa cliente:</strong> si una empresa instala en su propio sitio el script de Quasor para recibir las consultas de sus formularios, ese script guarda en el navegador del visitante un identificador propio de ese sitio (la cookie <code>quasor_vid</code>, por hasta 365 días, con copias en el almacenamiento local del navegador; si se borra una copia, la otra la repone, y borrar los datos del sitio desde el navegador las borra todas) y toma de la dirección por la que llegó los datos de campaña (UTM y los identificadores de clic de Meta y Google) para saber qué anuncio trajo la consulta. Sólo lee los campos del formulario de contacto, y sólo cuando el visitante lo envía. Informar de esto a los visitantes de su sitio, y pedir el consentimiento que corresponda, es responsabilidad de la empresa dueña del sitio.</p>
 
     <h2><span class="num">14</span>Cambios a esta política</h2>
     <p>Si actualizamos esta política te avisamos por email con al menos 30 días de anticipación si los cambios son sustanciales. Si son ajustes menores (aclaraciones, cambios de nombre de proveedores), los publicamos acá sin aviso individual.</p>

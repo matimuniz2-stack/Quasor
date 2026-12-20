@@ -1,0 +1,83 @@
+---
+// El reparto de la comisión de una venta, como la sección «Detalles de la venta» de la app:
+// precio y comisión bruta arriba y los tres grupos (Vendedores, Compradores, Intermediarios)
+// con Destinatario, Rol, % bruto e Importe. Los importes se calculan en
+// src/content/inmobiliarias.ts. Quieto y con datos de ejemplo.
+import Panel from '../Panel.astro';
+import { ventas } from '../../content/inmobiliarias';
+
+const f = ventas.ficha;
+---
+<Panel caption="inmobiliaria · venta · datos de ejemplo" label="Reparto de la comisión de una venta, datos de ejemplo">
+  <div class="rc">
+    <div class="rc-h">
+      <p class="rc-tit">{f.titulo}</p>
+      <p class="rc-sub">{f.propiedad}</p>
+    </div>
+    <dl class="rc-top">
+      <div><dt>{f.precioLabel}</dt><dd class="num">{f.precio}</dd></div>
+      <div><dt>{f.comisionLabel}</dt><dd class="num">{f.comision}</dd></div>
+    </dl>
+
+    <table class="rc-t">
+      <thead>
+        <tr>{f.columnas.map((c, i) => <th class:list={['th', { r: i > 1 }]} scope="col">{c}</th>)}</tr>
+      </thead>
+      {f.grupos.map((g) => (
+        <tbody>
+          <tr class="g"><th colspan="4" scope="rowgroup">{g.nombre} <span>({g.filas.length})</span></th></tr>
+          {g.filas.map((s) => (
+            <tr>
+              <th scope="row" class="who">{s.destinatario}</th>
+              <td class="rol">{s.rol}</td>
+              <td class="r num">{s.pct}</td>
+              <td class="r num">{s.importe}</td>
+            </tr>
+          ))}
+        </tbody>
+      ))}
+      <tfoot>
+        <tr>
+          <th scope="row" colspan="2">Total</th>
+          <td class="r num">{f.total.pct}</td>
+          <td class="r num">{f.total.importe}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</Panel>
+
+<style>
+  .rc { padding: 22px 24px 8px; }
+  .rc p { margin: 0; }
+  .rc-tit { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .rc-sub { font-size: 14px; color: var(--ink-2); margin-top: 2px !important; }
+  .rc-top { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 0; }
+  .rc-top div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .rc-top dt { font-size: 14px; color: var(--ink-3); }
+  .rc-top dd { margin: 2px 0 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+
+  .rc-t { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 14px; }
+  .rc-t th, .rc-t td { padding: 9px 0; text-align: left; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .rc-t th + th, .rc-t td, .rc-t th + td { padding-left: 12px; }
+  .rc-t thead th { padding-top: 0; padding-bottom: 8px; font-weight: 500; }
+  .rc-t .r { text-align: right; white-space: nowrap; }
+  .g th { padding-top: 14px; padding-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--ink); border-bottom: 0; }
+  .g th span { color: var(--ink-3); font-weight: 400; }
+  .who { font-weight: 500 !important; color: var(--ink); }
+  .rol { color: var(--ink-2); }
+  tfoot th, tfoot td { font-weight: 600 !important; color: var(--ink); border-bottom: 0 !important; padding-top: 12px; padding-bottom: 14px; }
+
+  @media (max-width: 767px) {
+    .rc { padding: 18px 16px 6px; }
+    .rc-top { grid-template-columns: 1fr; gap: 8px; }
+    .rc-t { font-size: 14px; }
+    .rc-t thead { display: none; }
+    /* En el celu, rol debajo del nombre y las dos cifras a la derecha. */
+    .rc-t tbody tr:not(.g) { display: grid; grid-template-columns: 1fr auto auto; column-gap: 14px; border-bottom: 1px solid var(--line); padding: 8px 0; }
+    .rc-t tbody tr:not(.g) > * { border-bottom: 0; padding: 0 !important; }
+    .rc-t tbody .who { grid-column: 1; grid-row: 1; }
+    .rc-t tbody .rol { grid-column: 1; grid-row: 2; font-size: 14px; }
+    .rc-t tbody .r { grid-row: 1 / span 2; align-self: center; }
+  }
+</style>

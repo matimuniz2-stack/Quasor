@@ -1,0 +1,70 @@
+---
+// Un pedazo quieto del tablero Oportunidades de una concesionaria: columnas con el nombre
+// de la etapa y su cantidad, y tarjetas con lo que muestra la real (lead y fuente, el
+// vehículo con su miniatura, el responsable y la temperatura). Sin foto oficial: la
+// miniatura es una silueta gris. El borde derecho se desvanece: el tablero sigue.
+import Panel from '../Panel.astro';
+import { hero } from '../../content/concesionarias';
+
+const iniciales = (n: string) => n.split(/\s+/).map((p) => p[0]).join('').replace('.', '').slice(0, 2).toUpperCase();
+---
+<Panel caption="concesionaria · oportunidades · datos de ejemplo" fade="r" stage label="Tablero de oportunidades de una concesionaria, datos de ejemplo">
+  <div class="kb">
+    {hero.tablero.map((col) => (
+      <div class="kb-col">
+        <p class="kb-h"><span class="kb-dot" aria-hidden="true"></span><span class="kb-e">{col.etapa}</span><span class="kb-c num">{col.tarjetas.length}</span></p>
+        <ul class="kb-list">
+          {col.tarjetas.map((t) => (
+            <li class="kc">
+              <div class="kc-top">
+                <p class="kc-n">{t.lead}</p>
+                <span class="kc-src">{t.fuente}</span>
+              </div>
+              <div class="kc-auto">
+                <span class="kc-th" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16.5H3.8a.8.8 0 0 1-.8-.8V13l1.8-4.2A1.6 1.6 0 0 1 6.3 8h11.4a1.6 1.6 0 0 1 1.5.8L21 13v2.7a.8.8 0 0 1-.8.8H19" /><path d="M3 13h18" /><circle cx="7" cy="16.5" r="1.8" /><circle cx="17" cy="16.5" r="1.8" /><path d="M8.8 16.5h6.4" /></svg>
+                </span>
+                <span class="kc-a">{t.auto}</span>
+              </div>
+              <div class="kc-foot">
+                <span class="kc-as"><span class="kc-av" aria-hidden="true">{iniciales(t.responsable)}</span>{t.responsable}</span>
+                <span class:list={['kc-tmp', { hot: t.temperatura === 'Caliente' }]}><span class="kc-td" aria-hidden="true"></span>{t.temperatura}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</Panel>
+
+<style>
+  .kb { display: grid; grid-template-columns: repeat(3, 232px); gap: 12px; padding: 14px; }
+  .kb-col { min-width: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 8px 8px; }
+  .kb-h { display: flex; align-items: center; gap: 8px; margin: 0 4px 10px; font-size: 14px; font-weight: 500; }
+  .kb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); flex: none; }
+  .kb-e { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kb-c { font-size: 13px; padding: 1px 8px; border-radius: 999px; background: var(--bg-2); color: var(--ink-2); }
+  .kb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .kc { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 10px 11px; }
+  .kc p { margin: 0; }
+  .kc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .kc-n { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+  .kc-src { flex: none; font-size: 12px; line-height: 1; padding: 4px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); white-space: nowrap; }
+  .kc-auto { display: flex; align-items: center; gap: 8px; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); }
+  .kc-th { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 5px; background: var(--bg-2); color: var(--ink-3); }
+  .kc-a { font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+  .kc-as { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+  .kc-av {
+    display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--bg-2); color: var(--ink-2); font-size: 10.5px; font-weight: 600;
+  }
+  .kc-tmp { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+  .kc-td { width: 6px; height: 6px; border-radius: 50%; background: var(--line-2); }
+  .kc-tmp.hot { color: var(--ink-2); }
+  .kc-tmp.hot .kc-td { background: var(--neg); }
+  @media (max-width: 767px) {
+    .kb { grid-template-columns: repeat(3, 220px); padding: 10px; }
+  }
+</style>

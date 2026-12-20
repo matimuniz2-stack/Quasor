@@ -1,0 +1,95 @@
+---
+// Figura A de /medir-publicidad: la tabla de anuncios de la app, quieta y abierta
+// (Campaña → Conjunto → Anuncio), con sus etiquetas reales: Plataforma, Nombre,
+// Inversión, Leads y Costo por Lead. La plataforma va solo en la fila de la campaña,
+// como en la app. Se omiten Impresiones, Clicks, CTR y Conversaciones para que entre
+// en el celu. Los números salen sumados y divididos de content/medir-publicidad.ts.
+import type { FilaAnuncio } from '../../content/medir-publicidad';
+import { captionCorta } from '../../lib/caption';
+
+interface Props {
+  titulo: string;
+  caption: string;
+  cols: string[];
+  filas: FilaAnuncio[];
+}
+const { titulo, caption, cols, filas } = Astro.props;
+const depth = { campaña: 0, conjunto: 1, anuncio: 2 } as const;
+---
+<figure class="ta">
+  <figcaption class="cap"><span class="cap-t">{titulo}</span><span class="ejemplo">{captionCorta(caption)}</span></figcaption>
+  <div class="panel scroll" tabindex="0" role="region" aria-label={`${titulo}: inversión, leads y costo por lead por campaña, conjunto y anuncio. Datos de ejemplo`}>
+    <table>
+      <thead>
+        <tr>{cols.map((c, i) => <th class:list={['th', { r: i > 1 }]} scope="col">{c}</th>)}</tr>
+      </thead>
+      <tbody>
+        {filas.map((f) => (
+          <tr class={`lv-${depth[f.nivel]}`}>
+            <td class="pl">{f.plataforma && <span class="chip">{f.plataforma.replace(' Ads', '')}</span>}</td>
+            <th scope="row">
+              <span class="nm" style={`--d:${depth[f.nivel]}`}>
+                {f.nivel === 'anuncio'
+                  ? <span class="chev" aria-hidden="true"></span>
+                  : <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>}
+                <span class="lvl">{f.nivel}</span>
+                <span class="tx">{f.nombre}{f.plataforma && <span class="chip pl-m">{f.plataforma.replace(' Ads', '')}</span>}</span>
+              </span>
+            </th>
+            <td class="r">{f.inversion}</td>
+            <td class="r">{f.leads}</td>
+            <td class="r">{f.cpl}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<style>
+  .ta { margin: 0; min-width: 0; }
+  .cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 10px; }
+  .cap-t { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  th, td { padding: 10px 16px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; font-size: 15px; }
+  thead th { background: var(--bg); padding-top: 12px; padding-bottom: 10px; font-size: 11px; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  .r { text-align: right; }
+  thead th { white-space: normal; vertical-align: bottom; line-height: 1.35; }
+  .pl-m { display: none; }
+  td { color: var(--ink-2); }
+  .pl { width: 1%; }
+  .chip { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
+  tbody th { font-weight: 400; color: var(--ink-2); }
+  .nm { display: flex; align-items: center; gap: 8px; padding-left: calc(var(--d) * 20px); }
+  .chev { flex: none; width: 16px; height: 16px; }
+  svg.chev path { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .lvl {
+    flex: none; font-family: var(--mono); font-size: 10.5px; line-height: 1; padding: 3px 5px;
+    border: 1px solid var(--line); border-radius: 4px; color: var(--ink-3); background: var(--bg);
+  }
+  .lv-0 th, .lv-0 td { font-weight: 600; color: var(--ink); }
+  .lv-0 th { padding-top: 13px; padding-bottom: 13px; }
+  .lv-0:not(:first-child) th, .lv-0:not(:first-child) td { border-top: 1px solid var(--line-2); }
+  .lv-1 .tx { color: var(--ink); font-weight: 500; }
+
+  @media (max-width: 767px) {
+    .ta { margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); }
+    .cap { padding: 0 var(--gut); }
+    .scroll { border-radius: 0; border-left: 0; border-right: 0; }
+    /* En el celu: sin la columna Plataforma (va como chip debajo de la campaña), sin
+       rótulo de nivel ni flecha (lo dice la sangría) y el nombre baja de renglón. */
+    table { min-width: 0; }
+    th, td { padding: 10px 8px; font-size: 14px; }
+    .pl, thead th:first-child { display: none; }
+    tbody th { white-space: normal; padding-left: var(--gut); }
+    thead th:nth-child(2) { padding-left: var(--gut); }
+    th:last-child, td:last-child { padding-right: var(--gut); }
+    .nm { padding-left: calc(var(--d) * 12px); }
+    .chev, .lvl { display: none; }
+    .tx { line-height: 1.35; }
+    .pl-m { display: inline-block; margin: 4px 0 0; font-size: 11px; padding: 3px 7px; font-weight: 400; }
+    .lv-0 .tx { display: flex; flex-direction: column; align-items: flex-start; }
+  }
+</style>

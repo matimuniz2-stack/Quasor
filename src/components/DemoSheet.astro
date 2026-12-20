@@ -1,0 +1,114 @@
+---
+// La hoja de «Pedí una demo»: toque 1 «¿Qué vendés?», toque 2 «¿Cuántos vendedores
+// son?» y se abre WhatsApp con el mensaje armado. Si la página ya sabe el rubro
+// (/inmobiliarias, /concesionarias), arranca en el toque 2 y el rubro se puede cambiar.
+// Es un <dialog> modal: el navegador deja inerte el resto de la página (el foco no
+// sale de la hoja), cierra con Esc y la anuncia como diálogo. Sube desde abajo en el
+// celu y es un cuadro chico centrado en la compu. La lógica, en src/scripts/site.ts.
+import { CONTACT } from '../site.js';
+import { RUBROS, VENDEDORES, shortMessage, waUrl } from '../lib/demo';
+---
+<dialog id="demo-hoja" class="hoja" aria-label="Pedir una demo por WhatsApp">
+  <div class="in">
+    <div class="top">
+      <h2 class="t">Pedí una demo</h2>
+      <button type="button" class="x" data-hoja-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+    <p class="sub">Dos toques y se abre WhatsApp con el mensaje armado. Lo mandás vos.</p>
+
+    <fieldset class="paso" data-hoja-paso="rubro">
+      <legend class="q"><span class="meta n" aria-hidden="true">1/2</span>¿Qué vendés?</legend>
+      <div class="opts">
+        {RUBROS.map((r) => (
+          <button type="button" class="opt" data-valor={r.value}>
+            <span>{r.label}</span><span class="arr" aria-hidden="true">→</span>
+          </button>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="paso" data-hoja-paso="vendedores" hidden>
+      <legend class="q"><span class="meta n" aria-hidden="true">2/2</span>¿Cuántos vendedores son?</legend>
+      <p class="elegido">
+        <span data-hoja-rubro></span>
+        <button type="button" class="cambiar" data-hoja-cambiar>Cambiar</button>
+      </p>
+      <div class="opts opts-3">
+        {VENDEDORES.map((v) => (
+          <button type="button" class="opt" data-valor={v.value}>
+            <span>{v.label}</span>
+          </button>
+        ))}
+      </div>
+    </fieldset>
+
+    <a class="saltear" data-hoja-saltear href={waUrl(shortMessage(Astro.url.pathname))} target="_blank" rel="noopener">Prefiero escribir sin completar esto</a>
+    <p class="pie meta">WhatsApp {CONTACT.whatsappLabel} · {CONTACT.email}</p>
+  </div>
+</dialog>
+
+<style>
+  .hoja {
+    width: min(460px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; margin: auto;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--white); color: var(--ink);
+    box-shadow: 0 30px 80px -30px rgba(20, 23, 28, .45);
+  }
+  .hoja::backdrop { background: rgba(20, 23, 28, .42); }
+  .hoja[open] { animation: hoja-in .22s var(--ease); }
+  @keyframes hoja-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  :global(html:has(dialog.hoja[open])) { overflow: hidden; }
+
+  .in { padding: 20px 22px 14px; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .t { margin: 6px 0 0; font-size: 24px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; }
+  .x {
+    flex: none; width: 44px; height: 44px; margin: -4px -12px 0 0; display: grid; place-items: center;
+    border: 0; background: none; color: var(--ink-2); border-radius: var(--r-btn);
+  }
+  .x:hover { color: var(--ink); }
+  .sub { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+
+  .paso { border: 0; margin: 20px 0 0; padding: 0; min-width: 0; }
+  .paso[hidden] { display: none; }
+  .q { display: flex; align-items: baseline; gap: 10px; padding: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .n { font-size: 12px; }
+  .elegido { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; font-size: 15px; color: var(--ink-2); }
+  .cambiar {
+    min-height: 40px; padding: 0 4px; border: 0; background: none; color: var(--ink);
+    font-size: 14px; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px;
+  }
+  .cambiar:hover { text-decoration-color: var(--ink); }
+  .opts { display: grid; gap: 8px; margin-top: 12px; }
+  .opts-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .opt {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 0 16px;
+    border: 1px solid var(--line-2); border-radius: var(--r-btn); background: var(--white); text-align: left;
+    font-size: 16px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink);
+    transition: border-color .15s var(--ease), background-color .15s var(--ease);
+  }
+  .opts-3 .opt { justify-content: center; text-align: center; padding: 0 8px; }
+  .opt:hover { border-color: var(--ink); background: var(--bg); }
+  .opt .arr { color: var(--ink-3); transition: transform .2s var(--ease), color .2s var(--ease); }
+  .opt:hover .arr { transform: translateX(3px); color: var(--ink); }
+
+  .saltear {
+    display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px;
+    font-size: 14.5px; color: var(--ink-2);
+    text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px;
+  }
+  .saltear:hover { color: var(--ink); text-decoration-color: var(--ink); }
+  .pie { margin: 2px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+
+  /* En el celu: hoja que sube desde abajo, a todo el ancho. */
+  @media (max-width: 767px) {
+    .hoja {
+      width: 100%; margin: auto 0 0; border-radius: 16px 16px 0 0; border-bottom: 0;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .hoja[open] { animation: hoja-up .26s var(--ease); }
+    @keyframes hoja-up { from { transform: translateY(100%); } to { transform: none; } }
+    .in { padding: 18px 20px 12px; }
+  }
+</style>

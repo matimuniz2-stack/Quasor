@@ -1,0 +1,127 @@
+---
+// 4 · Gerencia: la tabla «Resultados por vendedor», grande, quieta y sobre un stage, con
+// las columnas de la app (inmobiliaria, datos de ejemplo; totales y medianas calculados
+// en content/home.ts). La fila que se atrasa va en rojo: es una alerta, no «la que
+// importa» (el ámbar queda para eso). Abajo, el dato de HBR con su fuente.
+// Debajo de 1024 px se esconden 3 columnas y, si igual no entra, la primera queda fija
+// mientras la tabla scrollea.
+import SectionHead from '../SectionHead.astro';
+import Quasor from '../Quasor.astro';
+import { gerencia as g } from '../../content/home';
+import { captionCorta } from '../../lib/caption';
+
+const t = g.tabla;
+// Por posición, como las escribe content/home.ts: vendedor, leads nuevos, % contactados,
+// tiempo de 1.ª respuesta, dentro del SLA, sin contactar, rotados y ventas.
+// `cx`: solo desde 1024 px. `cc`: no va en el celu, donde quedan las que cuentan la
+// historia (tiempo de respuesta, dentro del SLA y ventas).
+const COL = ['', 'cx', 'cx', '', '', 'cc', 'cx', ''];
+---
+<section class="sec" id="gerencia" aria-labelledby="gerencia-t">
+  <div class="wrap">
+    <div class="sec-in">
+      <SectionHead title={g.title} id="gerencia-t">
+        {g.text.map((p) => <p>{p}</p>)}
+      </SectionHead>
+
+      <figure class="tab stage">
+        <div class="panel">
+          <figcaption class="head">
+            <span class="head-t">{t.titulo}</span>
+            <span class="ejemplo">{captionCorta(t.caption)}</span>
+          </figcaption>
+          <div class="scroll" tabindex="0" role="region" aria-label={`${t.titulo}, datos de ejemplo`}>
+            <table>
+              <thead>
+                <tr>{t.columnas.map((col, i) => <th class:list={['th', COL[i], { l: i === 0 }]} scope="col">{col}</th>)}</tr>
+              </thead>
+              <tbody>
+                {t.filas.map((f) => (
+                  <tr class:list={{ alerta: f.alerta }}>
+                    <th scope="row" class="l">{f.name}</th>
+                    <td class="cx">{f.leads}</td>
+                    <td class="cx">{f.contactados} %</td>
+                    <td><span class="v">{f.respuesta}</span></td>
+                    <td><span class="v">{f.dentroSla} %</span></td>
+                    <td class="cc">{f.sinContactar}</td>
+                    <td class="cx">{f.rotados}</td>
+                    <td>{f.ventas}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" class="l">Total</th>
+                  <td class="cx">{t.total.leads}</td>
+                  <td class="cx">{t.total.contactados} %</td>
+                  <td>{t.total.respuesta}</td>
+                  <td>{t.total.dentroSla} %</td>
+                  <td class="cc">{t.total.sinContactar}</td>
+                  <td class="cx">{t.total.rotados}</td>
+                  <td>{t.total.ventas}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="dato">
+        <p class="cifra">{g.dato.cifra}</p>
+        <blockquote>
+          <p>{g.dato.texto}</p>
+          {g.dato.texto2 && <p>{g.dato.texto2}</p>}
+        </blockquote>
+        <figcaption class="meta">{g.dato.fuente}</figcaption>
+        <Quasor pose="reloj" size={150} bubble="¿Ya contestaste?" side="top" class="qz-owner" />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tab { margin: 48px 0 0; min-width: 0; padding: 40px 48px; }
+  .head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+    padding: 16px 20px 14px; border-bottom: 1px solid var(--line);
+  }
+  .head-t { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 16px 18px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-size: 16px; }
+  thead th { background: var(--bg); padding-top: 13px; padding-bottom: 11px; white-space: normal; vertical-align: bottom; line-height: 1.35; font-size: 11px; }
+  .l { text-align: left; }
+  tbody th { font-weight: 500; }
+  td { color: var(--ink-2); }
+  .alerta .v {
+    display: inline-block; padding: 3px 8px; margin: -3px -8px; border-radius: 6px;
+    background: #fbeaea; color: var(--neg); font-weight: 600;
+  }
+  tfoot th, tfoot td { font-weight: 600; color: var(--ink); border-bottom: 0; }
+
+  .dato {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 12px;
+    margin: 48px 0 0; align-items: baseline;
+  }
+  .cifra { grid-column: 1 / span 3; margin: 0; }
+  blockquote { grid-column: 4 / span 5; margin: 0; }
+  blockquote p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  blockquote p + p { margin-top: 8px; }
+  .dato figcaption { grid-column: 10 / span 3; font-size: 12px; }
+
+  @media (max-width: 1023px) {
+    .tab { padding: 28px; }
+    .cx { display: none; }
+    th, td { padding: 14px 14px; font-size: 15px; }
+    .cifra { grid-column: 1 / -1; }
+    blockquote { grid-column: 1 / span 9; }
+    .dato figcaption { grid-column: 1 / span 9; padding-top: 10px; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 767px) {
+    .tab { margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); padding: 16px 12px; border-radius: 0; }
+    .head { padding: 12px 14px 10px; }
+    .head-t { font-size: 15px; }
+    th, td { padding: 13px 12px; font-size: 15px; }
+    .cc { display: none; }
+    blockquote, .dato figcaption { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+// /inmobiliarias: la página del rubro. Los textos y los datos de ejemplo salen de
+// src/content/inmobiliarias.ts; las figuras, de src/components/rubro/. Ocho bloques: hero,
+// Tokko, reparto, seguimiento (con pedidos, tasaciones y llaves), informe, ventas, preguntas
+// y cierre. Quasor IA y la puesta en marcha quedan en las preguntas.
+import Pagina from '../layouts/Pagina.astro';
+import Panel from '../components/Panel.astro';
+import Faq from '../components/Faq.astro';
+import Bloque from '../components/rubro/Bloque.astro';
+import Aviso from '../components/rubro/Aviso.astro';
+import Comparacion from '../components/rubro/Comparacion.astro';
+import Columnas from '../components/rubro/Columnas.astro';
+import Etapas from '../components/rubro/Etapas.astro';
+import InformePropietario from '../components/rubro/InformePropietario.astro';
+import RepartoComision from '../components/rubro/RepartoComision.astro';
+import { softwareApplication } from '../lib/schema';
+import { NOTA_DEMO } from '../content/home';
+import {
+  meta, hero, tokko, reparto, seguimiento, pedidos, informe, ventas, preguntas, cierre,
+} from '../content/inmobiliarias';
+---
+<Pagina
+  title={meta.title}
+  description={meta.description}
+  crumbs={[{ label: 'Inmobiliarias' }]}
+  slug="inmobiliarias"
+  rubro="inmobiliaria"
+  h1={hero.h1}
+  h1Soft={hero.h1Soft}
+  lead={hero.lead}
+  note={NOTA_DEMO}
+  schema={[softwareApplication({ url: meta.url, audience: meta.audience })]}
+  closing={cierre}
+>
+  <Panel slot="figure" caption="datos de ejemplo" stage label="Avisos al vendedor por una consulta nueva y por una repetida, datos de ejemplo">
+    <div class="hero-fig">
+      {hero.avisos.map((a) => <Aviso {...a} />)}
+    </div>
+  </Panel>
+
+  <!-- 2 · Tokko + Quasor (y la publicidad por propiedad) -->
+  <Bloque id="tokko" title={tokko.title} soft={tokko.soft} texto={tokko.texto} variante="dos">
+    <a slot="extra" class="link-arrow" href={tokko.link.href}><span>{tokko.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
+    <Comparacion columnas={tokko.columnas} filas={tokko.filas} label="Qué hace Tokko y qué hace Quasor" />
+  </Bloque>
+
+  <!-- 3 · Reparto -->
+  <Bloque id="reparto" title={reparto.title} soft={reparto.soft} texto={reparto.texto} variante="figura">
+    <div slot="figure" class="toque">
+      <h3 class="h3">{reparto.toque.title}</h3>
+      {reparto.toque.texto.map((p) => <p class="body">{p}</p>)}
+      <figure class="msg">
+        <blockquote>
+          {reparto.toque.mensaje.map((l) => <p>{l}</p>)}
+        </blockquote>
+        <figcaption class="ejemplo">el mensaje armado · datos de ejemplo</figcaption>
+      </figure>
+    </div>
+  </Bloque>
+
+  <!-- 4 · Seguimiento, con pedidos, tasaciones y llaves -->
+  <Bloque id="seguimiento" title={seguimiento.title} soft={seguimiento.soft} texto={seguimiento.texto} variante="dos">
+    <Etapas etapas={seguimiento.etapas} cerrada={seguimiento.cerrada} label="Etapas de fábrica de una inmobiliaria" />
+    <div class="pedidos" id="pedidos"><Columnas columnas={pedidos.columnas} /></div>
+  </Bloque>
+
+  <!-- 5 · Informe para el propietario -->
+  <Bloque id="informe" title={informe.title} soft={informe.soft} texto={informe.texto} variante="figura">
+    <InformePropietario slot="figure" />
+  </Bloque>
+
+  <!-- 6 · Ventas y comisiones -->
+  <Bloque id="ventas" title={ventas.title} texto={ventas.texto} variante="figura">
+    <RepartoComision slot="figure" />
+  </Bloque>
+
+  <!-- 7 · Preguntas (también Quasor IA y la puesta en marcha) -->
+  <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <Faq items={preguntas} />
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .hero-fig { min-height: 280px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .hero-fig :global(.av) { max-width: 400px; width: 100%; margin: 0 auto; }
+
+  .toque .body { margin-top: 10px; }
+  .toque .h3 { margin-bottom: 2px; }
+  .msg { margin: 24px 0 0; }
+  .msg blockquote {
+    margin: 0; padding: 14px 16px; background: var(--white); border: 1px solid var(--line);
+    border-radius: 12px 12px 12px 4px; max-width: 46ch;
+  }
+  .msg blockquote p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .msg figcaption { display: block; margin-top: 8px; }
+
+  .pedidos { margin-top: 48px; }
+  @media (max-width: 767px) {
+    .hero-fig { min-height: 200px; }
+  }
+</style>

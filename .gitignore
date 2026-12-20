@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.astro/
 lighthouse-report.json
 *.log
 .env
@@ -31,10 +32,9 @@ Nueva Pagina/
 instagram/
 prospectos/
 uploads/
-# Ignore ad-hoc scripts, but keep the build-critical generators
+# Ignore ad-hoc scripts, but keep the ones the build uses
 scripts/*
-!scripts/gen-legal.mjs
-!scripts/prerender.mjs
+!scripts/check-legal.mjs
 
 # Dead landing files
 index-old.html

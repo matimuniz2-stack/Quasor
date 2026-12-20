@@ -1,0 +1,120 @@
+---
+// Tabla quieta con el lenguaje de la home («La campaña que más consultas trae…»):
+// panel blanco con filete, encabezados en mono mayúscula (.th), números a la derecha y
+// en el celu el panel va de borde a borde y la tabla scrollea adentro.
+// La usan /medir-publicidad y las páginas de /integraciones.
+//   <Tabla titulo="Costo por venta" caption="inmobiliaria · datos de ejemplo" label="…"
+//          cols={[{ t: 'Campaña' }, { t: 'Inversión', num: true }]}
+//          rows={[['Venta · Deptos 2 amb', '$720.000']]} total={['Total', '$1.380.000']} />
+import { captionCorta } from '../../lib/caption';
+
+export type Celda = string | number | { t: string | number; mejor?: boolean; fuerte?: boolean };
+export type Col = { t: string; num?: boolean };
+
+interface Props {
+  /** Título chico arriba de la tabla (opcional). */
+  titulo?: string;
+  /** Rótulo mono: rubro y «datos de ejemplo». */
+  caption?: string;
+  /** Nombre de la región que scrollea (lector de pantalla). */
+  label: string;
+  cols: Col[];
+  rows: Celda[][];
+  total?: Celda[];
+  /** Texto largo: celdas que bajan de renglón y alineadas arriba. */
+  texto?: boolean;
+  /** Ancho mínimo de la tabla en el celu (fuerza el scroll interno). */
+  minW?: number;
+  /** En el celu, cada fila se apila (rótulo y valor) en vez de scrollear: para tablas de 1 o 2 filas. */
+  apilar?: boolean;
+  /** Columnas (por posición) que se ven en el celu: las que cuentan la historia. Por
+   *  defecto, en las tablas de números de 4 columnas o más se esconde la inversión, para
+   *  que el costo por venta entre en la pantalla. */
+  celu?: number[];
+  class?: string;
+}
+const { titulo, caption, label, cols, rows, total, texto = false, minW, apilar = false, celu, class: cls = '' } = Astro.props;
+const enCelu = celu ?? (texto || apilar || cols.length < 4
+  ? cols.map((_, i) => i)
+  : cols.map((c, i) => (i > 0 && /^inversi/i.test(c.t) ? -1 : i)).filter((i) => i >= 0));
+const cx = (i: number) => (enCelu.includes(i) ? undefined : 'cx');
+const val = (c: Celda) => (typeof c === 'object' ? c.t : c);
+const isMejor = (c: Celda) => typeof c === 'object' && !!c.mejor;
+const isFuerte = (c: Celda) => typeof c === 'object' && !!c.fuerte;
+---
+<figure class:list={['tb', { texto, apilar }, cls]}>
+  {(titulo || caption) && (
+    <figcaption class="cap">
+      {titulo && <span class="cap-t">{titulo}</span>}
+      {caption && <span class="ejemplo">{captionCorta(caption)}</span>}
+    </figcaption>
+  )}
+  <div class="panel scroll" tabindex="0" role="region" aria-label={label}>
+    <table style={minW ? `--min:${minW}px` : undefined}>
+      <thead>
+        <tr>{cols.map((c, i) => <th class:list={['th', cx(i), { r: c.num }]} scope="col">{c.t}</th>)}</tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            {r.map((c, i) => i === 0
+              ? <th scope="row" class:list={[{ r: cols[i]?.num, f: isFuerte(c) }]}>{val(c)}</th>
+              : <td class:list={[cx(i), { r: cols[i]?.num, f: isFuerte(c) }]} data-l={apilar ? cols[i]?.t : undefined}>{isMejor(c) ? <span class="mejor">{val(c)}</span> : val(c)}</td>)}
+          </tr>
+        ))}
+      </tbody>
+      {total && (
+        <tfoot>
+          <tr>
+            {total.map((c, i) => i === 0
+              ? <th scope="row">{val(c)}</th>
+              : <td class:list={[cx(i), { r: cols[i]?.num }]}>{val(c)}</td>)}
+          </tr>
+        </tfoot>
+      )}
+    </table>
+  </div>
+</figure>
+
+<style>
+  .tb { margin: 0; min-width: 0; }
+  .cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 10px; }
+  .cap-t { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 14px 18px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; font-size: 15.5px; }
+  thead th { background: var(--bg); padding-top: 12px; padding-bottom: 10px; font-size: 11px; }
+  .r { text-align: right; }
+  thead th { white-space: normal; vertical-align: bottom; line-height: 1.35; }
+  tbody th { font-weight: 500; }
+  td { color: var(--ink-2); }
+  .f { font-weight: 600; color: var(--ink); }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  tfoot th, tfoot td { font-weight: 600; color: var(--ink); border-top: 1px solid var(--line); border-bottom: 0; }
+  .mejor { display: inline-block; padding: 2px 7px; margin: -2px -7px -2px 0; border-radius: 6px; background: #fdf0dc; color: var(--amber-text); font-weight: 600; }
+
+  .texto th, .texto td { white-space: normal; vertical-align: top; line-height: 1.5; }
+  .texto tbody th { font-weight: 600; letter-spacing: -0.01em; color: var(--ink); width: 32%; }
+
+  @media (max-width: 767px) {
+    .cx { display: none; }
+    .tb { margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); }
+    .cap { padding: 0 var(--gut); }
+    .scroll { border-radius: 0; border-left: 0; border-right: 0; }
+    table { min-width: var(--min, 0); }
+    th, td { padding: 12px 10px; font-size: 15px; }
+    tbody th, tfoot th { white-space: normal; min-width: 7.5em; line-height: 1.35; }
+    th:first-child, td:first-child { padding-left: var(--gut); }
+    th:last-child, td:last-child { padding-right: var(--gut); }
+    .texto tbody th { width: 38%; }
+    /* Apilada: la primera celda es el título de la fila y el resto, rótulo a la izquierda y valor a la derecha. */
+    .apilar thead { display: none; }
+    .apilar table, .apilar tbody, .apilar tr, .apilar th, .apilar td { display: block; }
+    .apilar tbody tr { padding: 12px var(--gut) 8px; border-bottom: 1px solid var(--line); }
+    .apilar tbody tr:last-child { border-bottom: 0; }
+    .apilar th, .apilar td { padding: 0 !important; border: 0; }
+    .apilar tbody th { font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .apilar td { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0 !important; border-top: 1px solid var(--line); }
+    .apilar td::before { content: attr(data-l); font-family: var(--mono); font-size: 12px; color: var(--ink-3); text-transform: lowercase; }
+  }
+</style>

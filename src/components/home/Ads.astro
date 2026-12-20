@@ -1,0 +1,128 @@
+---
+// 5 · Publicidad (firma 2, «qué campaña vende»): la tabla de campañas con valores
+// calculados (content/home.ts), grande y sobre un stage, una barra por costo por venta
+// que crece una vez al entrar, la celda que mejor vende en ámbar (el único ámbar de la
+// pantalla: «la que importa») y la cifra grande con la lectura.
+// La plataforma va debajo del nombre de la campaña. Las columnas se van escondiendo
+// según el ancho y siempre quedan las tres que cuentan la historia: campaña, costo por
+// consulta y costo por venta (en el celu, sin la barra).
+import SectionHead from '../SectionHead.astro';
+import Quasor from '../Quasor.astro';
+import { publicidad as p } from '../../content/home';
+import { captionCorta } from '../../lib/caption';
+
+const t = p.tabla;
+// Qué columna es cada una, por posición, como las escribe content/home.ts: campaña,
+// plataforma, inversión, consultas, costo por consulta, ventas y costo por venta.
+// `c-1280`: solo desde 1280 px; `c-1024`: solo desde 1024 px. La plataforma no lleva
+// columna propia: va debajo de la campaña.
+const COL = ['', 'plat', 'c-1280', 'c-1280', '', 'c-1024', 'cpv'];
+---
+<section class="sec" id="publicidad" aria-labelledby="publicidad-t">
+  <div class="wrap">
+    <div class="sec-in">
+      <span id="ads" aria-hidden="true"></span>{/* ancla de la home anterior: quasor.io/#ads */}
+      <SectionHead title={p.title} soft={p.soft} id="publicidad-t">
+        {p.text.map((x) => <p>{x}</p>)}
+      </SectionHead>
+
+      <figure class="tab stage" data-gesto>
+        <div class="panel">
+          <figcaption class="head">
+            <span class="head-t">Costo por campaña</span>
+            <span class="ejemplo">{captionCorta(t.caption)}</span>
+          </figcaption>
+          <div class="scroll" tabindex="0" role="region" aria-label="Costo por campaña, datos de ejemplo">
+            <table>
+              <thead>
+                <tr>{t.columnas.map((col, i) => i !== 1 && <th class:list={['th', COL[i], { l: i === 0 }]} scope="col">{col}</th>)}</tr>
+              </thead>
+              <tbody>
+                {t.filas.map((f) => (
+                  <tr>
+                    <th scope="row" class="l">{f.nombre}<span class="plat-m">{f.plataforma}</span></th>
+                    <td class="c-1280">{f.inversion}</td>
+                    <td class="c-1280">{f.consultas}</td>
+                    <td>{f.costoConsulta}</td>
+                    <td class="c-1024">{f.ventas}</td>
+                    <td class="cpv">
+                      <span class="bar" aria-hidden="true"><i style={`--w:${(f.barra * 100).toFixed(1)}%`}></i></span>
+                      <span class:list={['v', { mejor: f.mejor }]}>{f.costoVenta}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" class="l">Total</th>
+                  <td class="c-1280">{t.total.inversion}</td>
+                  <td class="c-1280">{t.total.consultas}</td>
+                  <td>{t.total.costoConsulta}</td>
+                  <td class="c-1024">{t.total.ventas}</td>
+                  <td class="cpv"><span class="v">{t.total.costoVenta}</span></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </figure>
+
+      <div class="lectura">
+        <p class="big"><span class="cifra">{p.cifra}</span><span class="body">{p.cifraTexto}</span></p>
+        <Quasor pose="lupa" size={150} bubble="Esta vende más barato." side="top" class="qz-lupa" />
+        <div class="txt">
+          <p class="body">{p.lectura}</p>
+          <a class="link-arrow" href={p.link.href}><span>{p.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tab { margin: 48px 0 0; min-width: 0; padding: 40px 48px; }
+  .head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+    padding: 16px 20px 14px; border-bottom: 1px solid var(--line);
+  }
+  .head-t { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 16px 20px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-size: 16px; }
+  thead th { background: var(--bg); padding-top: 13px; padding-bottom: 11px; font-size: 11px; }
+  .l { text-align: left; }
+  tbody th { font-weight: 500; line-height: 1.3; }
+  td { color: var(--ink-2); }
+  .plat-m { display: block; margin-top: 4px; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--ink-3); }
+  .cpv .bar { display: inline-block; vertical-align: middle; width: 120px; height: 6px; margin-right: 16px; background: var(--bg-2); border-radius: 3px; overflow: hidden; }
+  .cpv .bar i { display: block; height: 100%; width: var(--w); background: var(--line-2); border-radius: 3px; transform-origin: left; }
+  :global(html.js) .tab:not(:global(.in)) .bar i { transform: scaleX(0); }
+  .tab:global(.in) .bar i { transition: transform 1s var(--ease) .15s; }
+  .v { display: inline-block; min-width: 90px; }
+  .v.mejor { padding: 3px 8px; margin: -3px -8px -3px 0; border-radius: 6px; background: #fdf0dc; color: var(--amber-text); font-weight: 600; min-width: 0; }
+  tfoot th, tfoot td { font-weight: 600; color: var(--ink); border-bottom: 0; }
+
+  .lectura { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; margin-top: 48px; align-items: start; }
+  .big { grid-column: 1 / span 5; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .big .body { max-width: 30ch; }
+  .txt { grid-column: 7 / span 6; }
+  .txt .link-arrow { margin-top: 12px; }
+
+  @media (max-width: 1279px) {
+    .c-1280 { display: none; }
+  }
+  @media (max-width: 1023px) {
+    .tab { padding: 28px; }
+    .c-1024, .cpv .bar { display: none; }
+    .v { min-width: 0; }
+    .big, .txt { grid-column: 1 / -1; }
+    th, td { padding: 15px 16px; }
+    tbody th { white-space: normal; }
+  }
+  @media (max-width: 767px) {
+    .tab { margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); padding: 16px 12px; border-radius: 0; }
+    .head { padding: 12px 14px 10px; }
+    .head-t { font-size: 15px; }
+    th, td { padding: 13px 12px; font-size: 15px; }
+    thead th { white-space: normal; vertical-align: bottom; line-height: 1.35; }
+  }
+</style>

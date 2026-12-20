@@ -1,0 +1,30 @@
+---
+// Marco para fragmentos del producto: filete de 1 px, radio 10, fondo blanco, sin
+// barra de navegador ni sombras. `fade` desvanece el borde cuando el fragmento sigue
+// afuera del cuadro. `caption` va arriba, en mono: el rubro y «datos de ejemplo»
+// (regla: todo número inventado lleva «datos de ejemplo» pegado).
+interface Props {
+  caption?: string;
+  fade?: 'r' | 'b' | 'rb';
+  /** Fondo apagado detrás del panel (stage, radio 16). */
+  stage?: boolean;
+  class?: string;
+  label?: string;
+}
+import { captionCorta } from '../lib/caption';
+
+const { caption, fade, stage = false, class: cls = '', label } = Astro.props;
+---
+<figure class:list={['pf', { 'stage pf-stage': stage }, cls]} aria-label={label}>
+  {caption && <figcaption class="meta pf-cap">{captionCorta(caption)}</figcaption>}
+  <div class:list={['panel', fade && `fade-${fade}`]}>
+    <slot />
+  </div>
+</figure>
+
+<style>
+  .pf { margin: 0; min-width: 0; }
+  .pf-stage { padding: 28px; }
+  .pf-cap { margin: 0 0 10px; }
+  @media (max-width: 767px) { .pf-stage { padding: 14px; } }
+</style>

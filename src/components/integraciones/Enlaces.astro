@@ -1,0 +1,28 @@
+---
+// «Seguí leyendo»: los links que el texto pide para cada página, en una fila.
+import type { Link } from '../../content/integraciones';
+
+interface Props {
+  links: Link[];
+  title?: string;
+}
+const { links, title = 'Seguí leyendo' } = Astro.props;
+---
+<nav class="enl" aria-label={title}>
+  <p class="meta">{title.toLowerCase()}</p>
+  <ul>
+    {links.map((l) => (
+      <li><a class="link-arrow" href={l.href}><span>{l.label}</span><span class="arr" aria-hidden="true">→</span></a></li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .enl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
+  .meta { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 28px; }
+  @media (max-width: 767px) {
+    .enl { flex-direction: column; align-items: flex-start; }
+    ul { flex-direction: column; }
+  }
+</style>

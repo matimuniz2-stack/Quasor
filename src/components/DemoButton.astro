@@ -1,0 +1,30 @@
+---
+// «Pedí una demo». Sin JS es un link a WhatsApp con el mensaje corto de la página
+// («DEMO. Hola, vi la página de … y quiero ver la demo.»); con JS abre
+// la hoja de 2 toques (src/components/DemoSheet.astro). `lugar` viaja al evento de
+// Plausible («hero», «cierre», «barra», «barra-celu»…). `rubro` saltea el primer toque;
+// si no se pasa, se usa el de la página (prop `rubro` del layout).
+//
+// Color: `primary` (ámbar) en el contenido; `dark` en lo que queda fijo (barra y barra
+// del celu), para que nunca haya dos ámbares en la misma pantalla.
+import { shortMessage, waUrl, type Rubro } from '../lib/demo';
+
+interface Props {
+  lugar: string;
+  rubro?: Rubro;
+  variant?: 'primary' | 'dark' | 'ghost';
+  label?: string;
+  arrow?: boolean;
+  class?: string;
+}
+const { lugar, rubro, variant = 'primary', label = 'Pedí una demo', arrow = true, class: cls = '' } = Astro.props;
+---
+<a
+  class:list={['btn', `btn-${variant}`, cls]}
+  href={waUrl(shortMessage(Astro.url.pathname))}
+  target="_blank"
+  rel="noopener"
+  data-demo
+  data-lugar={lugar}
+  data-rubro={rubro}
+>{label}{arrow && <span class="arr" aria-hidden="true">→</span>}</a>

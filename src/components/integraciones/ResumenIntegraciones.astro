@@ -1,0 +1,63 @@
+---
+// Figura del hero de /integraciones: las cinco integraciones con su logo a 24 px, el
+// nombre y cada cuánto entran las consultas (sale de «Cada cuánto»). Así lo que se vino
+// a ver aparece en la primera pantalla; la tabla completa sigue abajo. En el celu no se
+// muestra: la tabla queda justo debajo del hero y diría lo mismo dos veces.
+// Uso, en src/pages/integraciones.astro: <ResumenIntegraciones slot="figure" />
+import { Image } from 'astro:assets';
+import meta from '../../assets/logos/meta.svg';
+import tokko from '../../assets/logos/tokko.png';
+import mercadolibre from '../../assets/logos/mercadolibre.svg';
+import google from '../../assets/logos/google-ads.svg';
+import { indice } from '../../content/integraciones';
+
+const LOGOS = { meta, tokko, mercadolibre, google } as const;
+// «Con el webhook, en el momento; sin él, cada 15 minutos…» → «En el momento o cada 15 minutos».
+const cuando = (t: string) => {
+  const ya = /en el momento/i.test(t);
+  const cada = t.match(/cada \d+ minutos/i)?.[0].toLowerCase();
+  if (ya && cada && /sin él/i.test(t)) return `En el momento o ${cada}`;
+  if (ya) return 'En el momento';
+  if (cada) return cada[0].toUpperCase() + cada.slice(1);
+  return t.split(/[.;]/)[0].trim();
+};
+---
+<figure class="ri stage" aria-label="Las integraciones de Quasor y cada cuánto entran las consultas">
+  <ul class="panel">
+    {indice.lista.filas.map((f) => (
+      <li class:list={{ link: f.href }}>
+        <span class="lg" aria-hidden="true">
+          {f.logo
+            ? <Image src={LOGOS[f.logo as keyof typeof LOGOS]} alt="" width={24} densities={[1, 2]} loading="eager" />
+            : <svg viewBox="0 0 24 24" width="24" height="24"><rect x="4" y="5" width="16" height="14" rx="2" /><path d="M4 9h16M8 13h8M8 16h5" /></svg>}
+        </span>
+        <span class="tx">
+          {f.href ? <a href={f.href}>{f.nombre}</a> : <span class="nm">{f.nombre}</span>}
+          <span class="cu">{cuando(f.cuando)}</span>
+        </span>
+        {f.href && <span class="arr" aria-hidden="true">→</span>}
+      </li>
+    ))}
+  </ul>
+</figure>
+
+<style>
+  .ri { margin: 0; padding: 28px; min-width: 0; }
+  ul { list-style: none; margin: 0; padding: 4px 0; }
+  li { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 20px; }
+  li + li { border-top: 1px solid var(--line); }
+  .lg { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
+  .lg :global(img) { width: 24px; height: auto; }
+  .lg svg { fill: none; stroke: var(--ink-3); stroke-width: 1.4; stroke-linecap: round; }
+  .tx { display: flex; flex-direction: column; min-width: 0; }
+  .tx a, .nm { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+  .cu { margin-top: 2px; font-size: 14px; color: var(--ink-2); }
+  .arr { margin-left: auto; color: var(--ink-3); transition: transform .2s var(--ease); }
+  /* Toda la fila lleva a la página de la integración. */
+  li.link a::after { content: ''; position: absolute; inset: 0; }
+  li.link:hover { background: var(--bg); }
+  li.link:hover .arr { transform: translateX(3px); color: var(--ink); }
+  @media (max-width: 767px) {
+    :global(.p-fig:has(> .ri)) { display: none; }
+  }
+</style>

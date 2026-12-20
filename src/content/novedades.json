@@ -1,0 +1,25 @@
+{
+  "_nota": "Lo último que salió (home, bloque 7). Cuatro filas elegidas a mano del CHANGELOG del CRM, con palabras del dueño y sin números de PR. Se actualiza a mano cuando sale una versión que valga la pena contar.",
+  "items": [
+    {
+      "fecha": "2026-12-08",
+      "rubro": "todos",
+      "texto": "Una consulta de Meta que llega justo durante un reinicio del servidor ya no se pierde."
+    },
+    {
+      "fecha": "2026-12-06",
+      "rubro": "todos",
+      "texto": "Ves de qué anuncio vino cada consulta y filtrás consultas, oportunidades y ventas por campaña, conjunto y anuncio."
+    },
+    {
+      "fecha": "2026-12-06",
+      "rubro": "concesionarias",
+      "texto": "En el presupuesto, un mismo auto puede ir a la vez con precio, planes de ahorro y leasing."
+    },
+    {
+      "fecha": "2026-12-02",
+      "rubro": "inmobiliarias",
+      "texto": "Quasor IA suma a la oportunidad propiedades de otras inmobiliarias, con la fecha de la visita."
+    }
+  ]
+}

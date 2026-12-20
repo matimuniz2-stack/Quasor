@@ -1,0 +1,59 @@
+---
+// PLANTILLA de página interna. Los archivos que empiezan con «_» no se publican.
+// Para una página nueva: copiá este archivo a src/pages/<ruta>.astro (por ejemplo
+// src/pages/concesionarias.astro o src/pages/integraciones/tokko.astro), poné los
+// textos en src/content/<ruta>.ts y borrá lo que no uses. Guía completa: docs/web.md.
+import Pagina from '../layouts/Pagina.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Panel from '../components/Panel.astro';
+import Faq from '../components/Faq.astro';
+import { softwareApplication } from '../lib/schema';
+
+const preguntas = [
+  { q: '¿Pregunta de ejemplo?', a: 'Respuesta en texto plano. Es la misma que va al FAQPage del JSON-LD.' },
+  { q: '¿Otra pregunta?', a: 'Otra respuesta.' },
+];
+---
+<Pagina
+  title="CRM para concesionarias · Quasor"
+  description="Descripción de 140 a 155 caracteres, con la promesa y el rubro. Es lo que muestra Google debajo del título."
+  crumbs={[{ label: 'Concesionarias' }]}
+  slug="concesionarias"
+  rubro="concesionaria"
+  label="CRM para concesionarias"
+  h1="Titular corto que dice el resultado."
+  h1Soft="Y la segunda mitad, en gris."
+  lead="Bajada de hasta 20 palabras: qué hace y para quién."
+  schema={[softwareApplication({ url: 'https://quasor.io/concesionarias', audience: 'Concesionarias y agencias de autos' })]}
+  closing={{ title: 'Miralo andando en 30 minutos.', text: 'Te mostramos el recorrido entero, con el vocabulario de tu rubro.', note: 'Son 30 minutos. La demo no cuesta nada.' }}
+>
+  <!-- Figura del hero (opcional): un fragmento quieto del producto. -->
+  <Panel slot="figure" caption="concesionaria · datos de ejemplo" fade="b">
+    <div style="padding: 20px; min-height: 240px;">Fragmento del producto</div>
+  </Panel>
+
+  <!-- Una sección: filete arriba, cabecera a dos tonos y contenido. -->
+  <section class="sec" aria-labelledby="s1-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <SectionHead label="rótulo" title="Titular de la sección," soft="segunda mitad en gris." id="s1-t">
+          <p>Texto de apoyo, columnas 9 a 12.</p>
+        </SectionHead>
+        <div style="margin-top: 40px;">
+          <Panel caption="concesionaria · datos de ejemplo">
+            <div style="padding: 20px;">Contenido</div>
+          </Panel>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas: se ven y van al FAQPage con el mismo texto. -->
+  <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <Faq items={preguntas} />
+      </div>
+    </div>
+  </section>
+</Pagina>

@@ -1,0 +1,50 @@
+---
+// Las etapas de fábrica como diagrama de línea fina con puntos (el trazo del sitio), no
+// como captura: el nombre de cada etapa en orden y, aparte, la de cierre sin venta.
+interface Props {
+  etapas: string[];
+  cerrada?: string;
+  label?: string;
+}
+const { etapas, cerrada, label = 'Etapas de fábrica' } = Astro.props;
+---
+<div class="et">
+  <ol class="et-l" aria-label={label}>
+    {etapas.map((e, i) => (
+      <li><span class="dot" aria-hidden="true"></span><span class="meta k">{String(i + 1).padStart(2, '0')}</span><span class="nm">{e}</span></li>
+    ))}
+  </ol>
+  {cerrada && <p class="et-x"><span class="dot x" aria-hidden="true"></span><span class="nm">{cerrada}</span></p>}
+</div>
+
+<style>
+  .et { display: flex; align-items: flex-start; gap: 32px; margin-top: 48px; }
+  .et-l {
+    list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: relative;
+  }
+  .et-l::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: var(--line-2); }
+  .et-l li { position: relative; padding-right: 12px; min-width: 0; }
+  .dot {
+    position: relative; z-index: 1; display: block; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg); border: 1.5px solid var(--ink);
+  }
+  .et-l li:last-child .dot { background: var(--ink); }
+  .k { display: block; margin-top: 16px; }
+  .nm { display: block; margin-top: 4px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+  .et-x { margin: 0; flex: none; width: 150px; padding-left: 28px; border-left: 1px solid var(--line); }
+  .et-x .dot { border-color: var(--ink-3); }
+  .et-x .nm { margin-top: 37px; color: var(--ink-3); font-weight: 500; }
+  @media (max-width: 1023px) {
+    .et { flex-direction: column; gap: 20px; }
+    .et-l { grid-template-columns: 1fr; row-gap: 0; }
+    .et-l::before { left: 5px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
+    .et-l li { display: grid; grid-template-columns: 11px 36px 1fr; column-gap: 14px; align-items: center; padding: 0 0 14px; }
+    .k, .nm { margin-top: 0; }
+    .et-x { width: auto; padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 11px 1fr; column-gap: 14px; align-items: center; }
+    .et-x .nm { margin-top: 0; }
+  }
+  @media (max-width: 767px) {
+    .et { margin-top: 32px; }
+  }
+</style>

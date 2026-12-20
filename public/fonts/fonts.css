@@ -1,0 +1,5 @@
+/* Fuentes de marca para las páginas que viven tal cual en public/ (/ig, /webs).
+   Las páginas de Astro declaran lo mismo en src/styles/global.css.
+   Si cambia un archivo, cambia su nombre (-v2): se sirven con caché de un año. */
+@font-face { font-family: "Schibsted Grotesk"; src: url("/fonts/schibsted-grotesk-latin-v1.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono-latin-v1.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }

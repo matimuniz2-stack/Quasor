@@ -1,0 +1,61 @@
+---
+// El personaje en la página: una pose, un tamaño y, si hace falta, un globo de diálogo.
+// Para que no parezca un sticker pegado: va sin el borde blanco del merch, pisa el piso
+// (sombra de contacto debajo de los pies), respira, hace el gesto de su pose (saluda,
+// salta con el trofeo, mira con la lupa…), se inclina hacia el mouse y salta si lo
+// tocás. El globo se escribe solo cuando aparece. Con movimiento reducido queda quieto.
+// Es decorativo (alt vacío): el globo, si hay, sí se lee.
+//   <Quasor pose="lupa" size={150} bubble="Esta vende más barato." />
+import { POSES, type Pose } from '../lib/quasor';
+
+/** El gesto de cada pose, en loop (viva.css, «gestos»). */
+const GESTO: Partial<Record<Pose, string>> = {
+  saludando: 'saluda', trofeo: 'salta', festejando: 'salta', lupa: 'mira', megafono: 'grita',
+  reloj: 'apura', mate: 'toma', auriculares: 'escucha', sentado: 'hamaca', celular: 'escucha',
+};
+/** Las que son solo la cara: sin piso. */
+const CARAS: Pose[] = ['guino', 'sorpresa', 'risa'];
+
+interface Props {
+  pose: Pose;
+  /** Ancho en px en la compu (en el celu, 70 %). */
+  size?: number;
+  bubble?: string;
+  /** De qué lado del personaje sale el globo. */
+  side?: 'left' | 'right' | 'top';
+  eager?: boolean;
+  /** Mirando para el otro lado. */
+  flip?: boolean;
+  /** Sombra en el piso (por defecto sí, menos en las caras). */
+  ground?: boolean;
+  class?: string;
+}
+const { pose, size = 150, bubble, side = 'left', eager = false, flip = false, class: cls } = Astro.props;
+const p = POSES[pose];
+const h = Math.round((size * p.h) / p.w);
+const ground = Astro.props.ground ?? !CARAS.includes(pose);
+const fx = flip ? 1 - p.fx : p.fx;
+// Un desfase fijo por pose, para que no respiren todos a la vez.
+const d = ([...pose].reduce((a, c) => a + c.charCodeAt(0), 0) % 17) / 10;
+---
+<figure
+  class:list={['qz', cls, { 'qz-flip': flip }]}
+  data-qz
+  data-pose={pose}
+  data-qz-gesto={GESTO[pose] ?? 'respira'}
+  style={`--qz-w:${size}px;--qz-fx:${(fx * 100).toFixed(1)}%;--qz-fw:${p.fw};--qz-d:-${d}s`}
+>
+  {ground && <span class="qz-sh" aria-hidden="true"></span>}
+  <span class="qz-l">
+    <span class="qz-f">
+      <span class="qz-a">
+        <img src={`/quasor/${pose}.webp`} width={size} height={h} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+      </span>
+    </span>
+  </span>
+  {bubble && (
+    <figcaption class:list={['qz-b', `qz-b-${side}`]} style={`--n:${bubble.length}`}>
+      <span class="qz-bt">{bubble}</span>
+    </figcaption>
+  )}
+</figure>

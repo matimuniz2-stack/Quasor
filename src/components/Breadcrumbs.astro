@@ -1,0 +1,27 @@
+---
+// Migas visibles («Inicio / Integraciones / Tokko + Quasor»). El BreadcrumbList del
+// JSON-LD lo arma src/layouts/Pagina.astro con la misma lista.
+import type { Crumb } from '../lib/schema';
+interface Props {
+  crumbs: Crumb[];
+}
+const all: Crumb[] = [{ label: 'Inicio', href: '/' }, ...Astro.props.crumbs];
+---
+<nav class="bc" aria-label="Estás en">
+  <ol>
+    {all.map((c, i) => (
+      <li>
+        {i < all.length - 1 && c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .bc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; }
+  .bc li { display: inline-flex; align-items: center; font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .bc li + li::before { content: '/'; margin: 0 10px; color: var(--line-2); }
+  .bc a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink-3); transition: color .18s var(--ease); }
+  .bc a:hover { color: var(--ink); }
+  .bc [aria-current] { color: var(--ink-2); }
+</style>

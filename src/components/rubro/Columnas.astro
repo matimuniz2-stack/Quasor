@@ -1,0 +1,47 @@
+---
+// Tres columnas de texto que comparten filete (celdas, no tarjetas): un titular chico y
+// sus párrafos. Con `unidas`, una flecha entre una y otra (permuta → boleto → venta).
+import { md } from './md';
+
+interface Props {
+  columnas: { titulo: string; texto: string[] }[];
+  unidas?: boolean;
+}
+const { columnas, unidas = false } = Astro.props;
+---
+<ol class:list={['cols', { unidas }]} role="list">
+  {columnas.map((c, i) => (
+    <li class="col">
+      {unidas && <span class="meta n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
+      <h3 class="h3">{c.titulo}</h3>
+      {c.texto.map((p) => <p class="body" set:html={md(p)} />)}
+      {unidas && i < columnas.length - 1 && <span class="arr" aria-hidden="true">→</span>}
+    </li>
+  ))}
+</ol>
+
+<style>
+  .cols {
+    list-style: none; margin: 40px 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .col { position: relative; padding: 24px 28px 28px 0; min-width: 0; }
+  .col + .col { padding-left: 28px; border-left: 1px solid var(--line); }
+  .n { display: block; margin-bottom: 10px; }
+  .col .body { margin-top: 10px; font-size: 15.5px; }
+  .col .body :global(strong) { color: var(--ink); font-weight: 600; }
+  .arr {
+    position: absolute; top: 22px; right: -11px; z-index: 1; width: 22px; height: 22px;
+    display: grid; place-items: center; background: var(--bg); color: var(--ink-3); font-size: 14px; line-height: 1;
+  }
+  @media (max-width: 1023px) {
+    .cols { grid-template-columns: 1fr; }
+    .col, .col + .col { padding: 22px 0 24px; border-left: 0; }
+    .col + .col { border-top: 1px solid var(--line); }
+    .arr { display: none; }
+  }
+  @media (max-width: 767px) {
+    .cols { margin-top: 28px; }
+  }
+</style>

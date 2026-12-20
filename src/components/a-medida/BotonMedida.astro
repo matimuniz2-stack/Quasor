@@ -1,0 +1,25 @@
+---
+// «Contanos qué necesitás»: link directo a WhatsApp con el mensaje «A MEDIDA. …» (anda
+// sin JS). No abre la hoja de la demo, que pregunta rubro y vendedores y acá no aplica.
+// Con JS manda el evento «WhatsApp a medida» con su `lugar`.
+import { waUrl } from '../../lib/demo';
+import { EVENTO_A_MEDIDA, MENSAJE_A_MEDIDA } from '../../content/a-medida';
+
+interface Props {
+  lugar: string;
+  label?: string;
+  variant?: 'primary' | 'dark' | 'ghost';
+  class?: string;
+}
+const { lugar, label = 'Contanos qué necesitás', variant = 'primary', class: cls = '' } = Astro.props;
+---
+<a class:list={['btn', `btn-${variant}`, cls]} href={waUrl(MENSAJE_A_MEDIDA)} target="_blank" rel="noopener" data-medida={lugar} data-evento={EVENTO_A_MEDIDA}>
+  {label}<span class="arr" aria-hidden="true">→</span>
+</a>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const el = (e.target as Element | null)?.closest<HTMLElement>('[data-medida]');
+    if (el) window.plausible?.(el.dataset.evento || 'WhatsApp a medida', { props: { lugar: el.dataset.medida || 'sin-lugar' } });
+  });
+</script>

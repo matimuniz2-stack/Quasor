@@ -1,0 +1,59 @@
+---
+// Cambio de ejemplo «Inmobiliaria / Concesionaria». Son radios de verdad: anda sin JS
+// y con teclado (flechas). Lo que está dentro del mismo [data-ej-scope] muestra el
+// bloque [data-ej="<rubro>"] que corresponde (CSS con :has; sin :has, queda el de
+// inmobiliaria). Con JS, todos los cambios de la página se mueven juntos.
+//   <div data-ej-scope>
+//     <RubroSwitch name="ej-hero" />
+//     <div data-ej="inmobiliaria">…</div>
+//     <div data-ej="concesionaria">…</div>
+//   </div>
+import { RUBROS_EJ } from '../../content/medir-publicidad';
+
+interface Props {
+  /** Nombre del grupo de radios (único en la página). */
+  name: string;
+  class?: string;
+}
+const { name, class: cls = '' } = Astro.props;
+---
+<fieldset class:list={['rs', cls]} data-rubro-switch>
+  <legend class="sr-only">Ver el ejemplo de</legend>
+  {RUBROS_EJ.map((r, i) => (
+    <label class="rs-o">
+      <input type="radio" name={name} value={r.value} checked={i === 0} />
+      <span>{r.label}</span>
+    </label>
+  ))}
+</fieldset>
+
+<script>
+  // Mantiene juntos todos los cambios de ejemplo de la página.
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (!(t instanceof HTMLInputElement) || !t.closest('[data-rubro-switch]')) return;
+    document.querySelectorAll<HTMLInputElement>(`[data-rubro-switch] input[value="${t.value}"]`).forEach((i) => { i.checked = true; });
+  });
+</script>
+
+<style>
+  .rs {
+    display: inline-flex; gap: 2px; margin: 0; padding: 3px; min-width: 0;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--bg-2);
+  }
+  .rs-o { position: relative; display: inline-flex; }
+  .rs-o input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .rs-o span {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 6px;
+    font-size: 14.5px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink-3);
+    border: 1px solid transparent; transition: color .15s var(--ease), background-color .15s var(--ease);
+  }
+  .rs-o:hover span { color: var(--ink); }
+  .rs-o input:checked + span { background: var(--white); border-color: var(--line); color: var(--ink); }
+  .rs-o input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+  /* Qué ejemplo se ve. Sin :has (navegadores viejos) queda el de inmobiliaria. */
+  :global([data-ej='concesionaria']) { display: none; }
+  :global([data-ej-scope]:has(input[value='concesionaria']:checked) [data-ej='concesionaria']) { display: block; }
+  :global([data-ej-scope]:has(input[value='concesionaria']:checked) [data-ej='inmobiliaria']) { display: none; }
+</style>

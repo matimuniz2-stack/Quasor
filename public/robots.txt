@@ -51,4 +51,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://quasor.io/sitemap.xml
+Sitemap: https://quasor.io/sitemap-index.xml

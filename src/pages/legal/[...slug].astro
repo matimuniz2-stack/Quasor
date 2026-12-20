@@ -1,0 +1,89 @@
+---
+// /legal/privacidad, /legal/terminos, /legal/eliminar-datos y sus versiones en inglés
+// (/legal/en/*). El texto sale de legal/<ruta>.html (ver src/lib/legal.ts); acá solo se
+// le pone la barra, el pie y el estilo de documento. Sin JS propio.
+import Base from '../../layouts/Base.astro';
+import { allLegalHrefs, readLegal, type LegalDoc } from '../../lib/legal';
+
+export function getStaticPaths() {
+  return allLegalHrefs().map((href) => {
+    const doc = readLegal(href);
+    return { params: { slug: doc.slug }, props: { doc } };
+  });
+}
+
+const { doc } = Astro.props as { doc: LegalDoc };
+---
+<Base
+  title={doc.title}
+  description={doc.description}
+  path={doc.href}
+  lang={doc.lang === 'en' ? 'en' : 'es-AR'}
+  ogType="article"
+  noindex={doc.robots.includes('noindex')}
+  alternates={doc.alternates}
+>
+  <div class="wrap legal">
+    <p class="lang"><a class="meta" href={doc.other.href} hreflang={doc.lang === 'es' ? 'en' : 'es-AR'}>{doc.other.label} →</a></p>
+    <article class="doc" set:html={doc.html} />
+  </div>
+</Base>
+
+<style>
+  .legal { padding-top: 24px; }
+  .lang { margin: 0; display: flex; justify-content: flex-end; }
+  .lang a { display: inline-flex; align-items: center; min-height: 44px; transition: color .18s var(--ease); }
+  .lang a:hover { color: var(--ink); }
+
+  /* Estilo de documento. Las clases (.kicker, .updated, .callout, .num, .doc-next)
+     vienen del HTML de legal/; acá se les da el aspecto de la web nueva: un solo
+     ámbar (ninguno, en realidad), mono en minúscula, filetes de 1 px. */
+  .doc { max-width: 720px; margin: 8px auto 0; color: var(--ink-2); font-size: 16px; line-height: 1.7; }
+  .doc :global(.kicker) {
+    font-family: var(--mono); font-size: 13px; color: var(--ink-3); text-transform: lowercase; letter-spacing: 0;
+  }
+  .doc :global(h1) {
+    margin: 14px 0 0; color: var(--ink); font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.035em;
+    font-weight: 600; text-wrap: balance;
+  }
+  .doc :global(h1 em) { font-style: normal; color: inherit; }
+  .doc :global(.updated) {
+    display: inline-block; margin-top: 18px; font-family: var(--mono); font-size: 13px; color: var(--ink-3);
+  }
+  .doc :global(.callout) {
+    margin: 32px 0; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--white);
+    color: var(--ink-2);
+  }
+  .doc :global(.callout p) { margin: 0; }
+  .doc :global(.callout p + p) { margin-top: 10px; }
+  .doc :global(h2) {
+    display: flex; gap: 14px; align-items: baseline;
+    margin: 56px 0 0; padding-top: 24px; border-top: 1px solid var(--line);
+    color: var(--ink); font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600;
+  }
+  .doc :global(h2 .num) { flex: none; font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--ink-3); letter-spacing: 0; }
+  .doc :global(h3) { margin: 28px 0 0; color: var(--ink); font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; }
+  .doc :global(p) { margin: 14px 0 0; }
+  .doc :global(strong) { color: var(--ink); font-weight: 600; }
+  .doc :global(ul), .doc :global(ol) { margin: 14px 0 0; padding-left: 0; }
+  .doc :global(ul) { list-style: none; }
+  .doc :global(ul li) { position: relative; padding-left: 22px; }
+  .doc :global(ul li::before) { content: '–'; position: absolute; left: 2px; color: var(--ink-3); }
+  .doc :global(ol) { padding-left: 22px; }
+  .doc :global(li + li) { margin-top: 8px; }
+  .doc :global(a) {
+    color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .doc :global(a:hover) { text-decoration-color: var(--ink); }
+  .doc :global(code) {
+    font-family: var(--mono); font-size: 0.86em; padding: 1px 5px; border-radius: 4px; background: var(--bg-2); color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .doc :global(.doc-next) { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); line-height: 2.2; }
+  .doc :global(.doc-next a) { text-decoration: none; font-weight: 500; }
+  @media (max-width: 767px) {
+    .doc :global(h2) { font-size: 21px; margin-top: 44px; }
+    .doc :global(.doc-next a) { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+</style>

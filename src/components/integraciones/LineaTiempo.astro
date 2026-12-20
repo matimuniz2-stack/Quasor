@@ -1,0 +1,47 @@
+---
+// Un día de sincronización con Tokko: una marca cada 30 minutos (consultas) y una cada
+// hora, a los 15 minutos (propiedades). Dibujo de líneas de 1 px, quieto, sin datos.
+const consultas = Array.from({ length: 48 }, (_, i) => (i / 48) * 100);
+const propiedades = Array.from({ length: 24 }, (_, h) => ((h + 0.25) / 24) * 100);
+const horas = [0, 6, 12, 18, 24];
+---
+<figure class="lt" aria-label="Un día de sincronización: 48 marcas de consultas, una cada 30 minutos, y 24 de propiedades, una por hora.">
+  <div class="row">
+    <p class="lb"><span class="meta">consultas</span><span class="cd">cada 30 minutos</span></p>
+    <div class="track" aria-hidden="true">{consultas.map((x) => <i class="tick" style={`left:${x}%`}></i>)}</div>
+  </div>
+  <div class="row">
+    <p class="lb"><span class="meta">propiedades</span><span class="cd">cada hora</span></p>
+    <div class="track" aria-hidden="true">{propiedades.map((x) => <i class="dot" style={`left:${x}%`}></i>)}</div>
+  </div>
+  <div class="row axis" aria-hidden="true">
+    <span></span>
+    <div class="track t-axis">{horas.map((h) => <span class="meta h" style={`left:${(h / 24) * 100}%`}>{h} h</span>)}</div>
+  </div>
+  <figcaption class="ejemplo">un día cualquiera</figcaption>
+</figure>
+
+<style>
+  .lt { margin: 0; padding: 24px 24px 18px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-panel); }
+  .row { display: grid; grid-template-columns: 150px 1fr; align-items: center; column-gap: 20px; }
+  .row + .row { margin-top: 14px; }
+  .lb { margin: 0; display: flex; flex-direction: column; }
+  .lb .meta { color: var(--ink); }
+  .cd { font-size: 14px; color: var(--ink-3); }
+  .track { position: relative; height: 28px; border-bottom: 1px solid var(--line-2); }
+  .tick { position: absolute; bottom: 0; width: 1px; height: 14px; background: var(--ink-3); }
+  .dot { position: absolute; bottom: -4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--white); border: 1.5px solid var(--ink); }
+  .axis { margin-top: 2px !important; }
+  .t-axis { height: 20px; border: 0; }
+  .h { position: absolute; top: 2px; transform: translateX(-50%); font-size: 12px; white-space: nowrap; }
+  .h:first-child { transform: none; }
+  .h:last-child { transform: translateX(-100%); }
+  figcaption { display: block; margin-top: 12px; text-align: right; }
+  @media (max-width: 767px) {
+    .lt { padding: 18px 14px 14px; }
+    .row { grid-template-columns: 1fr; row-gap: 6px; }
+    .lb { flex-direction: row; gap: 8px; align-items: baseline; }
+    .tick { height: 12px; }
+    .dot { width: 6px; height: 6px; margin-left: -3px; }
+  }
+</style>

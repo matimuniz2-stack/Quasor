@@ -1,0 +1,35 @@
+---
+// Una charla quieta con el bot: dos globos, sin el marco ni el verde de WhatsApp y
+// fuera de cualquier fragmento del CRM (el bot es un desarrollo aparte). Datos de ejemplo.
+import { bot } from '../../content/a-medida';
+---
+<figure class="ch" aria-label="Ejemplo de charla: un cliente pregunta un sábado a la noche y el bot contesta en el mismo minuto. Datos de ejemplo">
+  <figcaption class="ejemplo cap">bot a medida · datos de ejemplo</figcaption>
+  <div class="panel in">
+    {bot.charla.map((m) => (
+      <div class:list={['m', m.quien]}>
+        <p class="meta w">{m.quien} · {m.cuando}</p>
+        <p class="t">{m.texto}</p>
+      </div>
+    ))}
+  </div>
+</figure>
+
+<style>
+  .ch { margin: 0; }
+  .cap { display: block; margin-bottom: 10px; }
+  .in { display: flex; flex-direction: column; gap: 16px; padding: 22px 20px; }
+  .m { max-width: 82%; }
+  .m p { margin: 0; }
+  .w { font-size: 12px; margin-bottom: 4px !important; }
+  .t { padding: 11px 14px; font-size: 15px; line-height: 1.5; border-radius: 14px; }
+  .cliente .t { border: 1px solid var(--line-2); border-top-left-radius: 4px; background: var(--white); }
+  .bot { align-self: flex-end; }
+  .bot .w { text-align: right; }
+  .bot .t { background: var(--bg-2); border-top-right-radius: 4px; color: var(--ink); }
+  @media (max-width: 767px) {
+    .in { padding: 16px 14px; }
+    .m { max-width: 92%; }
+    .t { font-size: 14.5px; }
+  }
+</style>

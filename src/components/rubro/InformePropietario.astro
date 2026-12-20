@@ -1,0 +1,101 @@
+---
+// El informe para el propietario, como la hoja de la app («Informe de gestión»): empresa y
+// período arriba, la propiedad y para quién es, las dos cifras que van siempre (consultas y
+// visitas), el resumen que redacta Quasor y por dónde consultaron. Debajo, el estado del link.
+// Quieto y con datos de ejemplo (src/content/inmobiliarias.ts). El período y el vencimiento
+// se calculan contra el día de la visita (./fechas.ts).
+import Panel from '../Panel.astro';
+import { informe } from '../../content/inmobiliarias';
+
+const h = informe.hoja;
+---
+<Panel caption="inmobiliaria · informe para el propietario · datos de ejemplo" label="Informe para el propietario, datos de ejemplo">
+  <div class="inf">
+    <header class="inf-h">
+      <p class="inf-emp">{h.empresa}</p>
+      <div class="inf-per">
+        <p class="inf-k">{h.encabezado}</p>
+        <p class="inf-v"><span data-rango="mes-anterior">Mes anterior</span></p>
+      </div>
+    </header>
+
+    <div class="inf-t">
+      <p class="inf-tit">{h.propiedad}</p>
+      <p class="inf-k">Preparado para</p>
+      <p class="inf-v">{h.preparadoPara}</p>
+    </div>
+
+    <div class="inf-kpis">
+      {h.kpis.map((k) => (
+        <div class="kpi">
+          <p class="kpi-l">{k.label}</p>
+          <p class="kpi-n num">{k.valor}</p>
+          <p class="kpi-c">{k.cambio}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="inf-res">
+      <p class="inf-k">Resumen</p>
+      <p class="inf-p">{h.resumen}</p>
+    </div>
+
+    <div class="inf-box">
+      <p class="inf-st">{h.fuentesTitulo}</p>
+      <ul class="bars">
+        {h.fuentes.map((f) => (
+          <li>
+            <span class="b-l">{f.fuente}</span>
+            <span class="b-b" aria-hidden="true"><i style={`width:${(f.ancho * 100).toFixed(1)}%`}></i></span>
+            <span class="b-n num">{f.n}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <p class="inf-link">
+    <span>Link del informe</span>
+    <span>Abierto {h.aperturas} veces · <span data-fecha-dias={h.venceEnDias} data-prefijo="Vence el ">Vence en {h.venceEnDias} días</span></span>
+  </p>
+</Panel>
+
+<script>
+  import './fechas';
+</script>
+
+<style>
+  .inf { padding: 22px 24px 22px; display: flex; flex-direction: column; gap: 18px; font-size: 14px; }
+  .inf p { margin: 0; }
+  .inf-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .inf-emp { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+  .inf-per { text-align: right; }
+  .inf-k { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+  .inf-v { font-size: 14px; font-weight: 600; }
+  .inf-tit { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 12px !important; }
+  .inf-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .kpi-l { font-size: 14px; color: var(--ink-3); }
+  .kpi-n { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin-top: 2px !important; }
+  .kpi-c { font-size: 13px; color: var(--ink-3); margin-top: 4px !important; }
+  .inf-p { margin-top: 4px !important; line-height: 1.55; color: var(--ink); }
+  .inf-box { border: 1px solid var(--line); border-radius: 8px; padding: 14px 14px 12px; }
+  .inf-st { font-size: 14px; font-weight: 600; }
+  .bars { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+  .bars li { display: grid; grid-template-columns: 104px 1fr 24px; align-items: center; gap: 10px; }
+  .b-l { font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+  .b-b { height: 8px; border-radius: 4px; background: var(--bg-2); overflow: hidden; }
+  .b-b i { display: block; height: 100%; border-radius: 4px; background: var(--ink-3); }
+  .b-n { font-size: 14px; text-align: right; font-weight: 600; }
+  .inf-link {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0; padding: 12px 24px;
+    border-top: 1px solid var(--line); background: var(--bg); font-size: 14px; color: var(--ink-3);
+  }
+  @media (max-width: 767px) {
+    .inf { padding: 18px 16px; gap: 16px; }
+    .inf-h { flex-direction: column; gap: 8px; }
+    .inf-per { text-align: left; }
+    .inf-tit { font-size: 18px; }
+    .bars li { grid-template-columns: 96px 1fr 22px; }
+    .inf-link { padding: 12px 16px; }
+  }
+</style>

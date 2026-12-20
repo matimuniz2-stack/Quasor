@@ -1,0 +1,54 @@
+---
+// Bloques de texto en filas con filete: a la izquierda el rótulo y el titular, a la
+// derecha los párrafos (y un link si hay). Para las páginas de integraciones, que
+// tienen muchos bloques cortos: entran varios en una sola sección, sin perder el H2
+// de cada uno.
+import { rico } from './texto';
+import type { Seccion } from '../../content/integraciones';
+
+interface Props {
+  items: Seccion[];
+}
+const { items } = Astro.props;
+---
+<div class="filas">
+  {items.map((it) => (
+    <article class="fila" id={it.id}>
+      <div class="fl-h">
+        <p class="meta">{it.label.toLowerCase()}</p>
+        {it.title && <h2 class="fl-t">{it.title}{it.soft && <> <span class="soft">{it.soft}</span></>}</h2>}
+      </div>
+      <div class="fl-x">
+        {it.paras.map((p) => <p class="body" set:html={rico(p)} />)}
+        {it.link && (
+          <a class="link-arrow" href={it.link.href}><span>{it.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
+        )}
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .fila {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 14px;
+    padding: 36px 0 0; margin-top: 40px; border-top: 1px solid var(--line);
+  }
+  .fila:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+  .fl-h { grid-column: 1 / span 5; }
+  .fl-h .meta { margin: 0 0 10px; }
+  .fl-h .meta:last-child { margin: 0; padding-top: 6px; color: var(--ink); }
+  .fl-t { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; text-wrap: balance; }
+  .fl-t .soft { color: var(--ink-soft); }
+  .fl-x { grid-column: 7 / span 6; padding-top: 4px; }
+  .fl-x .body + .body { margin-top: 12px; }
+  .fl-x :global(strong) { color: var(--ink); font-weight: 600; }
+  .link-arrow { margin-top: 10px; }
+  @media (max-width: 1023px) {
+    .fl-h, .fl-x { grid-column: 1 / -1; }
+    .fl-x { padding-top: 0; }
+  }
+  @media (max-width: 767px) {
+    .fila { padding-top: 28px; margin-top: 30px; }
+    .fl-t { font-size: 21px; }
+  }
+</style>

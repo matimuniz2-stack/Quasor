@@ -1,0 +1,52 @@
+---
+// 8 · Cómo se cobra (sin monto) + Preguntas (con su FAQPage, mismo texto).
+import SectionHead from '../SectionHead.astro';
+import Quasor from '../Quasor.astro';
+import Faq from '../Faq.astro';
+import DemoButton from '../DemoButton.astro';
+import { precio as p, preguntas } from '../../content/home';
+---
+<section class="sec" id="precio" aria-labelledby="precio-t">
+  <div class="wrap">
+    <div class="sec-in">
+      <span id="precios" aria-hidden="true"></span>{/* ancla de la home anterior: quasor.io/#precios */}
+      <Quasor pose="mate" size={116} bubble="Sin permanencia." side="left" class="qz-stand" />
+      <SectionHead title={p.title} soft={p.soft} id="precio-t" />
+      <div class="grid">
+        <ul class="renglones">
+          {p.renglones.map((r) => (
+            <li><p class="h3">{r.b} <span class="cont">{r.t}</span></p></li>
+          ))}
+        </ul>
+        <div class="cta">
+          <p class="body">{p.nota}</p>
+          <DemoButton lugar="home-precio" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="preguntas" aria-labelledby="preguntas-t">
+  <div class="wrap">
+    <div class="sec-in">
+      <span id="faq" aria-hidden="true"></span>{/* ancla de la home anterior: quasor.io/#faq */}
+      <Quasor pose="auriculares" size={124} bubble="¿Dudas?" side="left" class="qz-stand" />
+      <Faq items={preguntas.items} id="preguntas" title="Preguntas frecuentes." />
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; margin-top: 40px; align-items: end; }
+  .renglones { grid-column: 1 / span 8; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .renglones li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .renglones .h3 { font-weight: 600; }
+  .cta { grid-column: 10 / span 3; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  @media (max-width: 1023px) {
+    .renglones, .cta { grid-column: 1 / -1; }
+  }
+  @media (max-width: 767px) {
+    .cta { align-items: stretch; }
+  }
+</style>

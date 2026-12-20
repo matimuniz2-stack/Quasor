@@ -1,0 +1,47 @@
+---
+// /integraciones: índice. Una fila por integración con su link, los enlaces a los rubros
+// y el cierre «¿Usás algo que no está en la lista?». Lo de WhatsApp (que no es una
+// integración) queda en las preguntas.
+// Textos: src/content/integraciones.ts (contenido/integraciones.md § A).
+import Pagina from '../layouts/Pagina.astro';
+import Faq from '../components/Faq.astro';
+import ListaIntegraciones from '../components/integraciones/ListaIntegraciones.astro';
+import Enlaces from '../components/integraciones/Enlaces.astro';
+import ResumenIntegraciones from '../components/integraciones/ResumenIntegraciones.astro';
+import { indice as x } from '../content/integraciones';
+import { NOTA_DEMO } from '../content/home';
+---
+<Pagina
+  title={x.title}
+  description={x.description}
+  crumbs={[{ label: 'Integraciones' }]}
+  slug="integraciones"
+  h1={x.h1}
+  h1Soft={x.h1Soft}
+  lead={x.lead}
+  note={NOTA_DEMO}
+  closing={x.cierre}
+>
+  <ResumenIntegraciones slot="figure" />
+  <section class="sec" id="lista" aria-labelledby="lista-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <h2 class="sr-only" id="lista-t">Qué trae cada integración</h2>
+        <ListaIntegraciones />
+        <div class="enl"><Enlaces links={x.enlaces} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <Faq items={x.preguntas} />
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .enl { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); }
+</style>

@@ -1,0 +1,76 @@
+---
+// Figura del hero de /integraciones/meta, quieta: la tarjeta «Datos» de la ficha del
+// lead (Fuente, Anuncio con su campaña debajo, Responsable), con el camino del anuncio
+// abierto como en el globo de la app (Campaña › Conjunto de anuncios › Anuncio), y el
+// aviso «Nuevo lead asignado» que le llega al vendedor. Inmobiliaria, datos de ejemplo.
+import { meta } from '../../content/integraciones';
+
+const f = meta.figura;
+---
+<figure class="fm" aria-label={`Ficha de ${f.lead}: entró por ${f.fuente} con el anuncio «${f.anuncio}», del conjunto «${f.conjunto}» y la campaña «${f.campana}». Datos de ejemplo`}>
+  <figcaption class="ejemplo cap">inmobiliaria · ficha del lead · datos de ejemplo</figcaption>
+  <div class="panel ficha">
+    <p class="f-name">{f.lead}</p>
+    <p class="f-card">Datos</p>
+    <dl>
+      <div class="r"><dt>Fuente</dt><dd><span class="chip">{f.fuente}</span></dd></div>
+      <div class="r">
+        <dt>Anuncio</dt>
+        <dd>
+          <span class="ad">{f.anuncio}</span>
+          <span class="camp">{f.campana}</span>
+          <span class="chain">
+            <span><span class="meta">campaña</span>{f.campana}</span>
+            <span><span class="meta">conjunto de anuncios</span>{f.conjunto}</span>
+            <span><span class="meta">anuncio</span>{f.anuncio}</span>
+          </span>
+        </dd>
+      </div>
+      <div class="r"><dt>Responsable</dt><dd>{f.responsable}</dd></div>
+    </dl>
+  </div>
+  <div class="push" aria-label="Aviso en el celular del vendedor">
+    <p class="p-h meta"><span class="p-app">{f.aviso.app}</span><span>{f.aviso.cuando}</span></p>
+    <p class="p-t">{f.aviso.titulo}</p>
+    <p class="p-b">{f.aviso.cuerpo}</p>
+  </div>
+</figure>
+
+<style>
+  .fm { position: relative; margin: 0; padding-bottom: 96px; }
+  .cap { display: block; margin-bottom: 10px; }
+  .ficha { padding: 18px 20px 8px; margin-right: 56px; }
+  .f-name { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  .f-card { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  dl { margin: 6px 0 0; }
+  .r { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .r:first-child { border-top: 0; }
+  dt { font-size: 14px; color: var(--ink-3); padding-top: 1px; }
+  dd { margin: 0; font-size: 14px; color: var(--ink); min-width: 0; }
+  .chip { display: inline-block; font-size: 13px; line-height: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
+  .ad { display: block; font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+  .camp { display: block; font-size: 14px; color: var(--ink-3); }
+  .chain {
+    display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 14px;
+  }
+  .chain > span { display: flex; flex-direction: column; }
+  .chain .meta { font-size: 12px; }
+
+  .push {
+    position: absolute; right: 0; bottom: 0; width: min(300px, 82%);
+    padding: 12px 14px; background: var(--white); border: 1px solid var(--line-2); border-radius: 14px;
+    box-shadow: 0 10px 24px -18px rgba(20, 23, 28, .35);
+  }
+  .push p { margin: 0; }
+  .p-h { display: flex; justify-content: space-between; font-size: 13px; }
+  .p-app { color: var(--ink); font-weight: 500; }
+  .p-t { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; margin-top: 6px !important; }
+  .p-b { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-top: 2px !important; }
+  @media (max-width: 767px) {
+    .fm { padding-bottom: 0; }
+    .ficha { margin-right: 0; padding: 16px 14px 6px; }
+    .r { grid-template-columns: 84px 1fr; }
+    .push { position: static; width: auto; margin: 10px 0 0 24px; }
+  }
+</style>

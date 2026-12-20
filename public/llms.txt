@@ -1,22 +1,45 @@
 # Quasor
 
-> CRM + tracking de inversión publicitaria para inmobiliarias y concesionarias de Argentina. Cada lead queda atado a la campaña que lo generó: medís el costo por lead y por venta cerrada, no por click.
+> CRM para inmobiliarias y concesionarias de Argentina. Cada consulta llega sola al vendedor que le toca, se sigue hasta la venta y queda atada al anuncio que la trajo: costo por consulta y costo por venta, por campaña.
 
-Quasor captura los leads de Meta Lead Ads, Google Ads, Mercado Libre, los portales y tu sitio web, los hace avanzar por un pipeline visual y cierra con reparto de comisiones. Sincroniza a diario la inversión en ads y la ata a cada lead y a cada venta, así sabés qué campaña genera ganancia y cuál genera pérdida. Integra de forma nativa Tokko Broker, Mercado Libre, WhatsApp, Meta y Google. Puesta en marcha en 1-2 semanas, contrato mensual sin permanencia, datos 100% exportables (CSV/JSON). Hoy en producción con inmobiliarias (Zamboni Negocios Inmobiliarios, Mar del Plata) y con concesionarias del Grupo Giama (MG, Chery, Fiat y Senderos, su local multimarca, desde diciembre de 2026); sirve también para agencias de autos. Desde Mar del Plata, para toda la Argentina.
+Quasor junta las consultas de los anuncios de Meta (Facebook e Instagram) y de Google Ads, de los avisos de Mercado Libre, de Tokko Broker (en inmobiliarias) y de los formularios de la web de cada empresa. Las de Zonaprop y Argenprop entran a través de Tokko; no hay integración directa con portales. Cada consulta se asigna sola según los porcentajes que define la empresa, por sucursal, por vendedor o por campaña, y, si se activa el plazo, la consulta que el vendedor no contacta a tiempo pasa al siguiente. El gasto publicitario de Meta y Google se carga todas las noches y se ata a cada campaña, conjunto y anuncio. La puesta en marcha la hace el equipo de Quasor en 1 o 2 semanas. Se cobra un abono mensual según el tamaño del equipo, sin permanencia; el precio se informa en la demo. Las consultas se exportan a CSV. Lo usan Zamboni Negocios Inmobiliarios (Mar del Plata) y el Grupo Giama en sus concesionarias MG, Chery y Fiat y en Senderos, su local multimarca. Equipo en Mar del Plata, Argentina.
 
 ## Producto
-- [Quasor — qué hace](https://quasor.io/): pipeline, integraciones (Tokko, Mercado Libre, WhatsApp, Meta Ads, Google Ads), atribución del ad a la venta, reparto de comisiones y dashboards multi-fuente.
+- [Quasor](https://quasor.io/): qué hace, cómo funciona, cómo se cobra y preguntas frecuentes.
+- [CRM para inmobiliarias](https://quasor.io/inmobiliarias): consultas por propiedad, tasaciones, pedidos de búsqueda, llaves y reparto de comisiones al vender.
+- [CRM para concesionarias](https://quasor.io/concesionarias): test drive, presupuestos con plan de ahorro y leasing que avisan cuando el cliente los abre, usado en parte de pago con tasación, boleto de reserva, modo evento y reporte para la terminal.
+- [Medir la publicidad](https://quasor.io/medir-publicidad): costo por consulta por anuncio y costo por venta por campaña, con el gasto de Meta y Google.
+
+## Integraciones
+- [Integraciones](https://quasor.io/integraciones): qué trae cada una y cada cuánto se actualiza.
+- [Tokko + Quasor](https://quasor.io/integraciones/tokko): consultas cada 30 minutos y propiedades cada hora. Solo inmobiliarias.
+- [Meta Lead Ads](https://quasor.io/integraciones/meta): los formularios de Facebook e Instagram entran en el momento, con su anuncio de origen.
+- [Mercado Libre](https://quasor.io/integraciones/mercado-libre): los contactos que dejan los compradores en los avisos, vinculados a la unidad por patente, VIN o código de referencia.
+- [Google Ads](https://quasor.io/integraciones/google-ads): formularios de clientes potenciales y gasto por campaña.
+
+## Lo que Quasor no hace
+- No tiene integración con WhatsApp: abre el chat con un mensaje armado, pero las conversaciones siguen en el WhatsApp del vendedor.
+- No tiene API pública.
+- No se conecta directo con Zonaprop ni Argenprop (sí a través de Tokko).
+- No maneja postventa, taller ni turnos de servicio, y no reemplaza el sistema de gestión de la concesionaria.
+- No tiene prueba gratis: hay una demo sin costo.
+
+## Servicios
+- [Desarrollo a medida](https://quasor.io/a-medida): webs conectadas al CRM, tableros, automatizaciones y bots de WhatsApp, como desarrollos aparte.
+- [Webs para negocios](https://quasor.io/webs): la web de un comercio o consultorio en 7 días, con boceto sin cargo.
 
 ## Legales
-- [Política de privacidad](https://quasor.io/legal/privacidad): tratamiento y protección de datos.
-- [Términos y condiciones](https://quasor.io/legal/terminos): condiciones del servicio.
+- [Política de privacidad](https://quasor.io/legal/privacidad)
+- [Términos y condiciones](https://quasor.io/legal/terminos)
 
 ## Optional
-- [Eliminar mis datos](https://quasor.io/legal/eliminar-datos): cómo solicitar la baja y eliminación de datos.
+- [Eliminar mis datos](https://quasor.io/legal/eliminar-datos)
 - [Privacy policy (EN)](https://quasor.io/legal/en/privacy)
 - [Terms (EN)](https://quasor.io/legal/en/terms)
+- [Data deletion (EN)](https://quasor.io/legal/en/data-deletion)
 
 ## Contacto
-- [Email](mailto:ventas@quasor.io): ventas@quasor.io
 - [WhatsApp](https://wa.me/5492235515498): +54 9 223 551 5498
+- [Email](mailto:ventas@quasor.io): ventas@quasor.io
 - [Instagram](https://www.instagram.com/quasortech/): @quasortech
+- [Ingresar a Quasor](https://quasor.app)

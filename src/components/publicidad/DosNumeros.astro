@@ -1,0 +1,63 @@
+---
+// Figura del hero de /medir-publicidad: dos campañas enfrentadas, con su costo por
+// consulta y su costo por venta (quietas, datos de ejemplo calculados). En el hero ya
+// está el botón ámbar: acá la venta más barata se marca en negrita, no en ámbar.
+import RubroSwitch from './RubroSwitch.astro';
+import { RUBROS_EJ, ejemplos, hero } from '../../content/medir-publicidad';
+---
+<figure class="dn" data-ej-scope aria-labelledby="dn-l">
+  <div class="dn-top">
+    <figcaption class="ejemplo">datos de ejemplo</figcaption>
+    <RubroSwitch name="ej-hero" />
+  </div>
+  {RUBROS_EJ.map(({ value }) => {
+    const e = ejemplos[value];
+    return (
+      <div data-ej={value}>
+        <div class="dn-grid">
+          {e.hero.map((x, i) => (
+            <div class:list={['panel', 'dn-c', { mejor: i === e.mejorHero }]}>
+              <p class="meta dn-pl">{x.plataforma.toLowerCase()}</p>
+              <p class="dn-n">{x.campana}</p>
+              <dl>
+                <div class="dn-r">
+                  <dt class="meta">costo por consulta</dt>
+                  <dd class="dn-v num">{x.cpcTxt}</dd>
+                </div>
+                <div class="dn-r">
+                  <dt class="meta">costo por venta</dt>
+                  <dd class="dn-v dn-big num">{x.cpvTxt}</dd>
+                </div>
+              </dl>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  })}
+  <p class="dn-l" id="dn-l">{hero.figuraLinea}</p>
+</figure>
+
+<style>
+  .dn { margin: 0; min-width: 0; }
+  .dn-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .dn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dn-c { padding: 18px 18px 16px; display: flex; flex-direction: column; }
+  .dn-pl { margin: 0; }
+  .dn-n { margin: 6px 0 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; min-height: 2.6em; }
+  dl { margin: 14px 0 0; }
+  .dn-r { padding: 10px 0; border-top: 1px solid var(--line); }
+  .dn-r dt { font-size: 13px; }
+  .dn-r dd { margin: 4px 0 0; }
+  .dn-v { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink-2); line-height: 1.15; }
+  .dn-big { font-size: 30px; }
+  .mejor .dn-big { font-weight: 700; color: var(--ink); }
+  .dn-l { margin: 14px 0 0; font-size: 15px; color: var(--ink-2); }
+  @media (max-width: 767px) {
+    .dn-grid { gap: 8px; }
+    .dn-c { padding: 14px 12px 12px; }
+    .dn-n { font-size: 14px; }
+    .dn-v { font-size: 18px; }
+    .dn-big { font-size: 24px; }
+  }
+</style>

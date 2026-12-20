@@ -1,0 +1,117 @@
+---
+// Un presupuesto emitido, como el detalle de la app: el número y su estado, la tarjeta
+// «Presupuesto» (lead, vigencia y cuántas veces lo abrió) y la de «Vehículos» con el
+// desglose del auto (total y saldo), el plan de ahorro y el leasing del mismo auto.
+// Todas las cifras se calculan en src/content/concesionarias.ts. La vigencia se calcula
+// contra el día de la visita (./fechas.ts). Quieto y con datos de ejemplo.
+import Panel from '../Panel.astro';
+import { presupuesto } from '../../content/concesionarias';
+
+const f = presupuesto.ficha;
+---
+<Panel caption="concesionaria · presupuesto · datos de ejemplo" label="Presupuesto emitido, datos de ejemplo" class="qt-pf">
+  <div class="qt">
+    <div class="qt-h">
+      <p class="qt-n">Presupuesto {f.numero}</p>
+      <span class="qt-st">{f.estado}</span>
+    </div>
+
+    <div class="qt-grid">
+      <div class="card qt-side">
+        <p class="card-t">Presupuesto</p>
+        <dl class="rows">
+          <div><dt>Lead</dt><dd>{f.lead}</dd></div>
+          <div><dt>Vendedor</dt><dd>{f.vendedor}</dd></div>
+          <div><dt>Válido hasta</dt><dd><span data-fecha-dias={f.vigenciaDias}>en {f.vigenciaDias} días</span></dd></div>
+          <div><dt>Visto por el lead</dt><dd>{f.visitas}<span class="sub">{f.ultimaVez}</span></dd></div>
+        </dl>
+      </div>
+
+      <div class="card qt-veh">
+        <p class="card-t">Vehículos (1)</p>
+        <p class="veh">{f.auto}</p>
+        <dl class="amt">
+          {f.desglose.map((r) => (
+            <div class:list={{ fuerte: r.fuerte }}><dt>{r.label}</dt><dd class="num">{r.valor}</dd></div>
+          ))}
+        </dl>
+
+        <div class="offer">
+          <p class="off-t">{f.plan.titulo}</p>
+          <dl class="strip">
+            {f.plan.celdas.map((c) => <div><dt>{c.label}</dt><dd class="num">{c.valor}</dd></div>)}
+          </dl>
+          <p class="off-s">{f.plan.licitacionTitulo}</p>
+          <dl class="amt">
+            <div><dt>{f.plan.licitacion.label}</dt><dd class="num">{f.plan.licitacion.valor}</dd></div>
+          </dl>
+          <p class="note">{f.plan.licitacionNota}</p>
+        </div>
+
+        <div class="offer">
+          <p class="off-t">{f.leasing.titulo}</p>
+          <p class="note">{f.leasing.resumen}</p>
+          <dl class="amt">
+            {f.leasing.filas.map((r) => <div><dt>{r.label}</dt><dd class="num">{r.valor}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</Panel>
+
+<script>
+  import './fechas';
+</script>
+
+<style>
+  .qt { padding: 18px 20px 20px; font-size: 14px; }
+  .qt p { margin: 0; }
+  .qt-h { display: flex; align-items: center; gap: 10px; }
+  .qt-n { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+  .qt-st { font-size: 13px; line-height: 1; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--pos); color: var(--pos); }
+  .qt-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; margin-top: 14px; align-items: start; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px 14px; min-width: 0; }
+  .card-t { font-size: 14px; font-weight: 600; color: var(--ink); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  dl { margin: 0; }
+  dd { margin: 0; }
+  .rows { display: grid; gap: 10px; margin-top: 10px; }
+  .rows dt { font-size: 13px; color: var(--ink-3); }
+  .rows dd { font-size: 14px; font-weight: 500; }
+  .rows .sub { display: block; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+  .veh { margin-top: 10px !important; font-size: 14px; font-weight: 600; }
+  .amt { display: grid; gap: 5px; margin-top: 8px; }
+  .amt div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .amt dt { color: var(--ink-2); font-size: 14px; min-width: 0; }
+  .amt dd { white-space: nowrap; font-size: 14px; }
+  .amt .fuerte { padding-top: 6px; border-top: 1px solid var(--line); }
+  .amt .fuerte dt, .amt .fuerte dd { color: var(--ink); font-weight: 600; }
+  .offer { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line-2); }
+  .off-t { font-size: 14px; font-weight: 600; }
+  .off-s { margin-top: 10px !important; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .note { margin-top: 4px !important; font-size: 13px; color: var(--ink-3); }
+  .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .strip div { padding: 7px 9px; min-width: 0; }
+  .strip div + div { border-left: 1px solid var(--line); }
+  .strip dt { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+  .strip dd { font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+  @media (max-width: 1279px) {
+    .qt-grid { grid-template-columns: 1fr; }
+    .rows { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  }
+  @media (max-width: 767px) {
+    /* En el celu el presupuesto entero ocupaba pantalla y media de números: se corta a
+       520 px y el borde de abajo se desvanece (el resto se intuye). */
+    :global(.qt-pf .panel) {
+      max-height: 520px; overflow: hidden;
+      -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 96px), transparent);
+      mask-image: linear-gradient(180deg, #000 calc(100% - 96px), transparent);
+    }
+    .qt { padding: 14px 12px 14px; }
+    .card { padding: 10px 12px 12px; }
+    .strip { grid-template-columns: 1fr; }
+    .strip div { display: flex; justify-content: space-between; gap: 10px; }
+    .strip div + div { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>

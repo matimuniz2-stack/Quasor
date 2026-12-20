@@ -1,0 +1,60 @@
+---
+// «Lo último que salió», con su propia sección: la prueba de que el producto está vivo.
+// Las novedades salen de content/novedades.json: fecha, para qué rubro y qué cambió,
+// como un registro de cambios.
+// Hoy la pone Setup.astro al final de «Puesta en marcha»; si la home la quiere en otro
+// lugar, se saca de ahí y se pone en src/pages/index.astro.
+import SectionHead from '../SectionHead.astro';
+import Quasor from '../Quasor.astro';
+import { puesta } from '../../content/home';
+import novedades from '../../content/novedades.json';
+
+type Cabecera = { title: string; soft?: string; text?: string };
+const n: Cabecera = (puesta as { novedades?: Cabecera }).novedades ?? { title: 'Lo último que salió' };
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fecha = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${MESES[m - 1]} ${y}`;
+};
+---
+<section class="sec" id="novedades" aria-labelledby="novedades-t">
+  <div class="wrap">
+    <div class="sec-in">
+      <Quasor pose="megafono" size={136} bubble="Hay novedades." side="left" class="qz-stand" />
+      <SectionHead title={n.title.replace(/\.?$/, '.')} soft={n.soft} id="novedades-t">
+        {n.text && <p>{n.text}</p>}
+      </SectionHead>
+      <ul class="lista">
+        {novedades.items.map((it) => (
+          <li>
+            <time class="meta" datetime={it.fecha}>{fecha(it.fecha)}</time>
+            <span class="meta rub" data-r={it.rubro}>{it.rubro === 'todos' ? 'para todos' : it.rubro}</span>
+            <p>{it.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lista { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .lista li {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 4px;
+    align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line);
+  }
+  time { grid-column: 1 / span 2; }
+  .rub { grid-column: 3 / span 2; }
+  .lista p { grid-column: 5 / span 8; margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+  @media (max-width: 1023px) {
+    time { grid-column: 1 / span 3; }
+    .rub { grid-column: 4 / span 3; }
+    .lista p { grid-column: 1 / -1; margin-top: 4px; }
+  }
+  @media (max-width: 767px) {
+    .lista { margin-top: 28px; }
+    time { grid-column: 1 / span 5; }
+    .rub { grid-column: 6 / span 7; }
+    .lista p { font-size: 16px; }
+  }
+</style>

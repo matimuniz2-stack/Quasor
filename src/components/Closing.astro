@@ -1,0 +1,61 @@
+---
+// El cierre oscuro de cada página: titular, una línea y «Pedí una demo». Es el único
+// bloque oscuro del sitio. La barra fija del celu se esconde cuando entra en pantalla
+// (data-cierre). Sin rótulo arriba del titular: el botón ya dice «demo» (la prop `label`
+// se acepta y no se dibuja). En la home responde también a la vieja ancla #contacto.
+import DemoButton from './DemoButton.astro';
+import Quasor from './Quasor.astro';
+import type { Rubro } from '../lib/demo';
+
+interface Props {
+  /** Rótulo chico arriba del titular (opcional). */
+  label?: string;
+  title: string;
+  soft?: string;
+  text?: string;
+  /** `lugar` del evento: «home-cierre», «concesionarias-cierre»… */
+  lugar: string;
+  rubro?: Rubro;
+  note?: string;
+}
+const { title, soft, text, lugar, rubro, note } = Astro.props;
+---
+<section class="sec" id={lugar === 'home-cierre' ? 'contacto' : undefined} aria-labelledby="cierre-t" data-cierre>
+  <div class="wrap">
+    <div class="cierre on-dark">
+      <Quasor pose="sentado" size={132} bubble="Te lo muestro." side="left" class="qz-cierre" />
+      <div class="c-t">
+        <h2 class="h2" id="cierre-t">{title}{soft && <> <span class="soft">{soft}</span></>}</h2>
+        {text && <p class="lead">{text}</p>}
+      </div>
+      <div class="c-a">
+        <DemoButton lugar={lugar} rubro={rubro} />
+        {note && <p class="meta note">{note}</p>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cierre {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; align-items: end;
+    background: var(--dk-bg); color: var(--dk-ink); border-radius: var(--r-stage); padding: 72px 64px;
+  }
+  .c-t { grid-column: 1 / span 8; }
+  .c-a { grid-column: 9 / span 4; justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .h2 { color: var(--dk-ink); }
+  .h2 .soft { color: var(--dk-soft); }
+  .lead { margin-top: 18px; color: var(--dk-ink-2); max-width: 46ch; }
+  .note { margin: 0; color: var(--dk-ink-2); text-align: right; }
+  @media (max-width: 1023px) {
+    .cierre { padding: 56px 40px; }
+    .c-t, .c-a { grid-column: 1 / -1; }
+    .c-a { justify-self: start; align-items: flex-start; }
+    .note { text-align: left; }
+  }
+  @media (max-width: 767px) {
+    .cierre { padding: 44px 24px; border-radius: 14px; }
+    .c-a { width: 100%; }
+    .c-a :global(.btn) { width: 100%; }
+  }
+</style>

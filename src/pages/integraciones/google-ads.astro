@@ -1,0 +1,54 @@
+---
+// /integraciones/google-ads: qué trae y cómo se compara con Meta. Sin nombres de clientes.
+// Textos: src/content/integraciones.ts (contenido/integraciones.md § E).
+import Pagina from '../../layouts/Pagina.astro';
+import Faq from '../../components/Faq.astro';
+import Tabla from '../../components/publicidad/Tabla.astro';
+import Filas from '../../components/integraciones/Filas.astro';
+import Enlaces from '../../components/integraciones/Enlaces.astro';
+import { googleAds as x } from '../../content/integraciones';
+import { NOTA_DEMO, cierre } from '../../content/home';
+---
+<Pagina
+  title={x.title}
+  description={x.description}
+  crumbs={[{ label: 'Integraciones', href: '/integraciones' }, { label: x.crumb }]}
+  slug="googleads"
+  h1={x.h1}
+  h1Soft={x.h1Soft}
+  lead={x.lead}
+  note={NOTA_DEMO}
+  closing={cierre}
+>
+  <div slot="figure">
+    <Tabla
+      titulo="Publicidad por plataforma"
+      caption="mismo período · datos de ejemplo"
+      label="Inversión, leads y costo por lead de Meta y de Google en el mismo período. Datos de ejemplo"
+      cols={x.figura.columnas.map((t, i) => ({ t, num: i > 0 }))}
+      rows={x.figura.filas}
+      apilar
+    />
+  </div>
+
+  <section class="sec" aria-label="Qué trae y qué ves">
+    <div class="wrap">
+      <div class="sec-in">
+        <Filas items={x.filas} />
+        <div class="enl"><Enlaces links={x.enlaces} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <Faq items={x.preguntas} />
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .enl { margin-top: 48px; }
+</style>

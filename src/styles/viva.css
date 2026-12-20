@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Capa «viva»: más color, más viveza y más movimiento, con el personaje.
+   Va encima de global.css. Lo que suma:
+   - Quasor, el personaje (src/components/Quasor.astro), en cada capítulo.
+   - Un color por capítulo en la home: crema, tinta, menta, ámbar.
+   - Movimiento: titulares que suben palabra por palabra, bloques que aparecen al
+     entrar, cifras que cuentan y la barra de avance.
+   Con prefers-reduced-motion todo queda quieto y visible.
+   ========================================================================== */
+
+:root {
+  --v-blue: #2f6bff;
+  --v-green: #12b76a;
+  --v-yellow: #f5b700;
+  --v-teal: #00a3a3;
+  --v-cream: #fff4e6;
+  --v-mint: #e6f6f1;
+  --v-sky: #edf2ff;
+  --v-ink: #0f1217;
+  --v-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------------------------------------------------------- barra de avance --- */
+.vprog {
+  position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 60; pointer-events: none;
+  background: linear-gradient(90deg, var(--amber), #ff5a1f);
+  transform-origin: left; transform: scaleX(var(--p, 0));
+}
+
+/* ------------------------------------------------------------------ botones --- */
+.btn-primary {
+  position: relative; overflow: hidden;
+  box-shadow: 0 1px 0 rgba(20, 23, 28, .08), 0 8px 22px -10px rgba(255, 120, 0, .55);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .18s var(--ease);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(20, 23, 28, .08), 0 14px 28px -12px rgba(255, 120, 0, .7); }
+.btn-primary::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary::after { animation: brillo 5.5s var(--ease) 2s infinite; }
+}
+@keyframes brillo { 0%, 78% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+/* ------------------------------------------------------------------- héroe --- */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; inset: -80px 0 -40px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(520px 380px at 74% 42%, rgba(255, 145, 0, .16), transparent 70%),
+    radial-gradient(420px 320px at 92% 78%, rgba(47, 107, 255, .10), transparent 70%),
+    radial-gradient(circle, #dcdcd6 1px, transparent 1.3px) 0 0 / 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 70% 45%, #000 40%, transparent 85%);
+  mask-image: radial-gradient(ellipse 70% 80% at 70% 45%, #000 40%, transparent 85%);
+}
+.hero .h1 .soft {
+  background: linear-gradient(95deg, #e06a00 10%, #c2410c 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero .fl .fl-core { display: none; }
+.hero .qz-core {
+  position: absolute; left: var(--fl-cx, 50%); top: var(--fl-cy, 50%); z-index: 6; margin: 0;
+  transform: translate(-50%, -60%);
+}
+/* el globo del hero, arriba de la cabeza y centrado: no lo tapa ninguna tarjeta */
+.hero .qz-core .qz-b { top: auto; bottom: calc(100% + 6px); left: 50%; right: auto; translate: -50% 0; transform-origin: 50% 100%; }
+.hero .qz-core .qz-b::after { left: calc(50% - 8px); right: auto; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+/* en el hero los pies van sobre el reparto: sin piso */
+.hero .qz-core .qz-sh { opacity: .7; }
+@media (max-width: 767px) {
+  .hero .qz-core { --qz-w: 84px !important; }
+}
+/* los vendedores, cada uno con su color: lo pone flow.ts (AV_COLORS) */
+
+/* ---------------------------------------------------------------- capítulos --- */
+/* Secciones a todo el ancho con su color: sin filete arriba, con aire propio. */
+#como-funciona, #gerencia, #publicidad, #rubros {
+  margin-top: var(--sec-gap); padding-block: calc(var(--sec-gap) * .8);
+}
+#como-funciona > .wrap > .sec-in, #gerencia > .wrap > .sec-in,
+#publicidad > .wrap > .sec-in, #rubros > .wrap > .sec-in { border-top: 0; padding-top: 0; }
+#gerencia, #publicidad { margin-top: 0; }
+#como-funciona { background: var(--v-cream); }
+#publicidad { background: var(--v-mint); }
+#rubros { background: var(--v-sky); }
+#novedades { margin-top: var(--sec-gap); }
+
+/* tinta: la gerencia */
+#gerencia { background: var(--v-ink); color: var(--dk-ink); }
+#gerencia .h2 { color: #fff; }
+#gerencia .h2 .soft, #gerencia .meta, #gerencia figcaption.meta { color: var(--dk-soft); }
+#gerencia .sh-x, #gerencia .body, #gerencia blockquote p { color: var(--dk-ink-2); }
+#gerencia .stage { background: #1a1e26; }
+#gerencia .panel { color: var(--ink); }
+#gerencia .cifra { color: var(--amber); }
+#gerencia .dato figcaption { border-color: var(--dk-line); }
+
+/* los rastros de cada capítulo */
+#como-funciona .frag > * { box-shadow: 0 12px 30px -22px rgba(168, 86, 10, .45); border-color: #f3dfc4; }
+#como-funciona .node { border-color: var(--amber); background: var(--v-cream); }
+#como-funciona .rail { background: #f0d6b3; }
+#como-funciona .f-stages li.now { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+#como-funciona .f-chips span:first-child { border-color: #c9d6ff; color: #1f4fd1; background: #f1f5ff; }
+#como-funciona .f-chips span:last-child { border-color: #bfe6e6; color: #006f6f; background: #eefafa; }
+#como-funciona .f-stages li { transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
+#publicidad .stage { background: #d4eee6; }
+#publicidad .cpv .bar { background: #e3f2ee; }
+#publicidad .cpv .bar i { background: var(--v-teal); }
+#publicidad tr:has(.mejor) .bar i { background: var(--amber); }
+#publicidad .cifra { color: var(--v-ink); }
+#rubros .card { border-color: #d6e0fb; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+#rubros .card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -28px rgba(47, 107, 255, .55); }
+#rubros .card:first-child { border-top: 4px solid var(--v-teal); }
+#rubros .card:nth-child(2) { border-top: 4px solid var(--v-blue); }
+#rubros .ia-fig .stage, #rubros .ia-fig > .stage { background: #dde6ff; }
+
+/* novedades: la etiqueta del rubro con color */
+#novedades .rub { padding: 2px 8px; border-radius: 999px; background: #fff0db; color: var(--amber-text); justify-self: start; }
+#novedades li:has(.rub) .rub:is([data-r='inmobiliarias']) { background: #e0f5f5; color: #006f6f; }
+#novedades li:has(.rub) .rub:is([data-r='concesionarias']) { background: #e6edff; color: #1f4fd1; }
+
+/* el cierre, en ámbar */
+[data-cierre] div.cierre { background: var(--amber); color: var(--ink); position: relative; overflow: visible; }
+[data-cierre] .cierre .h2 { color: var(--ink); }
+[data-cierre] .cierre .h2 .soft { color: rgba(20, 23, 28, .62); }
+[data-cierre] .cierre .lead, [data-cierre] .cierre .note { color: rgba(20, 23, 28, .78); }
+[data-cierre] .cierre .btn-primary { background: var(--ink); color: #fff; box-shadow: 0 14px 30px -14px rgba(20, 23, 28, .6); }
+[data-cierre] .cierre .btn-primary:hover { background: #2a2f37; }
+[data-cierre] .cierre :focus-visible { outline-color: var(--ink); }
+/* sentado arriba de la tarjeta, con las piernas sobre el borde */
+[data-cierre] .qz-cierre { position: absolute; right: 56px; top: 6px; margin: 0; transform: translateY(-100%); z-index: 2; }
+@media (max-width: 1023px) { [data-cierre] .qz-cierre { right: 20px; --qz-w: 112px !important; } }
+
+/* -------------------------------------------------------------- el personaje --- */
+/* Capas (Quasor.astro): .qz-sh la sombra en el piso · .qz-l se inclina hacia el mouse ·
+   .qz-f entra con un salto y salta si lo tocás · .qz-a el gesto de la pose, en loop. Todas
+   giran desde los pies (--qz-fx), así se mueve como alguien parado, no como una figurita. */
+.qz { margin: 0; width: var(--qz-w); position: relative; pointer-events: none; }
+.qz-l, .qz-f, .qz-a { display: block; transform-origin: var(--qz-fx, 50%) 100%; }
+.qz-l { transform: rotate(var(--qz-lean, 0deg)); transition: transform .9s var(--ease); }
+.qz img {
+  position: relative; z-index: 1; width: 100%; height: auto; display: block; pointer-events: auto;
+  -webkit-user-drag: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.qz-flip img { transform: scaleX(-1); }
+/* la sombra de contacto: lo que lo para en el piso */
+.qz-sh {
+  position: absolute; left: var(--qz-fx, 50%); bottom: 0; z-index: 0;
+  width: calc(var(--qz-w) * (var(--qz-fw, .4) + .3)); height: calc(var(--qz-w) * .11);
+  transform: translate(-50%, 45%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(90, 45, 0, .34), rgba(90, 45, 0, .12) 60%, transparent);
+}
+#gerencia .qz-sh { background: radial-gradient(closest-side, rgba(0, 0, 0, .6), rgba(0, 0, 0, .2) 60%, transparent); }
+[data-cierre] .qz-sh { background: radial-gradient(closest-side, rgba(70, 30, 0, .45), rgba(70, 30, 0, .15) 60%, transparent); }
+
+/* el globo: de diálogo, no de figurita */
+.qz-b {
+  position: absolute; top: -6px; z-index: 4; white-space: nowrap;
+  font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2;
+  padding: 9px 14px; border-radius: 16px; background: var(--white); color: var(--ink);
+  filter: drop-shadow(0 0 .6px rgba(20, 23, 28, .45)) drop-shadow(0 10px 14px rgba(20, 23, 28, .16));
+  transform-origin: 100% 100%;
+}
+.qz-bt { display: inline-block; }
+.qz-b::after { content: ""; position: absolute; bottom: -9px; width: 16px; height: 11px; background: inherit; }
+.qz-b-left { right: calc(100% - 22px); }
+.qz-b-left::after { right: 14px; clip-path: polygon(0 0, 100% 0, 85% 100%); }
+.qz-b-right { left: calc(100% - 22px); transform-origin: 0 100%; }
+.qz-b-right::after { left: 14px; clip-path: polygon(0 0, 100% 0, 15% 100%); }
+.qz-b-top { top: auto; bottom: calc(100% + 6px); right: 46%; }
+.qz-b-top::after { right: 12px; clip-path: polygon(0 0, 100% 0, 90% 100%); }
+#gerencia .qz-b { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .5)); }
+@media (max-width: 767px) {
+  .qz { width: calc(var(--qz-w) * .7); }
+  .qz-b { font-size: 13px; padding: 7px 11px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* entra: sube desde el piso con un rebote; la sombra crece con él */
+  html.js .qz:not(.in) .qz-f { opacity: 0; transform: translateY(26%) scale(.5, .3); }
+  html.js .qz:not(.in) .qz-sh { opacity: 0; transform: translate(-50%, 45%) scale(.3); }
+  html.js .qz:not(.in) .qz-b { opacity: 0; transform: translateY(6px) scale(.6); }
+  .qz-f { transition: opacity .25s var(--ease), transform .75s var(--v-spring); }
+  .qz-sh { transition: opacity .4s var(--ease), transform .75s var(--v-spring); }
+  .qz-b { transition: opacity .25s var(--ease) .5s, transform .55s var(--v-spring) .5s; }
+  /* el globo se escribe solo */
+  .qz.in .qz-bt { animation: tipea calc(var(--n, 16) * 40ms) steps(var(--n, 16), end) .7s both; }
+  .qz-b.qz-dice { animation: globo .45s var(--v-spring); }
+  .qz-b.qz-dice .qz-bt { animation-delay: .08s; }
+
+  /* el gesto de cada pose, después de entrar */
+  .qz.in .qz-a { animation: var(--gesto, respira) var(--gesto-t, 3.4s) ease-in-out calc(1s + var(--qz-d, 0s)) infinite; }
+  .qz[data-qz-gesto='respira'] { --gesto: respira; }
+  .qz[data-qz-gesto='saluda'] { --gesto: saluda; --gesto-t: 1.8s; }
+  .qz[data-qz-gesto='salta'] { --gesto: salta; --gesto-t: 2.9s; }
+  .qz[data-qz-gesto='salta'].in .qz-sh { animation: sombra-salta 2.9s ease-in-out calc(1s + var(--qz-d, 0s)) infinite; }
+  .qz[data-qz-gesto='mira'] { --gesto: mira; --gesto-t: 3.8s; }
+  .qz[data-qz-gesto='grita'] { --gesto: grita; --gesto-t: 3.2s; }
+  .qz[data-qz-gesto='apura'] { --gesto: apura; --gesto-t: 2.6s; }
+  .qz[data-qz-gesto='toma'] { --gesto: toma; --gesto-t: 4.8s; }
+  .qz[data-qz-gesto='escucha'] { --gesto: escucha; --gesto-t: 2.4s; }
+  .qz[data-qz-gesto='hamaca'] { --gesto: hamaca; --gesto-t: 3.2s; }
+
+  /* lo tocás (o pasás el mouse) y salta; un clic, da una vuelta */
+  .qz.qz-hop .qz-f { animation: hop .6s var(--ease); }
+  .qz.qz-vuelta .qz-f { animation: vuelta .9s var(--ease); }
+  .qz.qz-atrapa .qz-f { animation: atrapa .5s var(--ease); }
+}
+@keyframes tipea { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes globo { 0% { transform: scale(.85); } 100% { transform: scale(1); } }
+@keyframes respira { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(.985, 1.025); } }
+@keyframes saluda { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) scale(.99, 1.02); } }
+@keyframes salta {
+  0%, 48% { transform: none; }
+  56% { transform: scale(1.08, .9); }
+  66% { transform: translateY(-20%) scale(.95, 1.07); }
+  74% { transform: translateY(-23%) rotate(-5deg); }
+  84% { transform: translateY(0) scale(1.08, .9); }
+  91% { transform: scale(.98, 1.03); }
+  100% { transform: none; }
+}
+@keyframes sombra-salta {
+  0%, 56%, 84%, 100% { transform: translate(-50%, 45%) scale(1); opacity: 1; }
+  70% { transform: translate(-50%, 45%) scale(.55); opacity: .5; }
+}
+@keyframes mira { 0%, 100% { transform: rotate(-3.5deg) translateX(-2%); } 50% { transform: rotate(3.5deg) translateX(2%); } }
+@keyframes grita {
+  0%, 58%, 100% { transform: none; }
+  62% { transform: scale(1.05, .95); }
+  66% { transform: rotate(-3deg) scale(.98, 1.04); }
+  70% { transform: rotate(3deg); }
+  74% { transform: rotate(-3deg); }
+  78% { transform: rotate(2deg); }
+  84% { transform: none; }
+}
+@keyframes apura {
+  0%, 62%, 100% { transform: none; }
+  68% { transform: rotate(-5deg); }
+  73% { transform: rotate(1deg); }
+  78% { transform: rotate(-4deg); }
+  84% { transform: rotate(0); }
+}
+@keyframes toma { 0%, 55%, 100% { transform: none; } 65%, 82% { transform: rotate(-4deg) scale(1, .98); } 90% { transform: rotate(1deg); } }
+@keyframes escucha { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-1.5%); } }
+@keyframes hamaca { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes hop { 0% { transform: none; } 30% { transform: translateY(-14%) scale(.95, 1.07); } 58% { transform: translateY(0) scale(1.07, .93); } 78% { transform: scale(.98, 1.02); } 100% { transform: none; } }
+@keyframes vuelta { 0% { transform: none; } 20% { transform: scale(1.06, .92); } 55% { transform: translateY(-30%) rotate(200deg); } 80% { transform: translateY(0) rotate(360deg) scale(1.06, .92); } 100% { transform: rotate(360deg); } }
+@keyframes atrapa { 0% { transform: none; } 35% { transform: scale(1.07, .92); } 70% { transform: scale(.97, 1.04); } 100% { transform: none; } }
+
+/* lugares del personaje en cada capítulo */
+.qz-sec { position: absolute; z-index: 2; }
+#como-funciona .sec-in, #gerencia .sec-in, #publicidad .sec-in, #novedades .sec-in, #rubros .sec-in, #precio .sec-in, #preguntas .sec-in { position: relative; }
+/* cómo funciona: cruza corriendo el riel y festeja al llegar (viva.ts cambia la pose) */
+.qz-walk { position: absolute; left: calc(100% - 104px); top: 8px; transform: translateY(-100%); z-index: 3; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .steps-w:not(.in) .qz-walk { opacity: 0; }
+  .steps-w.in .qz-walk { animation: corre 2.6s cubic-bezier(.5, .05, .4, 1) .2s 1 both; }
+  .steps-w.in .qz-walk:not(.llego) .qz-a { animation: zancada .3s ease-in-out 8; }
+}
+@keyframes corre { 0% { left: -4%; opacity: 0; } 8% { opacity: 1; } 100% { left: calc(100% - 104px); opacity: 1; } }
+@keyframes zancada { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-9%) rotate(3deg); } }
+@media (max-width: 1023px) { .qz-walk { display: none; } }
+
+/* ------------------------------------------------------------- apariciones --- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .rv:not(.in) { opacity: 0; transform: translateY(28px); }
+  .rv { transition: opacity .7s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+
+  /* titulares palabra por palabra */
+  .wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .wd > span { display: inline-block; transition: transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 45ms); }
+  html.js .words:not(.in) .wd > span { transform: translateY(105%); }
+
+  /* el héroe al cargar: sin esperar a JS (el H1 es el LCP) */
+  .hero .label, .hero .h1, .hero .sub, .hero .ctas, .hero .note { animation: sube .8s var(--ease) both; }
+  .hero .h1 { animation-delay: .05s; }
+  .hero .sub { animation-delay: .15s; }
+  .hero .ctas { animation-delay: .25s; }
+  .hero .note { animation-delay: .32s; }
+
+  /* la fila que se atrasa titila una vez */
+  #gerencia .tab.in .alerta .v { animation: alerta 1.2s ease-in-out .9s 2; }
+  /* la que mejor vende, un saltito */
+  #publicidad .tab.in .mejor { animation: salto .6s var(--v-spring) 1.2s 1 both; }
+}
+@keyframes sube { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes alerta { 0%, 100% { box-shadow: 0 0 0 0 rgba(179, 38, 30, 0); } 50% { box-shadow: 0 0 0 6px rgba(179, 38, 30, .18); } }
+@keyframes salto { 0% { transform: scale(1); } 50% { transform: scale(1.14); } 100% { transform: scale(1); } }
+
+/* --------------------------------------------- dónde se para en cada sección --- */
+/* parado sobre el filete de arriba de la sección, a la derecha */
+.sec-in > .qz-stand { position: absolute; right: 8px; top: 3px; transform: translateY(-100%); z-index: 2; }
+#clientes .sec-in { position: relative; }
+/* cómo funciona: el que camina por el riel */
+#como-funciona .pulse { display: none; }
+#como-funciona .steps-w { margin-top: 112px; }
+/* gerencia: el reloj al lado del dato */
+@media (min-width: 1024px) {
+  #gerencia .dato figcaption { grid-column: 9 / span 2; }
+  #gerencia .qz-owner { grid-column: 11 / span 2; grid-row: 1 / span 2; justify-self: end; align-self: end; margin-bottom: -12px; }
+}
+/* publicidad: la lupa mirando la cifra */
+#publicidad .lectura { align-items: end; }
+#publicidad .big { grid-column: 1 / span 4; }
+#publicidad .qz-lupa { grid-column: 5 / span 2; justify-self: center; }
+/* Quasor IA: el del celular, abajo del texto */
+#rubros .qz-ia { margin-top: 20px; }
+@media (max-width: 1023px) {
+  #como-funciona .steps-w { margin-top: 48px; }
+  #gerencia .qz-owner { grid-column: 1 / -1; justify-self: end; margin-top: 48px; }
+  #publicidad .big { grid-column: 1 / -1; }
+  #publicidad .qz-lupa { grid-column: 1 / -1; justify-self: end; margin-top: -150px; }
+}
+@media (max-width: 767px) {
+  .sec-in > .qz-stand { right: 0; }
+  #publicidad .qz-lupa { margin-top: -120px; }
+  #publicidad .qz-lupa .qz-b { display: none; }
+  #publicidad .big .body { max-width: 22ch; }
+}
+[data-cierre] .cierre .btn-primary::after { display: none; }

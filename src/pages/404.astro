@@ -1,0 +1,39 @@
+---
+// 404: sin el flujo, un solo punto quieto al lado del rótulo. Vercel la sirve sola
+// para cualquier ruta que no exista (dist/404.html).
+import Base from '../layouts/Base.astro';
+import DemoButton from '../components/DemoButton.astro';
+
+const links = [
+  { href: '/', label: 'Inicio' },
+  { href: '/inmobiliarias', label: 'CRM para inmobiliarias' },
+  { href: '/concesionarias', label: 'CRM para concesionarias' },
+  { href: '/integraciones', label: 'Integraciones' },
+];
+---
+<Base title="Página no encontrada · Quasor" description="Esta página no existe. Desde acá llegás a lo principal de Quasor." noindex>
+  <section class="nf" aria-labelledby="nf-t">
+    <div class="wrap">
+      <p class="meta label"><span class="dot" aria-hidden="true"></span>Error 404</p>
+      <h1 class="h1" id="nf-t">Esta página no existe.</h1>
+      <p class="lead">Puede que el enlace esté mal escrito o que la página se haya mudado. Desde acá llegás a lo principal.</p>
+      <ul class="links">
+        {links.map((l) => (
+          <li><a class="link-arrow" href={l.href}><span>{l.label}</span><span class="arr" aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+      <DemoButton lugar="404" variant="dark" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { padding-top: 72px; }
+  .label { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+  .lead { margin-top: 22px; max-width: 46ch; }
+  .links { list-style: none; margin: 36px 0 36px; padding: 0; max-width: 520px; border-top: 1px solid var(--line); }
+  .links li { border-bottom: 1px solid var(--line); }
+  .links .link-arrow { display: flex; min-height: 52px; }
+  @media (max-width: 767px) { .nf { padding-top: 40px; } }
+</style>

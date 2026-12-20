@@ -1,0 +1,101 @@
+---
+// Plantilla de las páginas internas (/inmobiliarias, /concesionarias, /medir-publicidad,
+// /integraciones/*, /a-medida). Pone: migas + BreadcrumbList, el hero (rótulo, H1 a dos
+// tonos, bajada, «Pedí una demo» y, si se pasa, una figura a la derecha), el contenido
+// de la página y el cierre oscuro. La página solo escribe contenido. Ver docs/web.md.
+import Base from './Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import DemoButton from '../components/DemoButton.astro';
+import Closing from '../components/Closing.astro';
+import { SITE_URL } from '../site.js';
+import { breadcrumbList, type Crumb, type Schema } from '../lib/schema';
+import { DEMO_MINUTOS, type Rubro } from '../lib/demo';
+
+export interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  schema?: Schema[];
+  /** Migas después de «Inicio». La última es esta página. */
+  crumbs: Crumb[];
+  /** Hero */
+  label?: string;
+  h1: string;
+  h1Soft?: string;
+  lead: string;
+  /** Línea chica debajo del botón. */
+  note?: string;
+  /** Prefijo del `lugar` de los eventos: «concesionarias» → «concesionarias-hero», «concesionarias-cierre». */
+  slug: string;
+  rubro?: Rubro;
+  /** Botón secundario del hero (ghost), opcional. */
+  secondary?: { href: string; label: string };
+  /** Cierre oscuro. `false` para no ponerlo. */
+  closing?: { label?: string; title: string; soft?: string; text?: string; note?: string } | false;
+}
+
+const {
+  title, description, image, imageAlt, noindex, schema = [], crumbs,
+  label, h1, h1Soft, lead, note = 'Demo sin cargo · andando en 1 o 2 semanas',
+  slug, rubro, secondary, closing,
+} = Astro.props;
+
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const pageSchema = [breadcrumbList(crumbs, `${SITE_URL}${path}`), ...schema];
+const hasFigure = Astro.slots.has('figure');
+// Por defecto, el mismo cierre que la home (contenido/home.md § 9).
+const closingProps = closing === false ? null : closing ?? {
+  title: `Miralo andando en ${DEMO_MINUTOS} minutos.`,
+  text: 'Te mostramos el recorrido entero, de la consulta a la venta, con el vocabulario de tu rubro.',
+  note: `Son ${DEMO_MINUTOS} minutos. La demo no cuesta nada.`,
+};
+---
+<Base title={title} description={description} image={image} imageAlt={imageAlt} noindex={noindex} rubro={rubro} schema={pageSchema}>
+  <section class="p-hero" aria-labelledby="p-h1">
+    <div class="wrap">
+      <Breadcrumbs crumbs={crumbs} />
+      <div class:list={['p-grid', { 'has-fig': hasFigure }]}>
+        <div class="p-copy">
+          {label && <p class="meta p-label">{label}</p>}
+          <h1 class="h1" id="p-h1">{h1}{h1Soft && <> <span class="soft">{h1Soft}</span></>}</h1>
+          <p class="lead p-lead">{lead}</p>
+          <div class="p-cta">
+            <DemoButton lugar={`${slug}-hero`} rubro={rubro} />
+            {secondary && <a class="btn btn-ghost" href={secondary.href}>{secondary.label}</a>}
+          </div>
+          {note && <p class="meta p-note">{note}</p>}
+        </div>
+        {hasFigure && <div class="p-fig"><slot name="figure" /></div>}
+      </div>
+    </div>
+  </section>
+
+  <slot />
+
+  {closingProps && <Closing lugar={`${slug}-cierre`} rubro={rubro} {...closingProps} />}
+</Base>
+
+<style>
+  .p-hero { padding-top: 16px; }
+  /* Con figura: el texto en las columnas 1 a 6 con un H1 un poco más chico, y la figura
+     en las 7 a 12, alineada arriba con el titular (antes flotaba en el medio, chica). */
+  .p-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 48px; margin-top: 48px; align-items: start; }
+  .p-copy { grid-column: 1 / span 8; }
+  .has-fig .p-copy { grid-column: 1 / span 6; padding-right: 24px; }
+  .has-fig .h1 { font-size: clamp(38px, 3.8vw, 54px); }
+  .p-fig { grid-column: 7 / span 6; min-width: 0; padding-top: 34px; }
+  .p-label { margin: 0 0 18px; }
+  .p-lead { margin-top: 22px; max-width: 36ch; }
+  .p-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .p-note { margin: 14px 0 0; text-wrap: balance; }
+  @media (max-width: 1023px) {
+    .p-copy, .has-fig .p-copy, .p-fig { grid-column: 1 / -1; }
+    .has-fig .p-copy, .p-fig { padding: 0; }
+  }
+  @media (max-width: 767px) {
+    .p-grid { margin-top: 28px; row-gap: 40px; }
+    .p-cta :global(.btn) { flex: 1 1 100%; }
+  }
+</style>

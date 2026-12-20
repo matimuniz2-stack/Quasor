@@ -1,0 +1,42 @@
+---
+// Cabecera de sección a dos tonos: titular en columnas 1-7 (la segunda mitad en gris)
+// y el texto en columnas 9-12, apoyado abajo. En el celu se apilan.
+//   <SectionHead label="cómo se cobra" title="Un abono por mes," soft="según tu equipo." >
+//     Texto de apoyo (opcional, va a la derecha).
+//   </SectionHead>
+interface Props {
+  /** Rótulo chico arriba del titular, en mono minúscula (opcional). */
+  label?: string;
+  title: string;
+  /** Segunda mitad del titular, en gris. */
+  soft?: string;
+  /** id del <h2> (para aria-labelledby de la sección). */
+  id?: string;
+  as?: 'h1' | 'h2';
+}
+const { label, title, soft, id, as: Tag = 'h2' } = Astro.props;
+const hasText = Astro.slots.has('default');
+---
+<div class="sh">
+  <div class="sh-t">
+    {label && <p class="meta sh-l">{label}</p>}
+    <Tag class={Tag === 'h1' ? 'h1' : 'h2'} id={id}>{title}{soft && <> <span class="soft">{soft}</span></>}</Tag>
+  </div>
+  {hasText && <div class="sh-x body"><slot /></div>}
+</div>
+
+<style>
+  .sh { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 16px; align-items: start; }
+  .sh-t { grid-column: 1 / span 7; }
+  .sh-l { margin: 0 0 14px; }
+  .sh-x { grid-column: 9 / span 4; padding-top: 4px; }
+  .sh-x :global(p) { margin: 0; }
+  .sh-x :global(p + p) { margin-top: 12px; }
+  @media (max-width: 1023px) {
+    .sh-t { grid-column: 1 / -1; }
+    .sh-x { grid-column: 1 / span 9; }
+  }
+  @media (max-width: 767px) {
+    .sh-x { grid-column: 1 / -1; }
+  }
+</style>

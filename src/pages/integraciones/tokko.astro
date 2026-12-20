@@ -1,0 +1,92 @@
+---
+// /integraciones/tokko: «Tokko + Quasor», como complemento (nunca «alternativa a Tokko»).
+// Textos: src/content/integraciones.ts (contenido/integraciones.md § B).
+import Pagina from '../../layouts/Pagina.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Faq from '../../components/Faq.astro';
+import Tabla from '../../components/publicidad/Tabla.astro';
+import TarjetaTokko from '../../components/integraciones/TarjetaTokko.astro';
+import LineaTiempo from '../../components/integraciones/LineaTiempo.astro';
+import Filas from '../../components/integraciones/Filas.astro';
+import YaLoUsan from '../../components/integraciones/YaLoUsan.astro';
+import Enlaces from '../../components/integraciones/Enlaces.astro';
+import { rico } from '../../components/integraciones/texto';
+import { tokko as x } from '../../content/integraciones';
+import { NOTA_DEMO, cierre } from '../../content/home';
+---
+<Pagina
+  title={x.title}
+  description={x.description}
+  crumbs={[{ label: 'Integraciones', href: '/integraciones' }, { label: x.crumb }]}
+  slug="tokko"
+  rubro="inmobiliaria"
+  label={x.label.toLowerCase()}
+  h1={x.h1}
+  h1Soft={x.h1Soft}
+  lead={x.lead}
+  note={NOTA_DEMO}
+  closing={cierre}
+>
+  <TarjetaTokko slot="figure" />
+
+  <section class="sec" aria-labelledby="cada-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <SectionHead title={x.cadaUno.title} soft={x.cadaUno.soft} id="cada-t" />
+        <div class="dos-col">
+          <Tabla label="Qué sigue en Tokko y qué suma Quasor" cols={x.cadaUno.columnas.map((t) => ({ t }))} rows={x.cadaUno.filas} texto />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="sync-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <SectionHead title={x.sincronizacion.title} soft={x.sincronizacion.soft} id="sync-t" />
+        <div class="sync">
+          <div class="sync-x">{x.sincronizacion.paras.map((p) => <p class="body" set:html={rico(p)} />)}</div>
+          <div class="sync-f"><LineaTiempo /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Reparto, portales y conexión">
+    <div class="wrap">
+      <div class="sec-in">
+        <Filas items={x.filas} />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label={x.usan.label}>
+    <div class="wrap">
+      <div class="sec-in">
+        <YaLoUsan {...x.usan} />
+        <div class="enl"><Enlaces links={x.enlaces} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <Faq items={x.preguntas} />
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .dos-col { margin-top: 40px; max-width: 960px; }
+  .sync { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; margin-top: 40px; align-items: start; }
+  .sync-x { grid-column: 1 / span 5; }
+  .sync-x .body + .body { margin-top: 12px; }
+  .sync-x :global(strong) { color: var(--ink); font-weight: 600; }
+  .sync-f { grid-column: 7 / span 6; min-width: 0; }
+  .enl { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); }
+  @media (max-width: 1023px) {
+    .sync-x, .sync-f { grid-column: 1 / -1; }
+  }
+</style>

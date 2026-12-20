@@ -1,0 +1,83 @@
+---
+// Una sección de las páginas de rubro: filete, cabecera a dos tonos y el texto en uno de
+// tres arreglos. Los párrafos vienen de src/content/<rubro>.ts (con **negrita**).
+//   variante="figura" · texto a la izquierda (col. 1-5) y la figura a la derecha (7-12).
+//                       Con `ancha`, texto en 1-4 y figura en 6-12.
+//   variante="lado"   · el texto va en la cabecera, a la derecha del titular (col. 9-12).
+//   variante="dos"    · el texto en dos columnas debajo del titular.
+// Slots: `figure` (solo en «figura»), `extra` (debajo del texto: links, citas) y el default
+// (debajo de todo, a lo ancho: tablas de texto, columnas).
+import SectionHead from '../SectionHead.astro';
+import { md } from './md';
+
+interface Props {
+  id: string;
+  label?: string;
+  title: string;
+  soft?: string;
+  texto?: string[];
+  variante?: 'figura' | 'lado' | 'dos';
+  ancha?: boolean;
+}
+const { id, label, title, soft, texto = [], variante = 'lado', ancha = false } = Astro.props;
+const tid = `${id}-t`;
+const hasFig = variante === 'figura' && Astro.slots.has('figure');
+const hasExtra = Astro.slots.has('extra');
+const mitad = Math.ceil(texto.length / 2);
+const cols = variante === 'dos' ? [texto.slice(0, mitad), texto.slice(mitad)] : [texto];
+---
+<section class="sec" id={id} aria-labelledby={tid}>
+  <div class="wrap">
+    <div class="sec-in">
+      {variante === 'lado' && texto.length > 0 ? (
+        <SectionHead label={label?.toLowerCase()} title={title} soft={soft} id={tid}>
+          {texto.map((p) => <p class="rb-p" set:html={md(p)} />)}
+          {hasExtra && <div class="rb-extra"><slot name="extra" /></div>}
+        </SectionHead>
+      ) : (
+        <SectionHead label={label?.toLowerCase()} title={title} soft={soft} id={tid} />
+      )}
+
+      {variante !== 'lado' && (
+        <div class:list={['rb-grid', `rb-${variante}`, { 'has-fig': hasFig, ancha }]}>
+          {cols.map((ps, i) => (
+            <div class="rb-txt">
+              {ps.map((p) => <p class="body" set:html={md(p)} />)}
+              {hasExtra && i === cols.length - 1 && <div class="rb-extra"><slot name="extra" /></div>}
+            </div>
+          ))}
+          {hasFig && <div class="rb-fig"><slot name="figure" /></div>}
+        </div>
+      )}
+
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .rb-grid {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px;
+    margin-top: 40px; align-items: start;
+  }
+  .rb-txt { grid-column: 1 / span 5; min-width: 0; }
+  .rb-txt .body + .body { margin-top: 14px; }
+  .rb-txt :global(strong), .rb-extra :global(strong) { color: var(--ink); font-weight: 600; }
+  .rb-p :global(strong) { color: var(--ink); font-weight: 600; }
+  .rb-fig { grid-column: 7 / span 6; min-width: 0; }
+  .ancha .rb-txt { grid-column: 1 / span 4; }
+  .ancha .rb-fig { grid-column: 6 / span 7; }
+  /* Texto solo, en dos columnas: 1-5 y 7-11. */
+  .rb-dos .rb-txt:nth-child(2) { grid-column: 7 / span 5; }
+  .rb-extra { margin-top: 18px; }
+
+  @media (max-width: 1023px) {
+    .rb-txt, .rb-fig, .ancha .rb-txt, .ancha .rb-fig, .rb-dos .rb-txt:nth-child(2) { grid-column: 1 / -1; }
+    .rb-txt { max-width: 64ch; }
+    .rb-dos { row-gap: 14px; }
+  }
+  @media (max-width: 767px) {
+    .rb-grid { margin-top: 28px; row-gap: 32px; }
+    .rb-dos { row-gap: 14px; }
+  }
+</style>

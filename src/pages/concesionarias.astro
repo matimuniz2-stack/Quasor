@@ -1,0 +1,96 @@
+---
+// /concesionarias: la página del rubro. Los textos y los datos de ejemplo salen de
+// src/content/concesionarias.ts; las figuras, de src/components/rubro/. Ocho bloques: hero
+// (tablero de oportunidades), reparto, presupuesto (con plan de ahorro y leasing), permuta,
+// gerencia (vista Terminal), tipos de concesionaria con el Grupo Giama, preguntas y cierre.
+// Quasor IA y el leasing quedan en las preguntas. Nunca se habla de comisiones en esta página.
+import Pagina from '../layouts/Pagina.astro';
+import Faq from '../components/Faq.astro';
+import DemoButton from '../components/DemoButton.astro';
+import Bloque from '../components/rubro/Bloque.astro';
+import Aviso from '../components/rubro/Aviso.astro';
+import Columnas from '../components/rubro/Columnas.astro';
+import Tablero from '../components/rubro/Tablero.astro';
+import Presupuesto from '../components/rubro/Presupuesto.astro';
+import Terminal from '../components/rubro/Terminal.astro';
+import YaLoUsan from '../components/integraciones/YaLoUsan.astro';
+import { softwareApplication } from '../lib/schema';
+import { NOTA_DEMO } from '../content/home';
+import {
+  meta, hero, entrada, presupuesto, permuta, gerencia, tipos, clientes, preguntas, cierre,
+} from '../content/concesionarias';
+---
+<Pagina
+  title={meta.title}
+  description={meta.description}
+  crumbs={[{ label: 'Concesionarias' }]}
+  slug="concesionarias"
+  rubro="concesionaria"
+  h1={hero.h1}
+  h1Soft={hero.h1Soft}
+  lead={hero.lead}
+  note={NOTA_DEMO}
+  schema={[softwareApplication({ url: meta.url, audience: meta.audience })]}
+  closing={cierre}
+>
+  <Tablero slot="figure" />
+
+  <!-- 2 · Entrada y reparto -->
+  <Bloque id="reparto" title={entrada.title} soft={entrada.soft} texto={entrada.texto} variante="dos">
+    <ul slot="extra" class="links">
+      {entrada.links.map((l) => (
+        <li><a class="link-arrow" href={l.href}><span>{l.label}</span><span class="arr" aria-hidden="true">→</span></a></li>
+      ))}
+    </ul>
+  </Bloque>
+
+  <!-- 3 · Presupuestos, con plan de ahorro y leasing -->
+  <Bloque id="presupuestos" title={presupuesto.title} soft={presupuesto.soft} texto={presupuesto.texto} variante="figura" ancha>
+    <figure slot="extra" class="aviso">
+      <Aviso {...presupuesto.aviso} />
+      <figcaption class="ejemplo">el aviso al vendedor · datos de ejemplo</figcaption>
+    </figure>
+    <Presupuesto slot="figure" />
+  </Bloque>
+
+  <!-- 4 · Permuta, boleto y venta -->
+  <Bloque id="permuta" title={permuta.title} soft={permuta.soft}>
+    <Columnas columnas={permuta.columnas} unidas />
+    <div class="medio">
+      <DemoButton lugar="concesionarias-medio" rubro="concesionaria" />
+    </div>
+  </Bloque>
+
+  <!-- 5 · Gerencia y el reporte para la terminal -->
+  <Bloque id="gerencia" title={gerencia.title} soft={gerencia.soft} texto={gerencia.texto} variante="figura">
+    <a slot="extra" class="link-arrow" href={gerencia.link.href}><span>{gerencia.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
+    <Terminal slot="figure" />
+  </Bloque>
+
+  <!-- 6 · Oficial, grupo multimarca o agencia de usados, y quién lo usa -->
+  <Bloque id="tipos" title={tipos.title}>
+    <Columnas columnas={tipos.columnas} />
+    <div class="giama" id="clientes"><YaLoUsan label={clientes.label} texto={clientes.text} clientes={clientes.clientes} /></div>
+  </Bloque>
+
+  <!-- Preguntas -->
+  <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <Faq items={preguntas} />
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .aviso { margin: 28px 0 0; max-width: 380px; }
+  .aviso figcaption { display: block; margin-top: 8px; }
+  .medio { margin-top: 32px; }
+  .giama { margin-top: 48px; }
+  @media (max-width: 767px) {
+    .medio :global(.btn) { width: 100%; }
+    .giama { margin-top: 28px; }
+  }
+</style>

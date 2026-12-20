@@ -1,0 +1,102 @@
+---
+// 6 · Para tu rubro: dos tarjetas de texto que llevan a /inmobiliarias y
+// /concesionarias, y abajo la franja de Quasor IA con la tarjeta de confirmación
+// (quieta, datos de ejemplo).
+import SectionHead from '../SectionHead.astro';
+import Quasor from '../Quasor.astro';
+import { rubros as r } from '../../content/home';
+const ia = r.ia;
+---
+<section class="sec" id="rubros" aria-labelledby="rubros-t">
+  <div class="wrap">
+    <div class="sec-in">
+      <SectionHead title={r.title} id="rubros-t" />
+
+      <div class="cards">
+        {r.tarjetas.map((t) => (
+          <article class="card">
+            <p class="meta">{t.rubro.toLowerCase()}</p>
+            <h3 class="h3 ct">{t.title}</h3>
+            <p class="body">{t.text}</p>
+            <a class="link-arrow" href={t.link.href}><span>{t.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+
+      <div class="ia">
+        <div class="ia-copy">
+          {ia.label && <p class="meta">{ia.label.toLowerCase()}</p>}
+          <h3 class="ia-t">{ia.title} <span class="soft">{ia.soft}</span></h3>
+          {ia.text.map((x) => <p class="body">{x}</p>)}
+          <Quasor pose="celular" size={120} class="qz-ia" />
+        </div>
+        <figure class="ia-fig">
+          <div class="stage chat">
+            <p class="msg yo"><span class="meta who">vos</span><span class="bubble">{ia.pedido}</span></p>
+            <div class="msg bot">
+              <span class="meta who">quasor ia</span>
+              <p class="bot-t">{ia.respuesta}</p>
+              <div class="propuesta">
+                <p class="p-t">{ia.tarjeta.titulo}</p>
+                <p class="p-s">{ia.tarjeta.sujeto}</p>
+                <p class="p-st"><span>{ia.tarjeta.desde}</span><span class="arr" aria-hidden="true">→</span><span class="to">{ia.tarjeta.hasta}</span></p>
+                <p class="p-b"><span class="b b-ghost">Cancelar</span><span class="b b-ok">Confirmar</span></p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="ejemplo">inmobiliaria · datos de ejemplo</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+  .card {
+    display: flex; flex-direction: column; padding: 24px 26px 18px; background: var(--white);
+    border: 1px solid var(--line); border-radius: var(--r-panel);
+  }
+  .card .meta { margin: 0; }
+  .ct { margin-top: 10px; font-size: 22px; letter-spacing: -0.02em; }
+  .card .body { margin-top: 10px; }
+  .card .link-arrow { margin-top: auto; padding-top: 14px; align-self: flex-start; }
+
+  .ia { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; margin-top: 72px; align-items: center; }
+  .ia-copy { grid-column: 1 / span 5; }
+  .ia-copy .meta { margin: 0; }
+  .ia-t { margin: 12px 0 0; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 600; text-wrap: balance; }
+  .ia-t .soft { display: block; }
+  .ia-copy .body { margin-top: 14px; }
+  .ia-fig { grid-column: 7 / span 6; margin: 0; }
+  .ia-fig .ejemplo { display: block; margin-top: 10px; text-align: right; }
+
+  .chat { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .msg { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .who { font-size: 12px; }
+  .yo { align-items: flex-end; }
+  .bubble { background: var(--ink); color: var(--white); padding: 10px 14px; border-radius: 12px 12px 4px 12px; font-size: 15px; max-width: 34ch; }
+  .bot-t { margin: 0; font-size: 15px; color: var(--ink); }
+  .propuesta { margin-top: 4px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 14px 16px; }
+  .propuesta p { margin: 0; }
+  .p-t { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .p-s { margin-top: 2px !important; font-size: 14px; color: var(--ink-2); }
+  .p-st { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px !important; font-size: 14px; }
+  .p-st span:not(.arr) { padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
+  .p-st .to { border-color: var(--ink) !important; color: var(--ink) !important; }
+  .p-st .arr { color: var(--ink-3); }
+  .p-b { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px !important; }
+  .b { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: var(--r-btn); font-size: 14px; font-weight: 500; }
+  .b-ghost { border: 1px solid var(--line-2); color: var(--ink-2); }
+  .b-ok { background: var(--ink); color: var(--white); }
+
+  @media (max-width: 1023px) {
+    .ia-copy, .ia-fig { grid-column: 1 / -1; }
+  }
+  @media (max-width: 767px) {
+    .cards { grid-template-columns: 1fr; }
+    .card { padding: 20px 18px 14px; }
+    .ia { margin-top: 56px; }
+    .chat { padding: 16px; }
+  }
+</style>

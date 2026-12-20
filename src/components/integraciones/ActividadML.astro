@@ -1,0 +1,59 @@
+---
+// Figura del hero de /integraciones/mercado-libre, quieta: la tarjeta del lead y el
+// comentario de sistema que queda en la Actividad de la oportunidad, con el texto que
+// arma la app («Consulta de Mercado Libre: el comprador … por la publicación "…",
+// publicada a ARS …») y el chip «Ver publicación». Concesionaria, datos de ejemplo.
+import { mercadoLibre } from '../../content/integraciones';
+
+const f = mercadoLibre.figura;
+const monto = `ARS ${f.precio.toLocaleString('es-AR')}`;
+const nota = `Consulta de Mercado Libre: el comprador ${f.accion} por la publicación "${f.publicacion}", publicada a ${monto}.`;
+---
+<figure class="ml" aria-label={`Consulta de ${f.lead} desde Mercado Libre, con el comentario que deja Quasor en la actividad. Datos de ejemplo`}>
+  <figcaption class="ejemplo cap">concesionaria · actividad · datos de ejemplo</figcaption>
+  <div class="panel lead">
+    <div>
+      <p class="l-n">{f.lead}</p>
+      <p class="l-u">{f.unidad}</p>
+    </div>
+    <span class="chip">{f.fuente}</span>
+  </div>
+  <div class="panel act">
+    <p class="a-t">Actividad</p>
+    <div class="cm">
+      <span class="av" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15"><rect x="5" y="8" width="14" height="11" rx="3" /><path d="M12 8V5M9 13h.01M15 13h.01" /></svg>
+      </span>
+      <div class="cm-b">
+        <p class="cm-h"><span class="who">Sistema</span><span class="meta">hace 2 minutos</span></p>
+        <p class="cm-x">{nota}</p>
+        <span class="lk">{f.chip}<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3h7v7M13 3L5 11" /></svg></span>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .ml { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .cap { display: block; margin-bottom: 0; }
+  .lead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+  .lead p { margin: 0; }
+  .l-n { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .l-u { font-size: 14px; color: var(--ink-3); margin-top: 2px !important; }
+  .chip { flex: none; display: inline-block; font-size: 13px; line-height: 1; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
+  .act { padding: 14px 18px 18px; }
+  .a-t { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .cm { display: flex; gap: 12px; }
+  .av { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bg-2); }
+  .av svg { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cm-b { min-width: 0; }
+  .cm-h { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .who { font-size: 14px; font-weight: 600; }
+  .cm-h .meta { font-size: 12px; }
+  .cm-x { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+  .lk { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--ink); }
+  .lk svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 767px) {
+    .lead, .act { padding-left: 14px; padding-right: 14px; }
+  }
+</style>

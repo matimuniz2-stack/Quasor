@@ -1,0 +1,124 @@
+---
+// El único layout del sitio: <head> completo (SEO, Open Graph, JSON-LD, Plausible,
+// fuentes), la barra, el pie, la hoja de «Pedí una demo» y la barra fija del celu.
+// Las páginas internas usan src/layouts/Pagina.astro, que se apoya en este.
+import '../styles/global.css';
+import '../styles/viva.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import DemoSheet from '../components/DemoSheet.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { SITE_URL } from '../site.js';
+import { jsonLd, siteGraph, type Schema } from '../lib/schema';
+import type { Rubro } from '../lib/demo';
+
+export interface Props {
+  /** <title> completo. Convención: «Qué es · Quasor» (máx. ~60 caracteres). */
+  title: string;
+  /** Meta description: 140 a 155 caracteres, con la promesa y el rubro. */
+  description: string;
+  /** Ruta canónica («/concesionarias»). Por defecto, la de la página. */
+  path?: string;
+  /** Imagen para compartir (ruta dentro de public/ o URL). 1200 × 630. */
+  image?: string;
+  imageAlt?: string;
+  /** Páginas que no se indexan (404, ensayos). */
+  noindex?: boolean;
+  /** Si la página es de un rubro, la hoja de demo arranca en el toque 2. */
+  rubro?: Rubro;
+  /** JSON-LD propio de la página (además de Organization + WebSite). */
+  schema?: Schema[];
+  lang?: string;
+  ogType?: 'website' | 'article';
+  /** <link rel="alternate" hreflang> (las legales en dos idiomas). */
+  alternates?: { lang: string; href: string }[];
+  /** Sin barra ni pie (por ahora no lo usa nadie; queda para landings de anuncios). */
+  bare?: boolean;
+  /** Sin la barra fija de «Pedí una demo» en el celu. Por defecto, en las legales:
+   *  ahí no hay botón en el contenido y la barra quedaría encima de todo el texto. */
+  sinBarra?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  image = '/og.png',
+  imageAlt = 'Quasor · Del clic a la venta cerrada, sin perder el hilo',
+  noindex = false,
+  rubro,
+  schema = [],
+  lang = 'es-AR',
+  ogType = 'website',
+  alternates = [],
+  bare = false,
+  sinBarra,
+} = Astro.props;
+
+const cleanPath = (path ?? Astro.url.pathname).replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const canonical = cleanPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${cleanPath}`;
+const imageUrl = new URL(image, SITE_URL).href;
+const ogLocale = lang.startsWith('en') ? 'en_US' : 'es_AR';
+const ldBlocks = [siteGraph(), ...schema];
+// La barra del celu: la de la página si llena el slot «barra» (/a-medida), si no la de
+// «Pedí una demo». Ojo: <MobileBar> siempre recibiría un hijo si se le pasa el <slot>
+// vacío, y así el botón de respaldo no se dibujaba nunca.
+const conBarra = !bare && !(sinBarra ?? cleanPath.startsWith('/legal/'));
+const barraPropia = Astro.slots.has('barra');
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+  {!noindex && <link rel="canonical" href={canonical} />}
+  {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+  <meta name="theme-color" content="#fafaf9" />
+  <meta name="color-scheme" content="light" />
+
+  <link rel="preload" href="/fonts/schibsted-grotesk-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
+
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content={ogLocale} />
+  <meta property="og:site_name" content="Quasor" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={imageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={imageUrl} />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+
+  {ldBlocks.map((block) => <script type="application/ld+json" set:html={jsonLd(block)} />)}
+
+  <script is:inline defer data-domain="quasor.io" src="https://plausible.io/js/script.js"></script>
+  <script is:inline>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments) };</script>
+</head>
+<body data-rubro={rubro}>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  {!bare && <Nav />}
+  <main id="contenido">
+    <slot />
+  </main>
+  {!bare && <Footer />}
+  <DemoSheet />
+  {conBarra && (barraPropia ? <MobileBar><slot name="barra" /></MobileBar> : <MobileBar />)}
+  <script>
+    import '../scripts/site.ts';
+    import '../scripts/viva.ts';
+  </script>
+</body>
+</html>

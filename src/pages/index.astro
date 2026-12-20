@@ -1,0 +1,29 @@
+---
+// La home. Cada sección es un componente de src/components/home/ y todos los textos y
+// datos de ejemplo salen de src/content/home.ts.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Clients from '../components/home/Clients.astro';
+import VueltaMeta from '../components/home/VueltaMeta.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Owner from '../components/home/Owner.astro';
+import Ads from '../components/home/Ads.astro';
+import Rubros from '../components/home/Rubros.astro';
+import Novedades from '../components/home/Novedades.astro';
+import Pricing from '../components/home/Pricing.astro';
+import Closing from '../components/Closing.astro';
+import { cierre, meta } from '../content/home';
+import { softwareApplication } from '../lib/schema';
+---
+<Base title={meta.title} description={meta.description} path="/" schema={[softwareApplication()]}>
+  <Hero />
+  <VueltaMeta />
+  <Clients />
+  <HowItWorks />
+  <Owner />
+  <Ads />
+  <Novedades />
+  <Rubros />
+  <Pricing />
+  <Closing title={cierre.title} text={cierre.text} note={cierre.note} lugar="home-cierre" />
+</Base>

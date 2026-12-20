@@ -1,0 +1,85 @@
+---
+// La barra: wordmark, links, «Ingresar» y el botón de demo. El botón va en tinta y no
+// en ámbar: el ámbar de la primera pantalla es el del hero (una sola señal por
+// pantalla). En el celu, wordmark y «Menú»; el menú es un popover nativo (anda sin JS),
+// termina en «Pedí una demo» y, abierto, el botón dice «Cerrar» (solo con CSS).
+import { APP_URL, NAV } from '../site.js';
+import DemoButton from './DemoButton.astro';
+import Wordmark from './Wordmark.astro';
+
+const INGRESAR_TITLE = 'Ingresar a Quasor (para equipos que ya lo usan)';
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const current = (href: string) => (href === here ? 'page' : href !== '/' && here.startsWith(href + '/') ? 'true' : undefined);
+---
+<header class="nav" data-nav>
+  <div class="wrap nav-in">
+    <Wordmark href="/" label="Quasor, ir al inicio" />
+    <nav class="links" aria-label="Principal">
+      {NAV.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+    </nav>
+    <div class="end">
+      <a class="btn btn-quiet ingresar" href={APP_URL} title={INGRESAR_TITLE} aria-label={INGRESAR_TITLE} data-ingresar="nav">Ingresar</a>
+      <DemoButton variant="dark" lugar="nav" class="nav-demo" arrow={false} />
+      <button class="menu-btn" type="button" popovertarget="menu-movil" aria-controls="menu-movil">
+        <span class="mb-abrir">Menú</span><span class="mb-cerrar">Cerrar</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="menu-movil" class="menu" popover>
+    <div class="wrap">
+      <nav aria-label="Menú">
+        {NAV.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+        <a href={APP_URL} title={INGRESAR_TITLE} data-ingresar="menu-celu">Ingresar a Quasor</a>
+      </nav>
+      <DemoButton lugar="menu-celu" variant="dark" class="menu-demo" />
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 50; height: var(--nav-h);
+    background: color-mix(in oklab, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent; transition: border-color .25s var(--ease);
+  }
+  .nav:global(.is-scrolled) { border-bottom-color: var(--line); }
+  .nav-in { height: 100%; display: flex; align-items: center; gap: 32px; }
+  .links { display: flex; gap: 2px; margin-right: auto; }
+  .links a {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px;
+    font-size: 15px; color: var(--ink-2); border-radius: var(--r-btn); transition: color .18s var(--ease);
+  }
+  .links a:hover, .links a[aria-current] { color: var(--ink); }
+  .end { display: flex; align-items: center; gap: 6px; }
+  .end :global(.nav-demo) { min-height: 40px; font-size: 14.5px; padding: 0 16px; }
+  .menu-btn {
+    display: none; min-width: 44px; height: 44px; margin-right: -12px; padding: 0 12px; border: 0; background: none;
+    align-items: center; justify-content: center; border-radius: var(--r-btn); color: var(--ink);
+    font-size: 15px; font-weight: 500;
+  }
+
+  /* Menú del celu: popover nativo (light dismiss y Esc vienen del navegador). */
+  .menu {
+    position: fixed; inset: var(--nav-h) 0 auto 0; width: 100%; max-width: none; margin: 0; padding: 0;
+    border: 0; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  }
+  .menu::backdrop { background: rgba(20, 23, 28, .18); }
+  .menu .wrap { position: relative; padding-top: 4px; padding-bottom: 24px; }
+  .menu nav { display: flex; flex-direction: column; }
+  .menu nav a {
+    display: flex; align-items: center; min-height: 52px; font-size: 18px; border-bottom: 1px solid var(--line);
+  }
+  .menu nav a:last-child { border-bottom: 0; color: var(--ink-2); }
+  .menu :global(.menu-demo) { width: 100%; min-height: 50px; margin-top: 16px; font-size: 16px; }
+  .mb-cerrar { display: none; }
+  .nav:has(.menu:popover-open) .mb-abrir { display: none; }
+  .nav:has(.menu:popover-open) .mb-cerrar { display: inline; }
+
+  @media (max-width: 1023px) {
+    .links, .end .ingresar, .end :global(.nav-demo) { display: none; }
+    .end { margin-left: auto; }
+    .menu-btn { display: inline-flex; }
+  }
+</style>

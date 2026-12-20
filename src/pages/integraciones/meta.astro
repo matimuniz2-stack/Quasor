@@ -1,0 +1,80 @@
+---
+// /integraciones/meta: Meta Lead Ads. Textos: src/content/integraciones.ts (integraciones.md § C).
+import Pagina from '../../layouts/Pagina.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Faq from '../../components/Faq.astro';
+import Tabla from '../../components/publicidad/Tabla.astro';
+import FichaMeta from '../../components/integraciones/FichaMeta.astro';
+import Filas from '../../components/integraciones/Filas.astro';
+import YaLoUsan from '../../components/integraciones/YaLoUsan.astro';
+import Enlaces from '../../components/integraciones/Enlaces.astro';
+import { meta as x } from '../../content/integraciones';
+import { NOTA_DEMO, cierre } from '../../content/home';
+
+const g = x.gasto;
+---
+<Pagina
+  title={x.title}
+  description={x.description}
+  crumbs={[{ label: 'Integraciones', href: '/integraciones' }, { label: x.crumb }]}
+  slug="meta"
+  h1={x.h1}
+  h1Soft={x.h1Soft}
+  lead={x.lead}
+  note={NOTA_DEMO}
+  closing={cierre}
+>
+  <FichaMeta slot="figure" />
+
+  <section class="sec" aria-label="Qué entra, cuentas y conexión">
+    <div class="wrap">
+      <div class="sec-in">
+        <Filas items={[...x.filas, ...x.filas2]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="gasto-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <SectionHead title={g.title} soft={g.soft} id="gasto-t">
+          {g.paras.map((p) => <p>{p}</p>)}
+        </SectionHead>
+        <div class="fila-c">
+          <Tabla
+            titulo="Una campaña de Meta"
+            caption="datos de ejemplo"
+            label="Una campaña de Meta con su inversión, leads, costo por lead, ventas y costo por venta. Datos de ejemplo"
+            cols={g.columnas.map((t, i) => ({ t, num: i > 0 }))}
+            rows={[g.fila]}
+            apilar
+          />
+          <a class="link-arrow" href={g.link.href}><span>{g.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label={x.usan.label}>
+    <div class="wrap">
+      <div class="sec-in">
+        <YaLoUsan {...x.usan} />
+        <div class="enl"><Enlaces links={x.enlaces} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
+    <div class="wrap">
+      <div class="sec-in">
+        <Faq items={x.preguntas} />
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .fila-c { margin-top: 40px; }
+  .fila-c .link-arrow { margin-top: 14px; }
+  .enl { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); }
+</style>
