@@ -230,9 +230,10 @@ export const gerencia = {
 /* ------------------------------------------------------------ 5 · publicidad */
 type Campana = { nombre: string; plataforma: string; inversion: number; consultas: number; ventas: number };
 const CAMPANAS: Campana[] = [
-  { nombre: 'Venta · Deptos 2 amb', plataforma: 'Meta Ads', inversion: 720_000, consultas: 120, ventas: 3 },
-  { nombre: 'Búsqueda · Deptos en venta MdP', plataforma: 'Google Ads', inversion: 360_000, consultas: 30, ventas: 2 },
-  { nombre: 'Captación · Propietarios', plataforma: 'Meta Ads', inversion: 300_000, consultas: 50, ventas: 0 },
+  { nombre: 'Venta · Cronos 0 km', plataforma: 'Meta Ads', inversion: 720_000, consultas: 120, ventas: 3 },
+  { nombre: 'Búsqueda · 0 km en MdP', plataforma: 'Google Ads', inversion: 360_000, consultas: 30, ventas: 2 },
+  // trae gente que quiere vender su auto, no comprar uno: muchas consultas baratas, 0 ventas
+  { nombre: 'Usados · Tomamos tu usado', plataforma: 'Meta Ads', inversion: 300_000, consultas: 50, ventas: 0 },
 ];
 
 export const pesos = (n: number) => '$' + Math.round(n).toLocaleString('es-AR');
