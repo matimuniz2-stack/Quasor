@@ -361,12 +361,11 @@ export const puesta = {
     href: '/a-medida',
     label: 'Desarrollos a medida',
   },
-  // «Lo último que salió»: hoy es un h3 dentro de Setup; `title` + `soft` son el H2 de su
-  // sección propia (auditoría B #21).
+  // «Lo último que salió»: `title` + `soft` son el H2 de su sección.
   novedades: {
     title: 'Lo último que salió.',
     soft: 'Quasor mejora cada pocos días.',
-    text: 'Quasor sale con mejoras cada pocos días. Algunas de las últimas:',
+    text: 'Cada pocos días sale una versión nueva. Acá ves cuántos cambios trajo cada una y algunos de los que más se notan.',
   },
 };
 

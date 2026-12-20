@@ -148,7 +148,7 @@ function initViva() {
   });
 
   // cifras grandes
-  document.querySelectorAll<HTMLElement>('#publicidad .cifra, #gerencia .cifra').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('#publicidad .cifra, #gerencia .cifra, #novedades .cifra').forEach((el) => {
     el.dataset.count = '';
     show(el);
   });
