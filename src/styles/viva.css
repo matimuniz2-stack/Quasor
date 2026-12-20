@@ -102,9 +102,6 @@
 #como-funciona .node { border-color: var(--amber); background: var(--v-cream); }
 #como-funciona .rail { background: #f0d6b3; }
 #como-funciona .f-stages li.now { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
-#como-funciona .f-chips span:first-child { border-color: #c9d6ff; color: #1f4fd1; background: #f1f5ff; }
-#como-funciona .f-chips span:last-child { border-color: #bfe6e6; color: #006f6f; background: #eefafa; }
-#como-funciona .f-stages li { transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
 #publicidad .stage { background: #d4eee6; }
 #publicidad .cpv .bar { background: #e3f2ee; }
 #publicidad .cpv .bar i { background: var(--v-teal); }
@@ -252,16 +249,8 @@
 /* lugares del personaje en cada capítulo */
 .qz-sec { position: absolute; z-index: 2; }
 #como-funciona .sec-in, #gerencia .sec-in, #publicidad .sec-in, #novedades .sec-in, #rubros .sec-in, #precio .sec-in, #preguntas .sec-in { position: relative; }
-/* cómo funciona: cruza corriendo el riel y festeja al llegar (viva.ts cambia la pose) */
-.qz-walk { position: absolute; left: calc(100% - 104px); top: 8px; transform: translateY(-100%); z-index: 3; }
-@media (prefers-reduced-motion: no-preference) {
-  html.js .steps-w:not(.in) .qz-walk { opacity: 0; }
-  .steps-w.in .qz-walk { animation: corre 2.6s cubic-bezier(.5, .05, .4, 1) .2s 1 both; }
-  .steps-w.in .qz-walk:not(.llego) .qz-a { animation: zancada .3s ease-in-out 8; }
-}
-@keyframes corre { 0% { left: -4%; opacity: 0; } 8% { opacity: 1; } 100% { left: calc(100% - 104px); opacity: 1; } }
+/* el paso al correr (cómo funciona: Quasor va de paso en paso) */
 @keyframes zancada { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-9%) rotate(3deg); } }
-@media (max-width: 1023px) { .qz-walk { display: none; } }
 
 /* ------------------------------------------------------------- apariciones --- */
 @media (prefers-reduced-motion: no-preference) {
@@ -293,8 +282,7 @@
 /* parado sobre el filete de arriba de la sección, a la derecha */
 .sec-in > .qz-stand { position: absolute; right: 8px; top: 3px; transform: translateY(-100%); z-index: 2; }
 #clientes .sec-in { position: relative; }
-/* cómo funciona: el que camina por el riel */
-#como-funciona .pulse { display: none; }
+/* cómo funciona: lugar arriba del riel para el que acompaña la consulta */
 #como-funciona .steps-w { margin-top: 112px; }
 /* gerencia: el reloj al lado del dato */
 @media (min-width: 1024px) {

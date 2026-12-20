@@ -77,8 +77,7 @@ function stepStages(list: HTMLElement) {
 
 /* ------------------------------------------------ el personaje, vivo --- */
 // Se inclina hacia el mouse (desde los pies, como alguien que se asoma), salta si le
-// pasás por encima y da una vuelta si lo tocás. El que corre por el riel de «Cómo
-// funciona» festeja al llegar.
+// pasás por encima y da una vuelta si lo tocás.
 function initQuasor(list: HTMLElement[]) {
   if (REDUCED) return;
   const fine = matchMedia('(pointer: fine)').matches;
@@ -94,19 +93,6 @@ function initQuasor(list: HTMLElement[]) {
     };
     if (fine) img.addEventListener('pointerenter', () => play('qz-hop', 650));
     img.addEventListener('click', () => play('qz-vuelta', 950));
-  });
-
-  // el que corre: al llegar, festeja
-  document.querySelectorAll<HTMLElement>('.qz-walk').forEach((w) => {
-    w.addEventListener('animationend', (e) => {
-      if (e.animationName !== 'corre') return;
-      const img = w.querySelector('img');
-      if (!img) return;
-      img.src = '/quasor/festejando.webp';
-      w.dataset.qzGesto = 'salta';
-      w.style.setProperty('--qz-fx', '50%');
-      w.classList.add('llego');
-    });
   });
 
   if (!fine || !HAS_IO) return;

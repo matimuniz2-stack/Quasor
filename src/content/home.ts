@@ -111,6 +111,17 @@ export const comoFunciona = {
   // mismos datos que las tablas de más abajo.
   etapas: ['Interesado', 'Visita agendada', 'Visitó la propiedad', 'Reservó', 'Venta concretada'],
   etapaActual: 2,
+  // La historia de Carla B., paso por paso (datos de ejemplo). Quasor la acompaña y dice
+  // una frase en cada paso; la pose va con lo que hace.
+  narra: ['Escribió dos veces: una ficha.', 'Le toca a Martín. Ya le sonó.', 'Te propongo la próxima tarea.', 'Esta campaña vende más barato.'],
+  poses: ['auriculares', 'senalando', 'pulgar', 'trofeo'] as const,
+  // Por dónde escribió Carla, con la hora (paso 01).
+  entradas: [{ t: 'Meta Ads', h: '10:42' }, { t: 'Tu web', h: '10:51' }],
+  // A quién le tocó (paso 02): el reparto es por porcentaje.
+  asignado: { nombre: 'Martín R.', ini: 'MR', parte: '25 %' },
+  // La próxima tarea que propone Quasor al pasar a cada etapa (paso 03). Cada etapa se
+  // configura en Quasor con su título sugerido; en la última ya no hay tarea.
+  tareas: ['Llamar a Carla', 'Confirmar la visita', 'Mandarle la propuesta', 'Preparar la firma', null] as (string | null)[],
   canales: [
     { canal: 'Meta Ads', como: 'Al instante' },
     { canal: 'Google Ads', como: 'Cada 15 minutos' },

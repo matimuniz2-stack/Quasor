@@ -1,28 +1,33 @@
 ---
-// 3 · Cómo funciona (firma 1, «el recorrido de una consulta»): cuatro pasos sobre un
-// riel; al entrar en pantalla un punto ámbar lo recorre una sola vez. Cada paso tiene un
-// fragmento quieto del producto (inmobiliaria, datos de ejemplo). Abajo, una línea mono con
-// cada cuánto entra cada canal (antes era una tabla de una pantalla entera, que repetía el
-// paso 01 y la pregunta frecuente). La /ig enlaza a esta sección: el id «como-funciona» no
-// se cambia.
+// 3 · Cómo funciona: la historia de una consulta (Carla B., inmobiliaria, datos de ejemplo)
+// en cuatro pasos sobre un riel. En compu, Quasor la acompaña de paso en paso y dice qué
+// pasa; el paso en curso se prende y su tarjeta se mueve: entran las dos consultas y quedan
+// en una ficha, le suena al vendedor que le toca, la venta avanza por las etapas con la
+// próxima tarea que propone Quasor, y aparece el costo por venta de cada campaña. Se frena
+// con el mouse encima y se puede tocar un paso para ir a él. En el celu, cada paso se anima
+// al llegar a la pantalla. Con movimiento reducido o sin JS, todo queda quieto y completo.
+// La /ig enlaza a esta sección: el id «como-funciona» no se cambia.
 import SectionHead from '../SectionHead.astro';
 import Quasor from '../Quasor.astro';
 import { comoFunciona as c, publicidad } from '../../content/home';
 
-const mejor = publicidad.tabla.filas.find((f) => f.mejor)!;
 const verbos = ['entra', 'se asigna', 'avanza', 'se mide'];
+const camp = publicidad.tabla.filas;
+const num = (s: string) => (s.startsWith('$') ? Number(s.replace(/\D/g, '')) : 0);
+const BELL = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+const LUNA = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 ---
 <section class="sec" id="como-funciona" aria-labelledby="como-t">
   <div class="wrap">
     <div class="sec-in">
       <SectionHead title={c.title} soft={c.soft} id="como-t" />
 
-      <div class="steps-w" data-gesto>
-      <span class="rail" aria-hidden="true"><span class="pulse"></span></span>
-      <Quasor pose="corriendo" size={96} class="qz-walk" />
+      <div class="steps-w" data-como data-narra={JSON.stringify(c.narra)} data-poses={JSON.stringify(c.poses)} data-tareas={JSON.stringify(c.tareas)}>
+      <span class="rail" aria-hidden="true"><span class="rail-f"></span></span>
+      <Quasor pose={c.poses[0]} size={92} bubble={c.narra[0]} side="right" class="qz-guia" />
       <ol class="steps">
         {c.pasos.map((p, i) => (
-          <li class="step">
+          <li class="step" data-paso={i}>
             <span class="node" aria-hidden="true"></span>
             <p class="meta k">{p.n} · {verbos[i]}</p>
             <h3 class="h3">{p.title}</h3>
@@ -32,29 +37,48 @@ const verbos = ['entra', 'se asigna', 'avanza', 'se mide'];
                 <div class="f-ficha">
                   <p class="f-name">Carla B.</p>
                   <p class="f-sub">Departamento 2 amb en Plaza Colón</p>
-                  <p class="f-chips"><span>Meta Ads</span><span>Tu web</span></p>
-                  <p class="meta f-meta">una sola ficha · 2 canales</p>
+                  <ul class="f-in">
+                    {c.entradas.map((x, k) => (
+                      <li style={`--k:${k}`} class:list={[k ? 'web' : 'meta']}><span class="dot"></span>{x.t}<time>{x.h}</time></li>
+                    ))}
+                  </ul>
+                  <p class="meta f-meta"><span class="f-uno">una sola ficha</span> · 2 canales</p>
                 </div>
               )}
               {i === 1 && (
                 <div class="f-push">
-                  <p class="f-push-h meta"><span class="f-app">{c.aviso.app}</span><span>{c.aviso.cuando}</span></p>
-                  <p class="f-push-t">{c.aviso.titulo}</p>
-                  <p class="f-push-b">{c.aviso.cuerpo}</p>
+                  <p class="f-push-h meta"><span class="f-app"><span class="bell"><Fragment set:html={BELL} /></span>{c.aviso.app}</span><span>{c.aviso.cuando}</span></p>
+                  <div class="f-noti">
+                    <p class="f-push-t">{c.aviso.titulo}</p>
+                    <p class="f-push-b">{c.aviso.cuerpo}</p>
+                  </div>
+                  <p class="f-to"><span class="f-av">{c.asignado.ini}</span><b>{c.asignado.nombre}</b><span class="meta">le toca · {c.asignado.parte}</span></p>
                 </div>
               )}
               {i === 2 && (
-                <ul class="f-stages">
-                  {c.etapas.map((e, k) => (
-                    <li class:list={[{ done: k < c.etapaActual, now: k === c.etapaActual }]}>{e}</li>
-                  ))}
-                </ul>
+                <div class="f-avanza">
+                  <ul class="f-stages">
+                    {c.etapas.map((e, k) => (
+                      <li class:list={[{ done: k < c.etapaActual, now: k === c.etapaActual }]}>{e}</li>
+                    ))}
+                  </ul>
+                  <p class="f-tarea"><span class="meta" data-tarea-k>próxima tarea</span><b data-tarea>{c.tareas[c.etapaActual]}</b></p>
+                </div>
               )}
               {i === 3 && (
                 <div class="f-cost">
-                  <p class="meta">costo por venta · {mejor.plataforma}</p>
-                  <p class="f-cost-n num">{mejor.costoVenta}</p>
-                  <p class="meta">{mejor.nombre}</p>
+                  <p class="meta">costo por venta · por campaña</p>
+                  <ul class="f-camp">
+                    {camp.map((f, k) => (
+                      <li style={`--k:${k};--b:${f.barra.toFixed(3)}`} class:list={{ mejor: f.mejor }}>
+                        <span class="cn">{f.nombre}</span>
+                        <span class="cv num" data-v={num(f.costoVenta)}>{f.costoVenta === '—' ? 'sin ventas' : f.costoVenta}</span>
+                        <i class="bar"></i>
+                        {f.mejor && <span class="tag-m">la más barata</span>}
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="meta f-noche"><Fragment set:html={LUNA} />el gasto entra solo cada noche</p>
                 </div>
               )}
             </div>
@@ -68,6 +92,178 @@ const verbos = ['entra', 'se asigna', 'avanza', 'se mide'];
   </div>
 </section>
 
+<script>
+  import { POSES } from '../../lib/quasor';
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GEST: Record<string, string> = { auriculares: 'escucha', trofeo: 'salta', celular: 'escucha', lupa: 'mira' };
+  const pesos = (n: number) => '$' + Math.round(n).toLocaleString('es-AR');
+
+  document.querySelectorAll<HTMLElement>('[data-como]').forEach((root) => {
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('.step'));
+    const narra: string[] = JSON.parse(root.dataset.narra || '[]');
+    const poses: (keyof typeof POSES)[] = JSON.parse(root.dataset.poses || '[]');
+    const tareas: (string | null)[] = JSON.parse(root.dataset.tareas || '[]');
+    const qz = root.querySelector<HTMLElement>('.qz-guia');
+    const img = qz?.querySelector('img');
+    const bub = qz?.querySelector<HTMLElement>('.qz-b');
+    const stLis = Array.from(steps[2].querySelectorAll<HTMLElement>('.f-stages li'));
+    const tareaB = steps[2].querySelector<HTMLElement>('[data-tarea]')!;
+    const tareaK = steps[2].querySelector<HTMLElement>('[data-tarea-k]')!;
+    const tareaP = tareaB.parentElement!;
+    const nums = Array.from(steps[3].querySelectorAll<HTMLElement>('[data-v]'));
+    const restart = (el: Element, cls: string) => { el.classList.remove(cls); void (el as HTMLElement).offsetWidth; el.classList.add(cls); };
+
+    // ------------------------------------------------------------ lo de cada tarjeta
+    let gen = 0;
+    const timers: number[] = [];
+    const later = (fn: () => void, ms: number) => { const g = gen; timers.push(window.setTimeout(() => { if (g === gen) fn(); }, ms)); };
+    function setStage(k: number) {
+      stLis.forEach((li, j) => { li.classList.toggle('done', j < k); li.classList.toggle('now', j === k); });
+      const t = tareas[k];
+      tareaK.textContent = t ? 'próxima tarea' : 'listo';
+      tareaB.textContent = t ?? '¡Se vendió!';
+      tareaP.classList.toggle('fin', !t);
+      restart(tareaP, 'cambia');
+    }
+    function runStages() { setStage(0); for (let k = 1; k < stLis.length; k++) later(() => setStage(k), 500 + k * 950); }
+    function setNums(e: number) { nums.forEach((n) => { const v = Number(n.dataset.v); if (v) n.textContent = pesos(Math.round((v * e) / 1000) * 1000); }); }
+    function runCounts() {
+      const g = gen, t0 = performance.now() + 450;
+      const tick = (now: number) => {
+        if (g !== gen) return;
+        const p = Math.max(0, Math.min(1, (now - t0) / 1100));
+        setNums(1 - Math.pow(1 - p, 3));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+    function play(i: number) {
+      steps[i].classList.add('on');
+      steps.forEach((s, k) => s.classList.toggle('act', k === i));
+      if (i === 2) runStages();
+      if (i === 3) runCounts();
+    }
+    function finish(i: number) {
+      steps[i].classList.add('on');
+      if (i === 2) setStage(stLis.length - 1);
+      if (i === 3) setNums(1);
+    }
+    function resetAll() {
+      gen++;
+      timers.forEach(clearTimeout);
+      timers.length = 0;
+      steps.forEach((s) => s.classList.remove('on', 'act'));
+      setStage(0);
+      setNums(0);
+    }
+
+    if (REDUCED) return;
+
+    // ------------------------------------------------------------ en el celu: al llegar
+    const desk = matchMedia('(min-width: 1024px)').matches;
+    if (!desk) {
+      resetAll();
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const i = steps.indexOf(e.target as HTMLElement);
+        steps[i].classList.add('on', 'act');
+        if (i === 2) runStages();
+        if (i === 3) runCounts();
+        io.unobserve(e.target);
+      }), { threshold: 0.45 });
+      steps.forEach((s) => io.observe(s));
+      return;
+    }
+
+    // ------------------------------------------------------------ en compu: Quasor la acompaña
+    root.classList.add('lp');
+    const DUR = [3600, 3400, 5800, 4600];
+    const xOf = (i: number) => {
+      const r = root.getBoundingClientRect(), n = steps[i].querySelector('.node')!.getBoundingClientRect();
+      return n.left - r.left + n.width / 2;
+    };
+    [...new Set([...poses, 'corriendo'])].forEach((p) => { const im = new Image(); im.src = `/quasor/${p}.webp`; });
+    function pose(p: keyof typeof POSES) {
+      if (!qz || !img) return;
+      img.src = `/quasor/${p}.webp`;
+      qz.dataset.pose = p;
+      qz.dataset.qzGesto = GEST[p] ?? 'respira';
+      qz.style.setProperty('--qz-fx', `${(POSES[p].fx * 100).toFixed(1)}%`);
+    }
+    function say(i: number) {
+      if (!bub) return;
+      const t = document.createElement('span');
+      t.className = 'qz-bt';
+      t.textContent = narra[i];
+      bub.style.setProperty('--n', String(narra[i].length));
+      bub.querySelector('.qz-bt')?.replaceWith(t);
+      // el último paso queda contra el borde: el globo va a la izquierda
+      bub.classList.toggle('qz-b-left', i === steps.length - 1);
+      bub.classList.toggle('qz-b-right', i !== steps.length - 1);
+      restart(bub, 'qz-dice');
+    }
+    let cur = -1, gx = -1;
+    /** Lleva a Quasor (y el riel prendido) hasta el paso i; devuelve cuánto tarda. */
+    function moveTo(i: number) {
+      const x = xOf(i);
+      root.style.setProperty('--rf', `${x.toFixed(1)}px`);
+      if (!qz) return 0;
+      const far = gx >= 0 && Math.abs(gx - x) > 4;
+      qz.style.setProperty('--gx', `${x.toFixed(1)}px`);
+      if (far) {
+        qz.classList.add('anda');
+        qz.classList.toggle('vuelve', x < gx);
+        pose('corriendo');
+      }
+      gx = x;
+      const arrive = () => { qz.classList.remove('anda', 'vuelve'); pose(poses[i]); say(i); };
+      if (far) { later(arrive, 1000); return 1000; }
+      arrive();
+      return 0;
+    }
+    let chain = 0, vis = false, hold = false, pending = -1;
+    function go(i: number, jump = false) {
+      clearTimeout(chain);
+      pending = -1;
+      if (i === 0 || jump) {
+        resetAll();
+        for (let j = 0; j < i; j++) finish(j);
+      }
+      cur = i;
+      const t = moveTo(i);
+      later(() => play(i), t);
+      const next = i === steps.length - 1 ? 0 : i + 1;
+      chain = window.setTimeout(() => {
+        if (!vis || hold || document.hidden) { pending = next; return; }
+        go(next);
+      }, t + DUR[i] + (next === 0 ? 1800 : 0));
+    }
+    const resume = () => { if (pending >= 0 && vis && !hold && !document.hidden) go(pending); };
+
+    resetAll();
+    const io = new IntersectionObserver((es) => {
+      vis = es[0].isIntersecting;
+      if (vis && cur < 0) go(0);
+      else resume();
+    }, { threshold: 0.35 });
+    io.observe(root);
+    document.addEventListener('visibilitychange', resume);
+    root.addEventListener('pointerenter', () => { hold = true; });
+    root.addEventListener('pointerleave', () => { hold = false; resume(); });
+    steps.forEach((s, i) => s.addEventListener('click', () => { if (i !== cur) go(i, true); }));
+    new ResizeObserver(() => {
+      if (cur < 0 || !qz) return;
+      const x = xOf(cur);
+      qz.style.transition = 'none';
+      qz.style.setProperty('--gx', `${x.toFixed(1)}px`);
+      root.style.setProperty('--rf', `${x.toFixed(1)}px`);
+      gx = x;
+      void qz.offsetWidth;
+      qz.style.transition = '';
+    }).observe(root);
+  });
+</script>
+
 <style>
   .steps-w { position: relative; margin-top: 48px; }
   .steps {
@@ -75,20 +271,11 @@ const verbos = ['entra', 'se asigna', 'avanza', 'se mide'];
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: 24px;
   }
   .rail { position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: var(--line-2); }
-  .pulse {
-    position: absolute; top: -4px; left: 0; width: 9px; height: 9px; margin-left: -4px; border-radius: 50%;
-    background: var(--amber); opacity: 0;
-  }
-  .steps-w:global(.in) .pulse { animation: pasa 2.4s var(--ease) .2s 1 both; }
-  @keyframes pasa {
-    0% { left: 0; opacity: 0; }
-    8% { opacity: 1; }
-    88% { opacity: 1; }
-    100% { left: 100%; opacity: 0; }
-  }
+  .rail-f { position: absolute; left: 0; top: -1px; height: 3px; border-radius: 3px; width: var(--rf, 0px); background: var(--amber); transition: width 1s cubic-bezier(.5, .05, .35, 1); }
   .step { position: relative; display: grid; grid-row: span 5; grid-template-rows: subgrid; min-width: 0; }
   .node {
     width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--ink); position: relative; z-index: 1;
+    transition: background-color .4s var(--ease), box-shadow .4s var(--ease), transform .4s var(--v-spring, var(--ease));
   }
   .k { margin: 18px 0 0; }
   .step .h3 { margin-top: 8px; text-wrap: balance; }
@@ -96,38 +283,122 @@ const verbos = ['entra', 'se asigna', 'avanza', 'se mide'];
   .frag { display: flex; padding-top: 24px; }
   .frag > * {
     flex: 1; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 14px 16px; margin: 0;
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease), opacity .5s var(--ease);
   }
   .frag p { margin: 0; }
+
+  /* 01 · la ficha */
   .f-name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
   .f-sub { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-top: 2px !important; }
-  .f-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px !important; }
-  .f-chips span { font-size: 13px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
+  .f-in { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .f-in li {
+    display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 6px 10px; border-radius: 10px;
+    border: 1px solid #c9d6ff; color: #1f4fd1; background: #f1f5ff;
+  }
+  .f-in li.web { border-color: #e0d6ff; color: #5b3fd6; background: #f6f2ff; }
+  .f-in .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .f-in time { margin-left: auto; font: 500 11.5px/1 var(--mono); opacity: .75; }
   .f-meta { margin-top: 12px !important; font-size: 12px; }
+  .f-uno { padding: 2px 6px; margin-left: -6px; border-radius: 6px; transition: background-color .5s var(--ease), color .5s var(--ease); }
+
+  /* 02 · el aviso */
   .f-push-h { display: flex; justify-content: space-between; font-size: 12px; }
-  .f-app { color: var(--ink); font-weight: 500; }
+  .f-app { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 500; }
+  .bell { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--amber); color: var(--ink); transform-origin: 50% 20%; }
   .f-push-t { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin-top: 8px !important; }
   .f-push-b { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-top: 2px !important; }
-  .f-stages { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .f-to { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px !important; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .f-av { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #12b76a; color: #fff; font: 700 10px/1 var(--sans); }
+  .f-to b { font-size: 14px; font-weight: 600; }
+  .f-to .meta { font-size: 11.5px; }
+
+  /* 03 · avanza por etapas */
+  .f-stages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .f-stages li {
     font-size: 14px; line-height: 1; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line);
     color: var(--ink-3); align-self: flex-start;
   }
   .f-stages li.done { color: var(--ink-2); }
   .f-stages li.now { background: var(--ink); border-color: var(--ink); color: var(--white); }
-  .f-cost-n { font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin: 8px 0 6px !important; }
+  .f-tarea { display: flex; flex-direction: column; gap: 3px; margin-top: 12px !important; padding: 8px 10px; border-radius: 10px; background: var(--bg-2); }
+  .f-tarea .meta { font-size: 11px; }
+  .f-tarea b { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .f-tarea.fin { background: var(--amber); }
+  .f-tarea.fin .meta { color: var(--ink); }
+
+  /* 04 · el costo por venta de cada campaña */
+  .f-camp { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .f-camp li { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 8px; row-gap: 4px; align-items: baseline; }
+  .cn { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .cv { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
+  .f-camp li:not(.mejor) .cv { color: var(--ink-2); font-weight: 500; }
+  .bar { grid-column: 1 / -1; display: block; height: 6px; border-radius: 6px; background: var(--line-2); transform-origin: 0 50%; transform: scaleX(var(--b)); }
+  .mejor .bar { background: var(--amber); }
+  .mejor .cv { font-size: 17px; }
+  .tag-m { position: absolute; right: 0; top: -20px; font: 600 10px/1 var(--mono); color: var(--ink); background: var(--amber); padding: 3px 6px; border-radius: 999px; }
+  .f-camp li:has(.tag-m) { margin-top: 18px; }
+  .f-noche { display: flex; align-items: center; gap: 6px; margin-top: 12px !important; font-size: 11.5px; }
   .foot { margin: 14px 0 0; text-align: right; }
 
+  /* Quasor, el que la acompaña: parado sobre el riel, al lado del paso en curso */
+  .steps-w :global(.qz-guia) {
+    position: absolute; z-index: 3; top: 6px; left: var(--gx, 6px);
+    transform: translate(calc(var(--qz-fx, 50%) * -1 + 30px), -100%); transition: left 1s cubic-bezier(.5, .05, .35, 1);
+  }
+  .steps-w :global(.qz-guia.vuelve img) { transform: scaleX(-1); }
+  .steps-w :global(.qz-guia.anda .qz-b) { opacity: 0; transition: opacity .15s; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .steps-w :global(.qz-guia.anda .qz-a) { animation: zancada .3s ease-in-out infinite; }
+
+    /* el paso en curso: nodo ámbar, tarjeta arriba; los que vienen, apagados */
+    #como-funciona .step:global(.on) .node { background: var(--amber); }
+    #como-funciona .step:global(.act) .node { transform: scale(1.35); box-shadow: 0 0 0 6px rgba(255, 145, 0, .2); }
+    #como-funciona .steps-w:global(.lp) .step:not(:global(.act)) .frag > * { opacity: .6; }
+    #como-funciona .steps-w:global(.lp) .step:not(:global(.on)) .frag > * { opacity: .45; }
+    #como-funciona .step:global(.act) .frag > * { transform: translateY(-6px); border-color: var(--amber); box-shadow: 0 24px 44px -24px rgba(168, 86, 10, .6); }
+    .steps-w:global(.lp) .step { cursor: pointer; }
+
+    /* 01: las dos consultas llegan y quedan en una ficha */
+    :global(html.js) .step:not(:global(.on)) .f-in li { opacity: 0; transform: translateX(26px) scale(.9); }
+    :global(html.js) .step:not(:global(.on)) .f-meta { opacity: 0; }
+    .step:global(.on) .f-in li { transition: opacity .35s var(--ease), transform .6s var(--v-spring, var(--ease)); transition-delay: calc(.3s + var(--k) * 1s); }
+    .step:global(.on) .f-meta { transition: opacity .4s var(--ease) 2.1s; }
+    .step:global(.on) .f-uno { animation: cfuno 1.4s var(--ease) 2.2s 1; }
+
+    /* 02: el aviso baja, la campanita suena y aparece a quién le tocó */
+    :global(html.js) .step:not(:global(.on)) .f-noti { opacity: 0; transform: translateY(-12px); }
+    :global(html.js) .step:not(:global(.on)) .f-to { opacity: 0; transform: translateY(6px); }
+    .step:global(.on) .f-noti { transition: opacity .35s var(--ease) .25s, transform .6s var(--v-spring, var(--ease)) .25s; }
+    .step:global(.on) .f-to { transition: opacity .4s var(--ease) 1.2s, transform .5s var(--ease) 1.2s; }
+    .step:global(.on) .bell { animation: cfcampana .9s ease-in-out .3s 2; }
+
+    /* 03: cada cambio de etapa trae su próxima tarea */
+    .f-stages li { transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .45s var(--v-spring, var(--ease)); }
+    .f-stages li.now { transform: translateX(4px); }
+    .f-tarea:global(.cambia) { animation: cftarea .5s var(--v-spring, var(--ease)); }
+
+    /* 04: las barras crecen y la más barata se marca */
+    :global(html.js) .step:not(:global(.on)) .bar { transform: scaleX(0); }
+    :global(html.js) .step:not(:global(.on)) .tag-m { opacity: 0; transform: scale(.6); }
+    :global(html.js) .step:not(:global(.on)) .cv { opacity: 0; }
+    .step:global(.on) .cv { transition: opacity .3s var(--ease) .4s; }
+    .step:global(.on) .bar { transition: transform 1.1s cubic-bezier(.3, .6, .3, 1); transition-delay: calc(.45s + var(--k) * .12s); }
+    .step:global(.on) .tag-m { transition: opacity .3s var(--ease) 1.7s, transform .5s var(--v-spring, var(--ease)) 1.7s; }
+  }
+  @keyframes cfuno { 0%, 100% { background: transparent; } 30%, 70% { background: var(--amber); color: var(--ink); } }
+  @keyframes cfcampana { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(16deg); } 30% { transform: rotate(-14deg); } 45% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+  @keyframes cftarea { 0% { transform: scale(.94); opacity: .4; } 100% { transform: none; opacity: 1; } }
 
   @media (max-width: 1023px) {
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; row-gap: 40px; }
     .step { display: flex; flex-direction: column; grid-row: auto; }
     .frag { margin-top: auto; }
-    .rail, .node { display: none; }
+    .rail, .node, .steps-w :global(.qz-guia) { display: none; }
     .k { margin-top: 0; }
   }
   @media (max-width: 767px) {
     .steps-w { margin-top: 36px; }
     .steps { grid-template-columns: 1fr; row-gap: 36px; }
-    .canales-l { flex-direction: column; }
   }
 </style>
