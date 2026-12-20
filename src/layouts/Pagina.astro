@@ -7,6 +7,8 @@ import Base from './Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import DemoButton from '../components/DemoButton.astro';
 import Closing from '../components/Closing.astro';
+import Quasor from '../components/Quasor.astro';
+import type { Pose } from '../lib/quasor';
 import { SITE_URL } from '../site.js';
 import { breadcrumbList, type Crumb, type Schema } from '../lib/schema';
 import { DEMO_MINUTOS, type Rubro } from '../lib/demo';
@@ -34,12 +36,14 @@ export interface Props {
   secondary?: { href: string; label: string };
   /** Cierre oscuro. `false` para no ponerlo. */
   closing?: { label?: string; title: string; soft?: string; text?: string; note?: string } | false;
+  /** Quasor parado sobre la figura del hero, con su globo. */
+  qz?: { pose: Pose; bubble?: string };
 }
 
 const {
   title, description, image, imageAlt, noindex, schema = [], crumbs,
   label, h1, h1Soft, lead, note = 'Demo sin cargo · andando en 1 o 2 semanas',
-  slug, rubro, secondary, closing,
+  slug, rubro, secondary, closing, qz,
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\.html$/, '');
@@ -67,7 +71,7 @@ const closingProps = closing === false ? null : closing ?? {
           </div>
           {note && <p class="meta p-note">{note}</p>}
         </div>
-        {hasFigure && <div class="p-fig"><slot name="figure" /></div>}
+        {hasFigure && <div class="p-fig">{qz && <Quasor pose={qz.pose} size={104} bubble={qz.bubble} side="left" eager class="qz-hero" />}<slot name="figure" /></div>}
       </div>
     </div>
   </section>
@@ -85,7 +89,8 @@ const closingProps = closing === false ? null : closing ?? {
   .p-copy { grid-column: 1 / span 8; }
   .has-fig .p-copy { grid-column: 1 / span 6; padding-right: 24px; }
   .has-fig .h1 { font-size: clamp(38px, 3.8vw, 54px); }
-  .p-fig { grid-column: 7 / span 6; min-width: 0; padding-top: 34px; }
+  .p-fig { grid-column: 7 / span 6; min-width: 0; padding-top: 34px; position: relative; }
+  .p-fig :global(.qz-hero) { position: absolute; right: 18px; top: 35px; transform: translateY(-100%); z-index: 3; }
   .p-label { margin: 0 0 18px; }
   .p-lead { margin-top: 22px; max-width: 36ch; }
   .p-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -93,6 +98,8 @@ const closingProps = closing === false ? null : closing ?? {
   @media (max-width: 1023px) {
     .p-copy, .has-fig .p-copy, .p-fig { grid-column: 1 / -1; }
     .has-fig .p-copy, .p-fig { padding: 0; }
+    .p-fig:has(> .qz-hero) { margin-top: 96px; }
+    .p-fig :global(.qz-hero) { top: 1px; }
   }
   @media (max-width: 767px) {
     .p-grid { margin-top: 28px; row-gap: 40px; }

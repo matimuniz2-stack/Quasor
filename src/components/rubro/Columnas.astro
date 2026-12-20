@@ -1,7 +1,21 @@
 ---
 // Tres columnas de texto que comparten filete (celdas, no tarjetas): un titular chico y
 // sus párrafos. Con `unidas`, una flecha entre una y otra (permuta → boleto → venta).
+// Cada columna lleva un ícono de línea según su titular (si no hay uno para ese titular, va sin).
 import { md } from './md';
+
+const ICONOS: [RegExp, string][] = [
+  [/pedido/i, '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.3-4.3"/>'],
+  [/tasaci/i, '<path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/>'],
+  [/llave/i, '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/>'],
+  [/permuta/i, '<path d="M4 8h14l-3-3M20 16H6l3 3"/>'],
+  [/boleto/i, '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'],
+  [/oficial/i, '<path d="M5 16h14v-4l-2-5H7l-2 5zM7 16v2M17 16v2M5 12h14"/>'],
+  [/multimarca|grupo/i, '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'],
+  [/usados/i, '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'],
+  [/venta/i, '<path d="m5 12 4 4 10-10"/>'],
+];
+const icono = (t: string) => ICONOS.find(([re]) => re.test(t))?.[1];
 
 interface Props {
   columnas: { titulo: string; texto: string[] }[];
@@ -9,9 +23,10 @@ interface Props {
 }
 const { columnas, unidas = false } = Astro.props;
 ---
-<ol class:list={['cols', { unidas }]} role="list">
+<ol class:list={['cols', { unidas }]} role="list" data-gesto>
   {columnas.map((c, i) => (
-    <li class="col">
+    <li class="col" style={`--i:${i}`}>
+      {icono(c.titulo) && <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" set:html={icono(c.titulo)} /></span>}
       {unidas && <span class="meta n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
       <h3 class="h3">{c.titulo}</h3>
       {c.texto.map((p) => <p class="body" set:html={md(p)} />)}
@@ -29,6 +44,13 @@ const { columnas, unidas = false } = Astro.props;
   .col { position: relative; padding: 24px 28px 28px 0; min-width: 0; }
   .col + .col { padding-left: 28px; border-left: 1px solid var(--line); }
   .n { display: block; margin-bottom: 10px; }
+  .ic { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 14px; border-radius: 12px; background: #fff0db; color: var(--amber-text); }
+  .ic svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .unidas .ic { float: right; margin: 0 0 0 12px; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .cols:not(:global(.in)) .ic { opacity: 0; transform: scale(.6) rotate(-12deg); }
+    .cols:global(.in) .ic { transition: opacity .4s var(--ease) calc(.2s + var(--i) * 140ms), transform .6s var(--v-spring, var(--ease)) calc(.2s + var(--i) * 140ms); }
+  }
   .col .body { margin-top: 10px; font-size: 15.5px; }
   .col .body :global(strong) { color: var(--ink); font-weight: 600; }
   .arr {

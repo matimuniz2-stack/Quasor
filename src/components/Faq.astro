@@ -3,6 +3,7 @@
 // ven: no se pueden desalinear. Cada respuesta es texto plano (va igual al JSON-LD).
 // <details> abre y cierra sin JS.
 import SectionHead from './SectionHead.astro';
+import Quasor from './Quasor.astro';
 import { faqPage, jsonLd, type FaqItem } from '../lib/schema';
 
 interface Props {
@@ -12,11 +13,18 @@ interface Props {
   soft?: string;
   /** false si otra sección ya pone el titular (por ejemplo, «Cómo se cobra»). */
   head?: boolean;
+  /** El titular y Quasor (con auriculares) a la izquierda y la lista a la derecha. */
+  lado?: boolean;
 }
-const { items, id = 'preguntas', title = 'Preguntas frecuentes.', soft, head = true } = Astro.props;
+const { items, id = 'preguntas', title = 'Preguntas frecuentes.', soft, head = true, lado = false } = Astro.props;
 ---
-<div class="faq" id={head ? undefined : id}>
-  {head && <SectionHead title={title} soft={soft} id={`${id}-t`} />}
+<div class:list={['faq', { lado: lado && head }]} id={head ? undefined : id}>
+  {head && (lado ? (
+    <div class="faq-h">
+      <SectionHead title={title} soft={soft} id={`${id}-t`} />
+      <Quasor pose="auriculares" size={118} bubble="¿Dudas?" side="right" class="qz-faq" />
+    </div>
+  ) : <SectionHead title={title} soft={soft} id={`${id}-t`} />)}
   <div class="list">
     {items.map((it) => (
       <details class="it">
@@ -50,6 +58,27 @@ const { items, id = 'preguntas', title = 'Preguntas frecuentes.', soft, head = t
   .pm::after { transform: rotate(90deg); }
   .it[open] .pm::after { transform: rotate(0deg); }
   .it .body { padding: 0 0 22px; max-width: 68ch; }
+
+  /* al costado: el titular y Quasor a la izquierda, la lista numerada a la derecha */
+  .lado { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; align-items: start; }
+  .lado .faq-h { grid-column: 1 / span 4; position: sticky; top: 104px; }
+  .lado .faq-h :global(.qz-faq) { margin-top: 28px; }
+  .lado .list { grid-column: 6 / span 7; margin-top: 0; counter-reset: pq; }
+  .lado .it { counter-increment: pq; }
+  .lado summary { justify-content: flex-start; }
+  .lado summary::before { content: counter(pq, decimal-leading-zero); font: 500 12px/1 var(--mono); color: var(--ink-3); width: 28px; flex-shrink: 0; margin-right: -8px; }
+  .lado summary .pm { margin-left: auto; }
+  .lado .it[open] summary::before { color: var(--amber-text); }
+  .lado .it .body { padding-left: 44px; }
+  @media (max-width: 1023px) {
+    .lado .faq-h, .lado .list { grid-column: 1 / -1; position: static; }
+    .lado .faq-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    .lado .faq-h :global(.qz-faq) { margin-top: 0; }
+  }
+  @media (max-width: 767px) {
+    .lado .faq-h :global(.qz-faq .qz-b) { display: none; }
+    .lado .it .body { padding-left: 0; }
+  }
   /* abre y cierra suave donde el navegador lo permite (si no, como siempre) */
   @supports (interpolate-size: allow-keywords) {
     @media (prefers-reduced-motion: no-preference) {

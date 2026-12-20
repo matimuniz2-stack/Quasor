@@ -31,27 +31,30 @@ import {
   note={NOTA_DEMO}
   schema={[softwareApplication({ url: meta.url, audience: meta.audience })]}
   closing={cierre}
+  qz={{ pose: 'celular', bubble: '¡Te llegó una!' }}
 >
   <Panel slot="figure" caption="datos de ejemplo" stage label="Avisos al vendedor por una consulta nueva y por una repetida, datos de ejemplo">
     <div class="hero-fig">
-      {hero.avisos.map((a) => <Aviso {...a} />)}
+      {hero.avisos.map((a, i) => <Aviso {...a} class={`av-${i}`} />)}
     </div>
   </Panel>
 
   <!-- 2 · Tokko + Quasor (y la publicidad por propiedad) -->
-  <Bloque id="tokko" title={tokko.title} soft={tokko.soft} texto={tokko.texto} variante="dos">
+  <Bloque id="tokko" title={tokko.title} soft={tokko.soft} texto={tokko.texto} variante="dos" qz={{ pose: 'mate', bubble: 'Tokko sigue igual.' }}>
     <a slot="extra" class="link-arrow" href={tokko.link.href}><span>{tokko.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
     <Comparacion columnas={tokko.columnas} filas={tokko.filas} label="Qué hace Tokko y qué hace Quasor" />
   </Bloque>
 
   <!-- 3 · Reparto -->
-  <Bloque id="reparto" title={reparto.title} soft={reparto.soft} texto={reparto.texto} variante="figura">
+  <Bloque id="reparto" title={reparto.title} soft={reparto.soft} texto={reparto.texto} variante="figura" banda="menta" qz={{ pose: 'pulgar', bubble: 'Un toque y listo.' }}>
     <div slot="figure" class="toque">
       <h3 class="h3">{reparto.toque.title}</h3>
       {reparto.toque.texto.map((p) => <p class="body">{p}</p>)}
-      <figure class="msg">
+      <figure class="msg" data-gesto>
+        <p class="wa-h" aria-hidden="true"><span class="wa-av">J</span><span><b>Julián C.</b><small>WhatsApp</small></span></p>
         <blockquote>
-          {reparto.toque.mensaje.map((l) => <p>{l}</p>)}
+          {reparto.toque.mensaje.map((l, i) => <p style={`--i:${i}`}>{l}</p>)}
+          <span class="wa-ok" aria-hidden="true">✓✓</span>
         </blockquote>
         <figcaption class="ejemplo">el mensaje armado · datos de ejemplo</figcaption>
       </figure>
@@ -59,18 +62,18 @@ import {
   </Bloque>
 
   <!-- 4 · Seguimiento, con pedidos, tasaciones y llaves -->
-  <Bloque id="seguimiento" title={seguimiento.title} soft={seguimiento.soft} texto={seguimiento.texto} variante="dos">
-    <Etapas etapas={seguimiento.etapas} cerrada={seguimiento.cerrada} label="Etapas de fábrica de una inmobiliaria" />
+  <Bloque id="seguimiento" title={seguimiento.title} soft={seguimiento.soft} texto={seguimiento.texto} variante="dos" qz={{ pose: 'reloj', bubble: 'Esta se está enfriando.' }}>
+    <Etapas etapas={seguimiento.etapas} cerrada={seguimiento.cerrada} ficha={seguimiento.ficha} label="Etapas de fábrica de una inmobiliaria" />
     <div class="pedidos" id="pedidos"><Columnas columnas={pedidos.columnas} /></div>
   </Bloque>
 
   <!-- 5 · Informe para el propietario -->
-  <Bloque id="informe" title={informe.title} soft={informe.soft} texto={informe.texto} variante="figura">
+  <Bloque id="informe" title={informe.title} soft={informe.soft} texto={informe.texto} variante="figura" banda="cielo" qz={{ pose: 'lupa', bubble: `Lo abrió ${informe.hoja.aperturas} veces.` }}>
     <InformePropietario slot="figure" />
   </Bloque>
 
   <!-- 6 · Ventas y comisiones -->
-  <Bloque id="ventas" title={ventas.title} texto={ventas.texto} variante="figura">
+  <Bloque id="ventas" title={ventas.title} texto={ventas.texto} variante="figura" banda="crema" qz={{ pose: 'trofeo', bubble: 'Cada uno, lo suyo.' }}>
     <RepartoComision slot="figure" />
   </Bloque>
 
@@ -78,7 +81,7 @@ import {
   <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
     <div class="wrap">
       <div class="sec-in">
-        <Faq items={preguntas} />
+        <Faq items={preguntas} lado />
       </div>
     </div>
   </section>
@@ -91,12 +94,32 @@ import {
   .toque .body { margin-top: 10px; }
   .toque .h3 { margin-bottom: 2px; }
   .msg { margin: 24px 0 0; }
+  /* el chat de WhatsApp que se abre con el mensaje armado */
+  .msg { max-width: 420px; padding: 0 0 16px; border-radius: 16px; overflow: hidden; background: #efeae2; border: 1px solid rgba(20, 23, 28, .08); box-shadow: 0 10px 30px rgba(20, 23, 28, .10); }
+  .wa-h { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; background: #075e54; color: #fff; font-size: 14px; }
+  .wa-h b { display: block; font-weight: 600; line-height: 1.2; }
+  .wa-h small { display: block; font-size: 12px; opacity: .8; }
+  .wa-av { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #12b76a; font-weight: 600; }
   .msg blockquote {
-    margin: 0; padding: 14px 16px; background: var(--white); border: 1px solid var(--line);
-    border-radius: 12px 12px 12px 4px; max-width: 46ch;
+    position: relative; margin: 0 14px 0 auto; padding: 10px 12px 20px; background: #d9fdd3;
+    border-radius: 10px 2px 10px 10px; max-width: 34ch; box-shadow: 0 1px 1px rgba(20, 23, 28, .10);
   }
   .msg blockquote p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
-  .msg figcaption { display: block; margin-top: 8px; }
+  .wa-ok { position: absolute; right: 10px; bottom: 4px; font-size: 11px; letter-spacing: -2px; color: #34b7f1; }
+  .msg figcaption { padding: 0 14px; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .msg:not(:global(.in)) blockquote { opacity: 0; transform: translateY(12px) scale(.96); }
+    :global(html.js) .msg:not(:global(.in)) .wa-ok { opacity: 0; }
+    .msg:global(.in) blockquote { transition: opacity .4s var(--ease) .3s, transform .6s var(--v-spring, var(--ease)) .3s; transform-origin: right top; }
+    .msg:global(.in) .wa-ok { transition: opacity .3s 1.4s; }
+  }
+  /* los dos avisos del héroe: entra uno y después el otro */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-fig :global(.av-0) { animation: aviso .6s var(--v-spring, var(--ease)) .5s both; }
+    .hero-fig :global(.av-1) { animation: aviso .6s var(--v-spring, var(--ease)) 1.3s both; }
+  }
+  @keyframes aviso { from { opacity: 0; transform: translateY(-18px) scale(.95); } to { opacity: 1; transform: none; } }
+  .msg figcaption { display: block; margin-top: 12px; }
 
   .pedidos { margin-top: 48px; }
   @media (max-width: 767px) {

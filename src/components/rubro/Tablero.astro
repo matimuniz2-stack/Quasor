@@ -10,12 +10,12 @@ const iniciales = (n: string) => n.split(/\s+/).map((p) => p[0]).join('').replac
 ---
 <Panel caption="concesionaria · oportunidades · datos de ejemplo" fade="r" stage label="Tablero de oportunidades de una concesionaria, datos de ejemplo">
   <div class="kb">
-    {hero.tablero.map((col) => (
+    {hero.tablero.map((col, ci) => (
       <div class="kb-col">
         <p class="kb-h"><span class="kb-dot" aria-hidden="true"></span><span class="kb-e">{col.etapa}</span><span class="kb-c num">{col.tarjetas.length}</span></p>
         <ul class="kb-list">
-          {col.tarjetas.map((t) => (
-            <li class="kc">
+          {col.tarjetas.map((t, ti) => (
+            <li class="kc" style={`--i:${ci * 2 + ti}`}>
               <div class="kc-top">
                 <p class="kc-n">{t.lead}</p>
                 <span class="kc-src">{t.fuente}</span>
@@ -64,6 +64,17 @@ const iniciales = (n: string) => n.split(/\s+/).map((p) => p[0]).join('').replac
   .kc-td { width: 6px; height: 6px; border-radius: 50%; background: var(--line-2); }
   .kc-tmp.hot { color: var(--ink-2); }
   .kc-tmp.hot .kc-td { background: var(--neg); }
+  /* color por etapa, el vendedor con su color y las tarjetas que caen de a una */
+  .kb-col:nth-child(1) .kb-dot { background: #2F6BFF; }
+  .kb-col:nth-child(2) .kb-dot { background: var(--amber); }
+  .kb-col:nth-child(3) .kb-dot { background: #12B76A; }
+  .kc-av { background: #e8eefc; color: #2F6BFF; }
+  @media (prefers-reduced-motion: no-preference) {
+    .kc { animation: cae .6s var(--v-spring, var(--ease)) both; animation-delay: calc(.45s + var(--i) * .18s); }
+    .kc-tmp.hot .kc-td { animation: late 1.6s ease-in-out 1.6s infinite; }
+  }
+  @keyframes cae { from { opacity: 0; transform: translateY(-14px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+  @keyframes late { 0%, 100% { box-shadow: 0 0 0 0 rgba(179, 38, 30, .35); } 50% { box-shadow: 0 0 0 5px rgba(179, 38, 30, 0); } }
   @media (max-width: 767px) {
     .kb { grid-template-columns: repeat(3, 220px); padding: 10px; }
   }

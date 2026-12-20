@@ -10,7 +10,7 @@ import { informe } from '../../content/inmobiliarias';
 const h = informe.hoja;
 ---
 <Panel caption="inmobiliaria · informe para el propietario · datos de ejemplo" label="Informe para el propietario, datos de ejemplo">
-  <div class="inf">
+  <div class="inf" data-gesto>
     <header class="inf-h">
       <p class="inf-emp">{h.empresa}</p>
       <div class="inf-per">
@@ -84,7 +84,15 @@ const h = informe.hoja;
   .bars li { display: grid; grid-template-columns: 104px 1fr 24px; align-items: center; gap: 10px; }
   .b-l { font-size: 14px; color: var(--ink-2); white-space: nowrap; }
   .b-b { height: 8px; border-radius: 4px; background: var(--bg-2); overflow: hidden; }
-  .b-b i { display: block; height: 100%; border-radius: 4px; background: var(--ink-3); }
+  .b-b i { display: block; height: 100%; border-radius: 4px; background: var(--ink-3); transform-origin: left; }
+  .bars li:first-child .b-b i { background: var(--amber); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .inf:not(:global(.in)) .b-b i { transform: scaleX(0); }
+    .inf:global(.in) .b-b i { transition: transform 1s var(--ease); }
+    .inf:global(.in) .bars li:nth-child(2) .b-b i { transition-delay: .12s; }
+    .inf:global(.in) .bars li:nth-child(3) .b-b i { transition-delay: .24s; }
+    .inf:global(.in) .bars li:nth-child(4) .b-b i { transition-delay: .36s; }
+  }
   .b-n { font-size: 14px; text-align: right; font-weight: 600; }
   .inf-link {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0; padding: 12px 24px;

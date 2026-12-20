@@ -5,9 +5,9 @@ interface Props {
 }
 const { items } = Astro.props;
 ---
-<ul class="renglones">
-  {items.map((r) => (
-    <li><p class="h3">{r.b} <span class="cont">{r.t}</span></p></li>
+<ul class="renglones" data-gesto>
+  {items.map((r, i) => (
+    <li style={`--i:${i}`}><p class="h3">{r.b} <span class="cont">{r.t}</span></p></li>
   ))}
 </ul>
 
@@ -15,4 +15,11 @@ const { items } = Astro.props;
   .renglones { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); max-width: 860px; }
   li { padding: 18px 0; border-bottom: 1px solid var(--line); }
   .h3 { font-weight: 600; line-height: 1.45; }
+  .h3 .cont { color: var(--ink-2); font-weight: 400; }
+  li { position: relative; padding-left: 26px; }
+  li::before { content: ''; position: absolute; left: 0; top: 30px; width: 12px; height: 2px; border-radius: 2px; background: var(--amber); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .renglones:not(:global(.in)) li { opacity: 0; transform: translateX(-12px); }
+    .renglones:global(.in) li { transition: opacity .5s var(--ease), transform .6s var(--ease); transition-delay: calc(.1s + var(--i) * .15s); }
+  }
 </style>

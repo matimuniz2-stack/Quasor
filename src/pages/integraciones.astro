@@ -10,6 +10,7 @@ import Enlaces from '../components/integraciones/Enlaces.astro';
 import ResumenIntegraciones from '../components/integraciones/ResumenIntegraciones.astro';
 import { indice as x } from '../content/integraciones';
 import { NOTA_DEMO } from '../content/home';
+import Quasor from '../components/Quasor.astro';
 ---
 <Pagina
   title={x.title}
@@ -21,11 +22,13 @@ import { NOTA_DEMO } from '../content/home';
   lead={x.lead}
   note={NOTA_DEMO}
   closing={x.cierre}
+  qz={{ pose: 'corriendo', bubble: '¡Entran solas!' }}
 >
   <ResumenIntegraciones slot="figure" />
-  <section class="sec" id="lista" aria-labelledby="lista-t">
+  <section class="sec banda banda-cielo" id="lista" aria-labelledby="lista-t">
     <div class="wrap">
       <div class="sec-in">
+        <Quasor pose="senalando" size={120} bubble="Elegí la tuya." side="left" class="qz-stand qz-pag" />
         <h2 class="sr-only" id="lista-t">Qué trae cada integración</h2>
         <ListaIntegraciones />
         <div class="enl"><Enlaces links={x.enlaces} /></div>
@@ -36,7 +39,7 @@ import { NOTA_DEMO } from '../content/home';
   <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
     <div class="wrap">
       <div class="sec-in">
-        <Faq items={x.preguntas} />
+        <Faq items={x.preguntas} lado />
       </div>
     </div>
   </section>

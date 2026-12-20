@@ -87,6 +87,33 @@
 #rubros { background: var(--v-sky); }
 #novedades { margin-top: var(--sec-gap); }
 
+/* páginas internas: una sección con banda de color a todo el ancho (Bloque `banda`) */
+.sec.banda { margin-top: var(--sec-gap); padding-block: calc(var(--sec-gap) * .7); }
+.sec.banda > .wrap > .sec-in { border-top: 0; padding-top: 0; }
+.sec.banda + .sec.banda { margin-top: 0; }
+.banda-crema { background: var(--v-cream); }
+.banda-menta { background: var(--v-mint); }
+.banda-cielo { background: var(--v-sky); }
+#gerencia.banda { margin-top: var(--sec-gap); }
+.sec.banda + #gerencia.banda, #gerencia.banda + .sec.banda { margin-top: 0; }
+/* la banda de tinta de las páginas internas usa los colores de #gerencia; acá van las negritas y los links */
+#gerencia .rb-txt strong { color: #fff; }
+#gerencia .link-arrow { color: #fff; }
+#gerencia.banda > .wrap > .sec-in > .qz-stand { top: calc(var(--sec-gap) * -.8 + 3px); }
+/* banda pegada a otra banda: adentro de su color, arriba a la derecha */
+.sec.banda + .sec.banda > .wrap > .sec-in > .qz-stand { top: calc(var(--sec-gap) * -.7 + 18px); transform: none; }
+@media (max-width: 767px) {
+  /* en el celu, lugar arriba para el Quasor parado sobre la sección (que no pise la de arriba) */
+  .sec:has(> .wrap > .sec-in > .qz-pag), #gerencia.banda:has(> .wrap > .sec-in > .qz-pag) { margin-top: 150px; }
+  .sec.banda + .sec.banda, .sec.banda + #gerencia.banda, #gerencia.banda + .sec.banda { margin-top: 0; }
+  .sec.banda + .sec.banda > .wrap > .sec-in:has(> .qz-stand) { padding-top: 96px; }
+}
+.sec-in:has(> .qz-stand) { position: relative; }
+/* la primera sección después del héroe: más aire, para que Quasor no pise la figura */
+.p-hero + .sec:has(> .wrap > .sec-in > .qz-pag) { margin-top: calc(var(--sec-gap) + 70px); }
+/* en una banda, parado sobre el borde de arriba del color */
+.sec.banda > .wrap > .sec-in > .qz-stand { top: calc(var(--sec-gap) * -.7 + 3px); }
+
 /* tinta: la gerencia */
 #gerencia { background: var(--v-ink); color: var(--dk-ink); }
 #gerencia .h2 { color: #fff; }

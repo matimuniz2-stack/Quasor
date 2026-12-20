@@ -67,6 +67,21 @@ export const entrada = {
     'Si el vendedor no la contacta en el plazo que fijaste, pasa al siguiente. Abrir el WhatsApp o tocar **Llamé** la marca como contactada (salvo «Número inexistente»).',
     'Cada consulta queda en la empresa, con su historial. Si un vendedor se va, sus clientes se quedan.',
   ],
+  // El reparto en vivo (datos de ejemplo): por dónde entra cada consulta y qué parte le toca a cada vendedor.
+  reparto: {
+    canales: ['Meta Ads', 'Mercado Libre', 'Tu web', 'QR del salón'],
+    vendedores: [
+      { nombre: 'Paula G.', pct: 40 },
+      { nombre: 'Lucas R.', pct: 30 },
+      { nombre: 'Diego H.', pct: 30 },
+    ],
+    consultas: [
+      { nombre: 'Valeria P.', canal: 0 }, { nombre: 'Jorge M.', canal: 1 }, { nombre: 'Ana S.', canal: 2 },
+      { nombre: 'Nicolás B.', canal: 3 }, { nombre: 'Sofía L.', canal: 0 }, { nombre: 'Tomás G.', canal: 1 },
+      { nombre: 'Camila R.', canal: 0 }, { nombre: 'Federico A.', canal: 2 }, { nombre: 'Julieta V.', canal: 3 },
+      { nombre: 'Ramiro D.', canal: 0 },
+    ],
+  },
   links: [
     { href: '/integraciones/meta', label: 'Cómo entran las consultas de Meta' },
     { href: '/integraciones/mercado-libre', label: 'Cómo entran las de Mercado Libre' },

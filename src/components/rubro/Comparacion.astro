@@ -1,7 +1,8 @@
 ---
 // Dos columnas de texto con un filete al medio («En Tokko | En Quasor», «Hoy | Con
-// Quasor»). Es texto, no una pantalla del producto: sin íconos ni logos. En la compu es una
-// tabla; en el celu cada fila se apila (primero la de la izquierda, en gris).
+// Quasor»). Es texto, no una pantalla del producto. En la compu es una tabla; en el celu cada
+// fila se apila (primero la de la izquierda, en gris). La columna de Quasor lleva un tilde y
+// un fondo ámbar suave, y las filas entran de a una.
 interface Props {
   columnas: [string, string];
   filas: [string, string][];
@@ -9,15 +10,15 @@ interface Props {
 }
 const { columnas, filas, label } = Astro.props;
 ---
-<div class="cmp" role="table" aria-label={label ?? `${columnas[0]} y ${columnas[1]}`}>
+<div class="cmp" data-gesto role="table" aria-label={label ?? `${columnas[0]} y ${columnas[1]}`}>
   <div class="cmp-r cmp-head" role="row">
     <span class="th" role="columnheader">{columnas[0]}</span>
     <span class="th" role="columnheader">{columnas[1]}</span>
   </div>
-  {filas.map(([a, b]) => (
-    <div class="cmp-r" role="row">
+  {filas.map(([a, b], i) => (
+    <div class="cmp-r" role="row" style={`--i:${i}`}>
       <span class:list={['cmp-a', { vacia: !a }]} role="cell" data-col={columnas[0]}>{a ? a : <span class="sr-only">—</span>}</span>
-      <span class="cmp-b" role="cell" data-col={columnas[1]}>{b}</span>
+      <span class="cmp-b" role="cell" data-col={columnas[1]}><span class="tk" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{b}</span>
     </div>
   ))}
 </div>
@@ -29,7 +30,15 @@ const { columnas, filas, label } = Astro.props;
   .cmp-r > span + span { padding-left: 24px; border-left: 1px solid var(--line); }
   .cmp-head > span { padding-top: 12px; padding-bottom: 10px; }
   .cmp-a { color: var(--ink-3); }
-  .cmp-b { color: var(--ink); font-weight: 500; }
+  .cmp-b { color: var(--ink); font-weight: 500; display: flex; align-items: flex-start; gap: 10px; background: linear-gradient(90deg, rgba(255, 145, 0, .07), rgba(255, 145, 0, 0)); }
+  .cmp-head .th + .th { color: var(--amber-text); }
+  .tk { display: grid; place-items: center; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: var(--amber); color: var(--ink); flex-shrink: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .cmp:not(:global(.in)) .cmp-r:not(.cmp-head) { opacity: 0; transform: translateY(10px); }
+    .cmp:global(.in) .cmp-r { transition: opacity .5s var(--ease) calc(.15s + var(--i, 0) * 120ms), transform .6s var(--ease) calc(.15s + var(--i, 0) * 120ms); }
+    :global(html.js) .cmp:not(:global(.in)) .tk { transform: scale(0); }
+    .cmp:global(.in) .tk { transition: transform .45s var(--v-spring, var(--ease)) calc(.45s + var(--i, 0) * 120ms); }
+  }
   @media (max-width: 767px) {
     .cmp { margin-top: 28px; }
     .cmp-head { display: none; }
@@ -40,6 +49,8 @@ const { columnas, filas, label } = Astro.props;
       font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--ink-3); text-transform: lowercase;
     }
     .cmp-r > span + span { margin-top: 10px; }
+    .cmp-b { background: none; flex-wrap: wrap; }
+    .cmp-b::before { flex-basis: 100%; }
     .cmp-a.vacia { display: none; }
   }
 </style>

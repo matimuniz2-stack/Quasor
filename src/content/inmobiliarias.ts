@@ -89,6 +89,8 @@ export const seguimiento = {
   // Las etapas de fábrica, en orden. «Cerrado sin venta» va aparte.
   etapas: ['Interesado', 'Visita agendada', 'Visitó la propiedad', 'Reservó', 'Cierre en curso', 'Venta concretada'],
   cerrada: 'Cerrado sin venta',
+  // Una oportunidad de ejemplo, parada en «Visitó la propiedad».
+  ficha: { en: 2, nombre: 'Julián C. · Casa en Los Troncos', nota: '4 días sin movimiento' },
 };
 
 /* ---------------------------------------------------- 5 · pedidos y tasaciones */

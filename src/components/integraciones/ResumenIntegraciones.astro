@@ -2,7 +2,8 @@
 // Figura del hero de /integraciones: las cinco integraciones con su logo a 24 px, el
 // nombre y cada cuánto entran las consultas (sale de «Cada cuánto»). Así lo que se vino
 // a ver aparece en la primera pantalla; la tabla completa sigue abajo. En el celu no se
-// muestra: la tabla queda justo debajo del hero y diría lo mismo dos veces.
+// muestra: la tabla queda justo debajo del hero y diría lo mismo dos veces. Las filas entran
+// de a una y, cada tanto, una marca «+1 consulta» (decorativo, sin cifras).
 // Uso, en src/pages/integraciones.astro: <ResumenIntegraciones slot="figure" />
 import { Image } from 'astro:assets';
 import meta from '../../assets/logos/meta.svg';
@@ -22,10 +23,10 @@ const cuando = (t: string) => {
   return t.split(/[.;]/)[0].trim();
 };
 ---
-<figure class="ri stage" aria-label="Las integraciones de Quasor y cada cuánto entran las consultas">
+<figure class="ri stage" data-ri aria-label="Las integraciones de Quasor y cada cuánto entran las consultas">
   <ul class="panel">
-    {indice.lista.filas.map((f) => (
-      <li class:list={{ link: f.href }}>
+    {indice.lista.filas.map((f, i) => (
+      <li class:list={{ link: f.href }} style={`--i:${i}`}>
         <span class="lg" aria-hidden="true">
           {f.logo
             ? <Image src={LOGOS[f.logo as keyof typeof LOGOS]} alt="" width={24} densities={[1, 2]} loading="eager" />
@@ -35,11 +36,34 @@ const cuando = (t: string) => {
           {f.href ? <a href={f.href}>{f.nombre}</a> : <span class="nm">{f.nombre}</span>}
           <span class="cu">{cuando(f.cuando)}</span>
         </span>
+        <span class="ping" aria-hidden="true"><i></i>+1 consulta</span>
         {f.href && <span class="arr" aria-hidden="true">→</span>}
       </li>
     ))}
   </ul>
 </figure>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-ri]').forEach((fig) => {
+      const filas = [...fig.querySelectorAll<HTMLElement>('li')];
+      const orden = [0, 2, 1, 3, 0, 4, 2];
+      let k = 0;
+      let t = 0;
+      const paso = () => {
+        filas.forEach((f) => f.classList.remove('on'));
+        const f = filas[orden[k++ % orden.length] % filas.length];
+        void f.offsetWidth;
+        f.classList.add('on');
+        t = window.setTimeout(paso, 2200);
+      };
+      new IntersectionObserver((es) => es.forEach((e) => {
+        clearTimeout(t);
+        if (e.isIntersecting) t = window.setTimeout(paso, 1600);
+      })).observe(fig);
+    });
+  }
+</script>
 
 <style>
   .ri { margin: 0; padding: 28px; min-width: 0; }
@@ -52,7 +76,21 @@ const cuando = (t: string) => {
   .tx { display: flex; flex-direction: column; min-width: 0; }
   .tx a, .nm { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
   .cu { margin-top: 2px; font-size: 14px; color: var(--ink-2); }
-  .arr { margin-left: auto; color: var(--ink-3); transition: transform .2s var(--ease); }
+  .arr { margin-left: 12px; color: var(--ink-3); transition: transform .2s var(--ease); }
+  .ping {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    background: #fff0db; color: var(--amber-text); font-size: 12.5px; font-weight: 600; white-space: nowrap; opacity: 0; transform: translateX(8px) scale(.9);
+  }
+  .ping i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+  li:not(.link) .ping { margin-right: 25px; }
+  li.on .ping { animation: ping 2s var(--ease) both; }
+  li.on .lg { animation: lgpop .6s var(--v-spring, var(--ease)); border-color: var(--amber); }
+  @keyframes ping { 0% { opacity: 0; transform: translateX(8px) scale(.9); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+  @keyframes lgpop { 40% { transform: scale(1.12); } }
+  @media (prefers-reduced-motion: no-preference) {
+    li { animation: entra .6s var(--ease) both; animation-delay: calc(.4s + var(--i) * .12s); }
+  }
+  @keyframes entra { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
   /* Toda la fila lleva a la página de la integración. */
   li.link a::after { content: ''; position: absolute; inset: 0; }
   li.link:hover { background: var(--bg); }

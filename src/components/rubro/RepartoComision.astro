@@ -9,7 +9,7 @@ import { ventas } from '../../content/inmobiliarias';
 const f = ventas.ficha;
 ---
 <Panel caption="inmobiliaria · venta · datos de ejemplo" label="Reparto de la comisión de una venta, datos de ejemplo">
-  <div class="rc">
+  <div class="rc" data-gesto>
     <div class="rc-h">
       <p class="rc-tit">{f.titulo}</p>
       <p class="rc-sub">{f.propiedad}</p>
@@ -67,6 +67,14 @@ const f = ventas.ficha;
   .who { font-weight: 500 !important; color: var(--ink); }
   .rol { color: var(--ink-2); }
   tfoot th, tfoot td { font-weight: 600 !important; color: var(--ink); border-bottom: 0 !important; padding-top: 12px; padding-bottom: 14px; }
+  tfoot td:last-child { color: var(--amber-text); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .rc:not(:global(.in)) tbody tr, :global(html.js) .rc:not(:global(.in)) tfoot tr { opacity: 0; transform: translateX(-10px); }
+    .rc:global(.in) tbody tr, .rc:global(.in) tfoot tr { transition: opacity .45s var(--ease), transform .55s var(--ease); }
+    .rc:global(.in) tbody:nth-of-type(2) tr { transition-delay: .25s; }
+    .rc:global(.in) tbody:nth-of-type(3) tr { transition-delay: .5s; }
+    .rc:global(.in) tfoot tr { transition-delay: .8s; }
+  }
 
   @media (max-width: 767px) {
     .rc { padding: 18px 16px 6px; }

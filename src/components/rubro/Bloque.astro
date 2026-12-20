@@ -7,7 +7,11 @@
 //   variante="dos"    · el texto en dos columnas debajo del titular.
 // Slots: `figure` (solo en «figura»), `extra` (debajo del texto: links, citas) y el default
 // (debajo de todo, a lo ancho: tablas de texto, columnas).
+// `banda` pinta la sección a todo el ancho (viva.css) y `qz` para a Quasor sobre la sección,
+// arriba a la derecha, con su globo.
 import SectionHead from '../SectionHead.astro';
+import Quasor from '../Quasor.astro';
+import type { Pose } from '../../lib/quasor';
 import { md } from './md';
 
 interface Props {
@@ -18,17 +22,20 @@ interface Props {
   texto?: string[];
   variante?: 'figura' | 'lado' | 'dos';
   ancha?: boolean;
+  banda?: 'crema' | 'menta' | 'cielo' | 'tinta';
+  qz?: { pose: Pose; bubble?: string; size?: number };
 }
-const { id, label, title, soft, texto = [], variante = 'lado', ancha = false } = Astro.props;
+const { id, label, title, soft, texto = [], variante = 'lado', ancha = false, banda, qz } = Astro.props;
 const tid = `${id}-t`;
 const hasFig = variante === 'figura' && Astro.slots.has('figure');
 const hasExtra = Astro.slots.has('extra');
 const mitad = Math.ceil(texto.length / 2);
 const cols = variante === 'dos' ? [texto.slice(0, mitad), texto.slice(mitad)] : [texto];
 ---
-<section class="sec" id={id} aria-labelledby={tid}>
+<section class:list={['sec', banda && ['banda', `banda-${banda}`]]} id={id} aria-labelledby={tid}>
   <div class="wrap">
     <div class="sec-in">
+      {qz && <Quasor pose={qz.pose} size={qz.size ?? 120} bubble={qz.bubble} side="left" class="qz-stand qz-pag" />}
       {variante === 'lado' && texto.length > 0 ? (
         <SectionHead label={label?.toLowerCase()} title={title} soft={soft} id={tid}>
           {texto.map((p) => <p class="rb-p" set:html={md(p)} />)}

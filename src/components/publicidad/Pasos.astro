@@ -1,14 +1,17 @@
 ---
 // Pasos numerados en columnas (número en mono, titular y texto), sobre un filete.
-// «Cómo se mide» en /medir-publicidad y «Cómo trabajamos» en /a-medida.
+// «Cómo se mide» en /medir-publicidad y «Cómo trabajamos» en /a-medida. Con `iconos` (trazos
+// SVG de 24 × 24), cada paso lleva el suyo. El filete de arriba se pinta de a uno al entrar.
 interface Props {
   pasos: { n?: string; title: string; text: string }[];
+  iconos?: string[];
 }
-const { pasos } = Astro.props;
+const { pasos, iconos } = Astro.props;
 ---
-<ol class="pasos" style={`--n:${pasos.length}`}>
+<ol class="pasos" data-gesto style={`--n:${pasos.length}`}>
   {pasos.map((p, i) => (
-    <li>
+    <li style={`--i:${i}`}>
+      {iconos?.[i] && <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" set:html={iconos[i]} /></span>}
       <p class="meta k">{p.n ?? String(i + 1).padStart(2, '0')}</p>
       <h3 class="h3">{p.title}</h3>
       <p class="body">{p.text}</p>
@@ -18,7 +21,16 @@ const { pasos } = Astro.props;
 
 <style>
   .pasos { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; }
-  li { padding-top: 18px; border-top: 1px solid var(--ink); }
+  li { position: relative; padding-top: 18px; border-top: 1px solid var(--ink); }
+  li::before { content: ''; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--amber); transform-origin: left; }
+  .ic { float: right; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 0 8px 12px; border-radius: 12px; background: #fff0db; color: var(--amber-text); }
+  .ic svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .pasos:not(:global(.in)) li::before { transform: scaleX(0); }
+    :global(html.js) .pasos:not(:global(.in)) .ic { opacity: 0; transform: scale(.6) rotate(-12deg); }
+    .pasos:global(.in) li::before { transition: transform .8s var(--ease); transition-delay: calc(.15s + var(--i) * .35s); }
+    .pasos:global(.in) .ic { transition: opacity .4s var(--ease), transform .6s var(--v-spring, var(--ease)); transition-delay: calc(.35s + var(--i) * .35s); }
+  }
   .k { margin: 0; }
   .h3 { margin-top: 10px; text-wrap: balance; }
   .body { margin-top: 8px; font-size: 15.5px; max-width: 36ch; }
@@ -27,6 +39,8 @@ const { pasos } = Astro.props;
     li { display: grid; grid-template-columns: 48px 1fr; column-gap: 8px; padding: 18px 0; border-top: 1px solid var(--line); }
     li:last-child { border-bottom: 1px solid var(--line); }
     .k { grid-row: span 2; padding-top: 3px; }
+    .ic { grid-column: 2; float: none; margin: 0 0 10px; }
+    li::before { display: none; }
     .h3 { margin-top: 0; }
     .body { max-width: 60ch; }
   }

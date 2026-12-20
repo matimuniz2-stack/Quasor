@@ -13,6 +13,7 @@ import Columnas from '../components/rubro/Columnas.astro';
 import Tablero from '../components/rubro/Tablero.astro';
 import Presupuesto from '../components/rubro/Presupuesto.astro';
 import Terminal from '../components/rubro/Terminal.astro';
+import RepartoVivo from '../components/rubro/RepartoVivo.astro';
 import YaLoUsan from '../components/integraciones/YaLoUsan.astro';
 import { softwareApplication } from '../lib/schema';
 import { NOTA_DEMO } from '../content/home';
@@ -32,11 +33,13 @@ import {
   note={NOTA_DEMO}
   schema={[softwareApplication({ url: meta.url, audience: meta.audience })]}
   closing={cierre}
+  qz={{ pose: 'senalando', bubble: 'Esta está caliente.' }}
 >
   <Tablero slot="figure" />
 
   <!-- 2 · Entrada y reparto -->
-  <Bloque id="reparto" title={entrada.title} soft={entrada.soft} texto={entrada.texto} variante="dos">
+  <Bloque id="reparto" title={entrada.title} soft={entrada.soft} texto={entrada.texto} variante="figura" qz={{ pose: 'megafono', bubble: '¡Consulta nueva!' }}>
+    <RepartoVivo slot="figure" {...entrada.reparto} />
     <ul slot="extra" class="links">
       {entrada.links.map((l) => (
         <li><a class="link-arrow" href={l.href}><span>{l.label}</span><span class="arr" aria-hidden="true">→</span></a></li>
@@ -45,7 +48,7 @@ import {
   </Bloque>
 
   <!-- 3 · Presupuestos, con plan de ahorro y leasing -->
-  <Bloque id="presupuestos" title={presupuesto.title} soft={presupuesto.soft} texto={presupuesto.texto} variante="figura" ancha>
+  <Bloque id="presupuestos" title={presupuesto.title} soft={presupuesto.soft} texto={presupuesto.texto} variante="figura" ancha banda="menta" qz={{ pose: 'sorpresa', bubble: '¡Lo está mirando!' }}>
     <figure slot="extra" class="aviso">
       <Aviso {...presupuesto.aviso} />
       <figcaption class="ejemplo">el aviso al vendedor · datos de ejemplo</figcaption>
@@ -54,7 +57,7 @@ import {
   </Bloque>
 
   <!-- 4 · Permuta, boleto y venta -->
-  <Bloque id="permuta" title={permuta.title} soft={permuta.soft}>
+  <Bloque id="permuta" title={permuta.title} soft={permuta.soft} qz={{ pose: 'pulgar', bubble: 'Todo en la misma ficha.' }}>
     <Columnas columnas={permuta.columnas} unidas />
     <div class="medio">
       <DemoButton lugar="concesionarias-medio" rubro="concesionaria" />
@@ -62,13 +65,13 @@ import {
   </Bloque>
 
   <!-- 5 · Gerencia y el reporte para la terminal -->
-  <Bloque id="gerencia" title={gerencia.title} soft={gerencia.soft} texto={gerencia.texto} variante="figura">
+  <Bloque id="gerencia" title={gerencia.title} soft={gerencia.soft} texto={gerencia.texto} variante="figura" banda="tinta" qz={{ pose: 'lupa', bubble: '¿Quién no contestó?' }}>
     <a slot="extra" class="link-arrow" href={gerencia.link.href}><span>{gerencia.link.label}</span><span class="arr" aria-hidden="true">→</span></a>
     <Terminal slot="figure" />
   </Bloque>
 
   <!-- 6 · Oficial, grupo multimarca o agencia de usados, y quién lo usa -->
-  <Bloque id="tipos" title={tipos.title}>
+  <Bloque id="tipos" title={tipos.title} banda="cielo" qz={{ pose: 'saludando', bubble: 'Una o varias marcas.' }}>
     <Columnas columnas={tipos.columnas} />
     <div class="giama" id="clientes"><YaLoUsan label={clientes.label} texto={clientes.text} clientes={clientes.clientes} /></div>
   </Bloque>
@@ -77,7 +80,7 @@ import {
   <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
     <div class="wrap">
       <div class="sec-in">
-        <Faq items={preguntas} />
+        <Faq items={preguntas} lado />
       </div>
     </div>
   </section>
