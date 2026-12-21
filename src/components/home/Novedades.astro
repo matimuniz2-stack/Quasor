@@ -1,242 +1,61 @@
 ---
-// «Lo último que salió»: la prueba de que el producto está vivo. Todo sale de
-// content/novedades.json.
-// A la izquierda, el ritmo: cuántos cambios trajo cada una de las últimas versiones, en
-// barras apiladas (novedades en ámbar, arreglos y ajustes en verde agua), con el total
-// grande arriba. Al pasar por una barra se ve su detalle y se marcan sus filas en la lista.
-// A la derecha, algunas de esas novedades, con un filtro por rubro (las «para todos» van
-// en los dos) y las primeras 6 a la vista. Sin JS se ven todas, sin filtro.
+// «Lo último que salió»: seis novedades del producto en tarjetas, con el rubro al que le
+// sirven. Todo sale de content/novedades.json, sin fechas, versiones ni cantidades: acá
+// importa qué puede hacer el que lo usa, no cómo trabajamos adentro.
 import SectionHead from '../SectionHead.astro';
 import Quasor from '../Quasor.astro';
 import { puesta } from '../../content/home';
 import novedades from '../../content/novedades.json';
 
-type Cabecera = { title: string; soft?: string; text?: string };
-const n: Cabecera = (puesta as { novedades?: Cabecera }).novedades ?? { title: 'Lo último que salió' };
-const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-const parte = (iso: string) => iso.split('-').map(Number);
-const fecha = (iso: string) => { const [y, m, d] = parte(iso); return `${d} ${MESES[m - 1]} ${y}`; };
-const corta = (iso: string) => { const [, m, d] = parte(iso); return `${d} ${MESES[m - 1]}`; };
-const larga = (iso: string) => { const [, m, d] = parte(iso); return `${d} de ${MESES_L[m - 1]}`; };
-
-const vs = novedades.versiones;
-const totN = vs.reduce((a, v) => a + v.novedades, 0);
-const totA = vs.reduce((a, v) => a + v.arreglos, 0);
-const maxT = Math.max(...vs.map((v) => v.novedades + v.arreglos));
-const desde = vs[0].fecha, hasta = vs[vs.length - 1].fecha;
-const anio = parte(hasta)[0];
-const VISIBLES = 6;
-const cuenta = (r: string) => novedades.items.filter((it) => it.rubro === 'todos' || it.rubro === r).length;
-const FILTROS = [
-  { r: 'todos', label: 'Todas', n: novedades.items.length },
-  { r: 'inmobiliarias', label: 'Inmobiliarias', n: cuenta('inmobiliarias') },
-  { r: 'concesionarias', label: 'Concesionarias', n: cuenta('concesionarias') },
-];
+const n = puesta.novedades;
+// Íconos de línea de 24 px, uno por novedad (`icono` en el JSON).
+const ICONOS: Record<string, string> = {
+  anuncio: '<path d="M4 10v4a1 1 0 0 0 1 1h2l8 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M18.5 9a4 4 0 0 1 0 6"/>',
+  presupuesto: '<path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>',
+  casas: '<path d="M3 11.5 9 6l6 5.5V20H3Z"/><path d="M12.5 8.8 15 6.5l6 5.5V20h-6M8 20v-4h2v4"/>',
+  pase: '<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
+  auto: '<path d="M4 16v-3.5l2-5A2 2 0 0 1 7.9 6h8.2A2 2 0 0 1 18 7.5l2 5V16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM4.5 12h15"/><path d="M6.5 17v2M17.5 17v2M7.5 14.5h1M15.5 14.5h1"/>',
+  vuelve: '<path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4.3l2.8 1.7"/>',
+};
 ---
 <section class="sec" id="novedades" aria-labelledby="novedades-t">
   <div class="wrap">
     <div class="sec-in">
       <Quasor pose="megafono" size={136} bubble="Hay novedades." side="left" class="qz-stand" />
-      <SectionHead title={n.title.replace(/\.?$/, '.')} soft={n.soft} id="novedades-t">
-        {n.text && <p>{n.text}</p>}
+      <SectionHead title={n.title} soft={n.soft} id="novedades-t">
+        <p>{n.text}</p>
       </SectionHead>
 
-      <div class="nv" data-nv data-visibles={VISIBLES}>
-        <figure class="ritmo" data-gesto>
-          <p class="r-big"><span class="cifra">{totN + totA}</span><span class="r-que">cambios en {vs.length} versiones, del {larga(desde)} al {larga(hasta)} de {anio}.</span></p>
-          <ul class="ley" aria-hidden="true">
-            <li><i class="sw n"></i>Novedades <b>{totN}</b></li>
-            <li><i class="sw a"></i>Arreglos y ajustes <b>{totA}</b></li>
-          </ul>
-          <div class="plot" aria-hidden="true">
-            {vs.map((v, i) => {
-              const t = v.novedades + v.arreglos;
-              return (
-                <div class="col" data-v={v.v} style={`--i:${i}`} data-tip={`Versión ${v.v} · ${corta(v.fecha)}`} data-tn={v.novedades} data-ta={v.arreglos}>
-                  <span class:list={['tot', { max: t === maxT }]}>{t}</span>
-                  <span class="bar" style={`--h:${(t / maxT).toFixed(3)}`}>
-                    <span class="seg n" style={`flex-grow:${v.novedades}`}></span>
-                    <span class="seg a" style={`flex-grow:${v.arreglos}`}></span>
-                  </span>
-                  <span class="x"><b>{v.v}</b><span>{corta(v.fecha)}</span></span>
-                </div>
-              );
-            })}
-            <div class="tip" role="presentation"><b class="tip-t"></b><span><i class="sw n"></i><span class="tip-n"></span> novedades</span><span><i class="sw a"></i><span class="tip-a"></span> arreglos</span></div>
-          </div>
-          <div class="sr-only"><table>
-            <caption>Cambios por versión</caption>
-            <thead><tr><th scope="col">Versión</th><th scope="col">Fecha</th><th scope="col">Novedades</th><th scope="col">Arreglos y ajustes</th></tr></thead>
-            <tbody>{vs.map((v) => <tr><th scope="row">{v.v}</th><td>{fecha(v.fecha)}</td><td>{v.novedades}</td><td>{v.arreglos}</td></tr>)}</tbody>
-          </table></div>
-        </figure>
-
-        <div class="lista-w">
-          <div class="fil" role="group" aria-label="Ver novedades de">
-            {FILTROS.map((f, i) => (
-              <button type="button" data-r={f.r} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label} <span class="fn">{f.n}</span></button>
-            ))}
-          </div>
-          <ul class="lista">
-            {novedades.items.map((it) => (
-              <li data-r={it.rubro} data-v={it.v}>
-                <span class="li-m">
-                  <time class="meta" datetime={it.fecha}>{fecha(it.fecha)}</time>
-                  <span class="meta ver">v{it.v}</span>
-                  <span class="meta rub" data-r={it.rubro}>{it.rubro === 'todos' ? 'para todos' : it.rubro}</span>
-                </span>
-                <p>{it.texto}</p>
-              </li>
-            ))}
-          </ul>
-          <button type="button" class="mas" hidden>Ver <span class="mas-n"></span> más</button>
-        </div>
-      </div>
+      <ul class="nv">
+        {novedades.items.map((it) => (
+          <li data-r={it.rubro}>
+            <span class="top">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={ICONOS[it.icono]} /></span>
+              <span class="meta rub" data-r={it.rubro}>{it.rubro === 'todos' ? 'para todos' : it.rubro}</span>
+            </span>
+            <h3 class="h3">{it.titulo}</h3>
+            <p>{it.texto}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
 
-<script>
-  document.querySelectorAll<HTMLElement>('[data-nv]').forEach((root) => {
-    const VIS = Number(root.dataset.visibles || 6);
-    const items = Array.from(root.querySelectorAll<HTMLElement>('.lista li'));
-    const fbtns = Array.from(root.querySelectorAll<HTMLButtonElement>('.fil button'));
-    const mas = root.querySelector<HTMLButtonElement>('.mas')!;
-    const masN = mas.querySelector<HTMLElement>('.mas-n')!;
-    const cols = Array.from(root.querySelectorAll<HTMLElement>('.col'));
-    const plot = root.querySelector<HTMLElement>('.plot')!;
-    const tip = root.querySelector<HTMLElement>('.tip')!;
-    let rubro = 'todos', todas = false;
-
-    function pintar() {
-      const del = items.filter((li) => rubro === 'todos' || li.dataset.r === 'todos' || li.dataset.r === rubro);
-      items.forEach((li) => { li.hidden = !del.includes(li); });
-      del.forEach((li, k) => { if (!todas && k >= VIS) li.hidden = true; });
-      const resto = todas ? 0 : Math.max(0, del.length - VIS);
-      mas.hidden = resto === 0;
-      masN.textContent = String(resto);
-    }
-    fbtns.forEach((b) => b.addEventListener('click', () => {
-      rubro = b.dataset.r || 'todos';
-      fbtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      pintar();
-    }));
-    mas.addEventListener('click', () => { todas = true; pintar(); });
-    root.classList.add('listo');
-    pintar();
-
-    // una barra: su detalle arriba y sus filas marcadas en la lista
-    function marcar(v: string | null) {
-      cols.forEach((c) => c.classList.toggle('on', c.dataset.v === v));
-      root.classList.toggle('marca', !!v);
-      items.forEach((li) => li.classList.toggle('es', li.dataset.v === v));
-      if (!v) { tip.classList.remove('ve'); return; }
-      const c = cols.find((x) => x.dataset.v === v)!;
-      tip.querySelector('.tip-t')!.textContent = c.dataset.tip || '';
-      tip.querySelector('.tip-n')!.textContent = c.dataset.tn || '';
-      tip.querySelector('.tip-a')!.textContent = c.dataset.ta || '';
-      const p = plot.getBoundingClientRect(), b = c.querySelector('.bar')!.getBoundingClientRect();
-      const x = Math.min(Math.max(b.left - p.left + b.width / 2, 70), p.width - 70);
-      tip.style.left = `${x.toFixed(1)}px`;
-      tip.style.top = `${(b.top - p.top - 30).toFixed(1)}px`;
-      tip.classList.add('ve');
-    }
-    cols.forEach((c) => {
-      c.addEventListener('pointerenter', () => marcar(c.dataset.v || null));
-      c.addEventListener('click', () => marcar(c.dataset.v || null));
-    });
-    plot.addEventListener('pointerleave', () => marcar(null));
-    items.forEach((li) => {
-      li.addEventListener('pointerenter', () => cols.forEach((c) => c.classList.toggle('on', c.dataset.v === li.dataset.v)));
-      li.addEventListener('pointerleave', () => { if (!root.classList.contains('marca')) cols.forEach((c) => c.classList.remove('on')); });
-    });
-  });
-</script>
-
 <style>
-  .nv { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; margin-top: 40px; align-items: start; }
+  .nv { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 40px 0 0; padding: 0; }
+  .nv li { display: flex; flex-direction: column; padding: 20px 22px 24px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-panel); --c: var(--amber-text); --f: #fff0db; }
+  .nv li[data-r='inmobiliarias'] { --c: #006f6f; --f: #e0f5f5; }
+  .nv li[data-r='concesionarias'] { --c: #1f4fd1; --f: #e6edff; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--f); color: var(--c); }
+  .nv .h3 { margin: 20px 0 0; font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+  .nv p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
 
-  /* el ritmo */
-  .ritmo { grid-column: 1 / span 5; margin: 0; padding: 28px 28px 58px; border-radius: var(--r-panel); background: var(--white); border: 1px solid var(--line); position: sticky; top: 96px; }
-  .r-big { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-  .r-que { font-size: 15px; line-height: 1.45; color: var(--ink-2); max-width: 30ch; }
-  .ley { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; padding: 0; font-size: 13px; color: var(--ink-2); }
-  .ley li { display: inline-flex; align-items: center; gap: 7px; }
-  .ley b { color: var(--ink); font-weight: 600; }
-  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
-  .sw.n, .seg.n { background: var(--amber); }
-  .sw.a, .seg.a { background: var(--v-teal); }
-
-  .plot { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-items: end; height: 200px; margin-top: 22px; padding-top: 26px; border-bottom: 1px solid var(--line-2); }
-  .col { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; cursor: default; }
-  .tot { font: 600 12px/1 var(--mono); color: var(--ink-3); margin-bottom: 6px; opacity: 0; transition: opacity .25s var(--ease); }
-  .tot.max, .col:global(.on) .tot { opacity: 1; }
-  .tot.max { color: var(--ink); }
-  .bar { display: flex; flex-direction: column; gap: 2px; width: min(30px, 70%); height: calc(var(--h) * 150px); transform-origin: bottom; transition: opacity .25s var(--ease); }
-  .seg { display: block; min-height: 2px; }
-  .seg.n { border-radius: 4px 4px 0 0; }
-  .seg.a { border-radius: 0; }
-  .x { position: absolute; top: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 8px; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
-  .x b { font: 600 12px/1 var(--mono); color: var(--ink-2); }
-  :global(.marca) .col:not(:global(.on)) .bar { opacity: .35; }
-  .col:global(.on) .x b { color: var(--ink); }
-
-  .tip {
-    position: absolute; left: 0; top: 0; z-index: 2; transform: translate(-50%, -100%); pointer-events: none; opacity: 0;
-    display: flex; flex-direction: column; gap: 4px; padding: 9px 11px; border-radius: 10px; background: var(--ink); color: #fff;
-    font-size: 12.5px; white-space: nowrap; box-shadow: 0 10px 24px -12px rgba(20, 23, 28, .5); transition: opacity .2s var(--ease);
-  }
-  .tip:global(.ve) { opacity: 1; }
-  .tip span { display: inline-flex; align-items: center; gap: 6px; }
-  .tip-t { font-weight: 600; }
-
-  /* la lista */
-  .lista-w { grid-column: 7 / span 6; min-width: 0; }
-  .fil { display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  :global(.listo) .fil { display: flex; }
-  .fil button {
-    display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; cursor: pointer;
-    font: 600 13.5px/1 var(--sans); color: var(--ink-2); background: var(--white); border: 1px solid var(--line);
-    transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
-  }
-  .fil button:hover { border-color: var(--line-2); color: var(--ink); }
-  .fil button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .fil button:focus-visible, .mas:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-  .fn { font: 500 11.5px/1 var(--mono); color: var(--ink-3); }
-  .fil button[aria-pressed="true"] .fn { color: #c9ccd2; }
-
-  .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .lista li { padding: 16px 0 17px; border-bottom: 1px solid var(--line); transition: background-color .25s var(--ease), box-shadow .25s var(--ease); }
-  /* .rv (viva.ts) las hace subir de a una: se suma el fondo de la fila marcada */
-  .lista li:global(.rv) { transition: opacity .7s var(--ease) calc(var(--i, 0) * 90ms), transform .9s var(--ease) calc(var(--i, 0) * 90ms), background-color .25s var(--ease), box-shadow .25s var(--ease); }
-  .lista li:global(.es) { background: #fff6ea; box-shadow: -12px 0 0 #fff6ea, 12px 0 0 #fff6ea; }
-  .li-m { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-  .ver { padding: 2px 7px; border-radius: 999px; background: var(--bg-2); color: var(--ink-2); }
-  .lista p { margin: 8px 0 0; font-size: 16.5px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
-  .mas {
-    margin-top: 14px; padding: 10px 16px; border-radius: 999px; cursor: pointer; font: 600 14px/1 var(--sans);
-    color: var(--ink); background: transparent; border: 1px solid var(--line-2);
-  }
-  .mas:hover { background: var(--white); }
-
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) .ritmo:not(:global(.in)) .bar { transform: scaleY(0); }
-    .ritmo:global(.in) .bar { transition: transform .8s cubic-bezier(.3, .7, .25, 1) calc(.2s + var(--i) * 80ms), opacity .25s var(--ease); }
-  }
-
-  @media (max-width: 1023px) {
-    .ritmo { grid-column: 1 / -1; position: static; }
-    .r-big { flex-direction: row; align-items: center; gap: 16px; }
-    .lista-w { grid-column: 1 / -1; }
-  }
+  @media (max-width: 1023px) { .nv { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 767px) {
-    .nv { margin-top: 28px; row-gap: 24px; }
-    .ritmo { padding: 20px 16px 54px; }
-    .r-big { flex-direction: column; align-items: flex-start; gap: 6px; }
-    .plot { height: 190px; gap: 6px; }
-    .bar { height: calc(var(--h) * 120px); }
-    .x { font-size: 10.5px; }
-    .lista p { font-size: 16px; }
+    .nv { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+    .nv li { padding: 16px 16px 18px; }
+    .nv .h3 { margin-top: 14px; }
   }
 </style>

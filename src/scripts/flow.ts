@@ -2,7 +2,8 @@
 // Cada punto es una consulta: sale de la tarjeta de su canal (con el color del canal), pasa por el
 // reparto y sale por el carril de un vendedor, según su porcentaje (round-robin
 // ponderado, el mismo criterio que usa el CRM). Algunas terminan en venta (en ámbar).
-// Hover o tap muestra la consulta. Con prefers-reduced-motion queda una foto fija en
+// Con el mouse quieto (o un tap) muestra la consulta más cercana y se queda en ella hasta que
+// te alejás. Con prefers-reduced-motion queda una foto fija en
 // SVG con las pelotitas a mitad de camino. Se pausa sola fuera de pantalla y con la
 // pestaña oculta, y tiene un botón visible de pausa.
 // Arranca después del primer pintado (src/components/home/Hero.astro): no pesa en el LCP.
@@ -57,7 +58,8 @@ export function initFlow(host: HTMLElement) {
 
   /* ---------------- partículas ---------------- */
   const small = Math.min(innerWidth, screen.width || innerWidth) < 760;
-  const N = small || COARSE ? 380 : 900;
+  // Menos puntos y más grandes: cada uno se distingue y se puede señalar.
+  const N = small || COARSE ? 240 : 460;
   const f = () => new Float32Array(N);
   const sA = f(), sB = f(), sC = f(), sD = f(), sE = f(), phase = f(), speed = f(), tscale = new Float32Array(N).fill(1);
   const lane = new Int8Array(N).fill(-1), src = new Uint8Array(N), isSale = new Uint8Array(N);
@@ -122,7 +124,7 @@ export function initFlow(host: HTMLElement) {
   let time = 0;
   function flow(i: number, t: number, o: Float32Array) {
     const ph = phase[i], s = src[i], c = srcCol[s];
-    let x: number, y: number, a: number, sz = (G.small ? 3.2 : 3.6) + sB[i] * 2.4, r = c[0], g = c[1], b = c[2];
+    let x: number, y: number, a: number, sz = (G.small ? 3.8 : 4.8) + sB[i] * 2.8, r = c[0], g = c[1], b = c[2];
     if (ph < IN_SHARE) {
       const u0 = ph / IN_SHARE, u = Math.pow(u0, 1.2), iu = 1 - u;
       const x0 = OX[s] + sB[i] * 6, y0 = OY[s] + (sA[i] - 0.5) * OH[s] * 0.5;
@@ -200,7 +202,10 @@ export function initFlow(host: HTMLElement) {
     SPR.set(c, sp);
     return sp;
   }
-  let hover = -1;
+  // La consulta señalada queda clavada donde estaba (hx, hy); al soltarla vuelve a su
+  // recorrido de a poco (back), sin saltar.
+  let hover = -1, hx = 0, hy = 0;
+  let back = -1, bx = 0, by = 0, bk = 0;
   function draw() {
     if (!ctx) return;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -208,6 +213,8 @@ export function initFlow(host: HTMLElement) {
     if (railPath) { ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(20,23,28,.1)'; ctx.lineWidth = 1; ctx.stroke(railPath); }
     for (let i = 0; i < N; i++) {
       flow(i, time, O);
+      if (i === hover) { O[0] = hx; O[1] = hy; }
+      else if (i === back) { O[0] += (bx - O[0]) * bk; O[1] += (by - O[1]) * bk; }
       sx[i] = O[0]; sy[i] = O[1]; alp[i] = O[3];
       if (O[3] < 0.012 || i === hover || i === hl) continue;
       const d = O[2], h = d / 2;
@@ -225,8 +232,8 @@ export function initFlow(host: HTMLElement) {
     if (hover >= 0) {
       const x = sx[hover], y = sy[hover], c = colorOf(hover), TAU = Math.PI * 2;
       ctx.globalAlpha = 1; ctx.fillStyle = c; ctx.strokeStyle = c; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(x, y, 4.5, 0, TAU); ctx.fill();
-      ctx.beginPath(); ctx.arc(x, y, 9, 0, TAU); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, 6, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, 12, 0, TAU); ctx.stroke();
     }
     ctx.globalAlpha = 1;
   }
@@ -412,6 +419,7 @@ export function initFlow(host: HTMLElement) {
     if (COARSE && (odd = !odd)) { raf = requestAnimationFrame(frame); return; }
     const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000)); last = now;
     time += dt;
+    if (back >= 0 && (bk = Math.max(0, bk - dt * 1.6)) === 0) back = -1;
     for (let i = 0; i < N; i++) {
       phase[i] += dt * speed[i] * tscale[i];
       if (phase[i] >= 1) { phase[i] -= 1; lane[i] = -1; }
@@ -463,7 +471,8 @@ export function initFlow(host: HTMLElement) {
   /* ---------------- consulta bajo el mouse o el dedo ---------------- */
   function pick(x: number, y: number, rad: number) {
     let best = -1, bd = rad * rad;
-    for (let i = 0; i < N; i++) { if (alp[i] < 0.3) continue; const dx = sx[i] - x, dy = sy[i] - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
+    // la que va contando Quasor no: ya lleva su nombre al lado
+    for (let i = 0; i < N; i++) { if (alp[i] < 0.3 || i === hl) continue; const dx = sx[i] - x, dy = sy[i] - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
     return best;
   }
   function info(i: number) {
@@ -478,10 +487,11 @@ export function initFlow(host: HTMLElement) {
   }
   function setHover(i: number) {
     if (i === hover) return;
-    if (hover >= 0) tscale[hover] = hover === hl ? 1.75 : 1;
+    if (hover >= 0) { tscale[hover] = 1; back = hover; bx = hx; by = hy; bk = 1; }
     hover = i;
     if (i < 0) { tipEl.classList.remove('on'); return; }
-    tscale[i] = 0.04;
+    if (back === i) back = -1;
+    hx = sx[i]; hy = sy[i]; tscale[i] = 0;
     const d = info(i);
     tipEl.style.setProperty('--c', d.color);
     tipEl.innerHTML = `<div class="fl-tip-src"><i></i>${esc(d.src)}</div><div class="fl-tip-name">${esc(d.name)}</div><div class="fl-tip-what">${esc(d.what)}</div><div class="fl-tip-x">${esc(d.extra)}</div>`;
@@ -492,18 +502,40 @@ export function initFlow(host: HTMLElement) {
     const x = sx[hover], y = sy[hover];
     const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
     let tx = x + 16, ty = y - h - 12;
+    // de este lado de Quasor, la ficha va abajo del punto y sin taparlo a él
+    if (x < G.cx && !G.small) { tx = Math.min(x - w / 2, G.cx - 70 - w); ty = y + 20; if (ty + h > H - 4) ty = y - h - 16; }
     if (tx + w > W - 4) tx = x - w - 16;
     if (ty < 4) ty = y + 16;
     tipEl.style.transform = `translate3d(${Math.max(4, tx).toFixed(1)}px,${ty.toFixed(1)}px,0)`;
   }
+  // Con el mouse, una consulta por vez: aparece cuando el mouse frena (QUIETO ms sin moverse más
+  // de 5 px) y queda hasta que te alejás SUELTA px de ella. Pasar por encima de otros puntos no
+  // la cambia.
+  const QUIETO = 110, SUELTA = 64, CERCA = 30;
   function bindPointer() {
+    let mx = 0, my = 0, ax = 0, ay = 0, timer = 0;
+    const buscar = () => {
+      timer = 0;
+      if (hover >= 0) return;
+      setHover(pick(mx, my, CERCA));
+      if (!running) draw();
+      // con el mouse quieto, espera a que pase una cerca
+      if (hover < 0 && running) timer = window.setTimeout(buscar, 160);
+    };
     host.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
       const r = host.getBoundingClientRect();
-      setHover(pick(e.clientX - r.left, e.clientY - r.top, 14));
-      if (!running) draw();
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+      if (hover >= 0) {
+        if (Math.hypot(mx - sx[hover], my - sy[hover]) <= SUELTA) return;
+        setHover(-1);
+        if (!running) draw();
+      }
+      if (timer && Math.hypot(mx - ax, my - ay) < 5) return;
+      ax = mx; ay = my;
+      clearTimeout(timer); timer = window.setTimeout(buscar, QUIETO);
     });
-    host.addEventListener('pointerleave', () => { setHover(-1); if (!running) draw(); });
+    host.addEventListener('pointerleave', () => { clearTimeout(timer); timer = 0; setHover(-1); if (!running) draw(); });
     host.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse') return;
       const r = host.getBoundingClientRect();

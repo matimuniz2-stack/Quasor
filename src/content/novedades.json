@@ -1,85 +1,41 @@
 {
-  "_nota": "Lo último que salió (home). `versiones`: las últimas versiones del CHANGELOG del CRM con cuántos puntos tiene cada una en «Novedades» y en «Arreglos y ajustes» (la 3.7 junta todo lo que salió desde la 3.6). `items`: filas elegidas a mano de esas versiones, con palabras del dueño y sin números de PR; `rubro` es todos, inmobiliarias o concesionarias. Se actualiza a mano cuando sale una versión que valga la pena contar.",
-  "versiones": [
-    { "v": "3.7", "fecha": "2026-11-27", "novedades": 21, "arreglos": 10 },
-    { "v": "3.8", "fecha": "2026-11-30", "novedades": 6, "arreglos": 17 },
-    { "v": "3.9", "fecha": "2026-12-02", "novedades": 12, "arreglos": 25 },
-    { "v": "3.10", "fecha": "2026-12-04", "novedades": 8, "arreglos": 9 },
-    { "v": "3.11", "fecha": "2026-12-06", "novedades": 9, "arreglos": 6 },
-    { "v": "3.12", "fecha": "2026-12-08", "novedades": 2, "arreglos": 18 }
-  ],
+  "_nota": "Lo último que salió (home): seis novedades elegidas a mano, contadas con palabras del cliente. `rubro` es todos, inmobiliarias o concesionarias; `icono` es uno de los de Novedades.astro. Sin fechas, números de versión ni cantidades.",
   "items": [
     {
-      "fecha": "2026-12-08",
-      "v": "3.12",
       "rubro": "todos",
-      "texto": "Una consulta de Meta que llega justo durante un reinicio del servidor ya no se pierde."
+      "icono": "anuncio",
+      "titulo": "De qué anuncio vino",
+      "texto": "Lo ves en cada consulta, y filtrás consultas, oportunidades y ventas por campaña, conjunto y anuncio."
     },
     {
-      "fecha": "2026-12-08",
-      "v": "3.12",
-      "rubro": "todos",
-      "texto": "Dos empresas pueden compartir una misma página de Meta: según lo que la persona responde en el formulario, la consulta va a una o a la otra."
-    },
-    {
-      "fecha": "2026-12-08",
-      "v": "3.12",
       "rubro": "concesionarias",
-      "texto": "Al cerrar una venta, el usado que entrega el cliente se elige con su foto y su tasación, y no se puede descontar dos veces."
+      "icono": "presupuesto",
+      "titulo": "Un presupuesto, varias opciones",
+      "texto": "Un mismo auto puede ir a la vez con precio, planes de ahorro y leasing."
     },
     {
-      "fecha": "2026-12-06",
-      "v": "3.11",
-      "rubro": "todos",
-      "texto": "Ves de qué anuncio vino cada consulta y filtrás consultas, oportunidades y ventas por campaña, conjunto y anuncio."
-    },
-    {
-      "fecha": "2026-12-06",
-      "v": "3.11",
-      "rubro": "concesionarias",
-      "texto": "En el presupuesto, un mismo auto puede ir a la vez con precio, planes de ahorro y leasing."
-    },
-    {
-      "fecha": "2026-12-06",
-      "v": "3.11",
-      "rubro": "todos",
-      "texto": "Un vendedor le puede pasar sus consultas a otro, y desde Roles elegís a quién: a cualquiera, a los de su sucursal o a los de su equipo."
-    },
-    {
-      "fecha": "2026-12-06",
-      "v": "3.11",
-      "rubro": "concesionarias",
-      "texto": "Cada marca que vendés tiene su logo y sus cuentas bancarias, y el boleto sale con los datos de pago de la marca del 0 km."
-    },
-    {
-      "fecha": "2026-12-04",
-      "v": "3.10",
-      "rubro": "concesionarias",
-      "texto": "La solicitud de reserva de la unidad sale numerada desde la consulta, el presupuesto o al pasar la tarjeta a Reservó, y se manda por WhatsApp."
-    },
-    {
-      "fecha": "2026-12-02",
-      "v": "3.9",
-      "rubro": "concesionarias",
-      "texto": "Gerencia arma el reporte para la terminal: consultas digitales y de salón, boletos, financiaciones y test drives del período, listo para copiar."
-    },
-    {
-      "fecha": "2026-12-02",
-      "v": "3.9",
       "rubro": "inmobiliarias",
-      "texto": "Quasor IA suma a la oportunidad propiedades de otras inmobiliarias, con la fecha de la visita."
+      "icono": "casas",
+      "titulo": "Propiedades de otras inmobiliarias",
+      "texto": "Quasor IA las suma a la oportunidad, con la fecha de la visita."
     },
     {
-      "fecha": "2026-11-30",
-      "v": "3.8",
+      "rubro": "todos",
+      "icono": "pase",
+      "titulo": "Consultas que cambian de manos",
+      "texto": "Un vendedor le puede pasar sus consultas a otro. Vos elegís a quién: a cualquiera, a los de su sucursal o a los de su equipo."
+    },
+    {
+      "rubro": "concesionarias",
+      "icono": "auto",
+      "titulo": "El usado que te entregan",
+      "texto": "Al cerrar una venta, lo elegís con su foto y su tasación."
+    },
+    {
       "rubro": "inmobiliarias",
+      "icono": "vuelve",
+      "titulo": "Segundas visitas",
       "texto": "Si el cliente vuelve a ver la misma propiedad, Quasor IA suma la revisita sin abrir otra oportunidad."
-    },
-    {
-      "fecha": "2026-11-30",
-      "v": "3.8",
-      "rubro": "todos",
-      "texto": "«No atendió» y «Ocupado» también cuentan como contacto y frenan el reloj del primer contacto."
     }
   ]
 }

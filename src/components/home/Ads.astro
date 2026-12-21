@@ -90,7 +90,7 @@ const modos = p.modos;
               </tfoot>
             </table>
           </div>
-          <p class="veredicto"><span class="pul" aria-hidden="true"></span><span class="ve">{modos.venta.texto}</span></p>
+          <p class="veredicto"><span class="pul" aria-hidden="true"></span><span class="txs"><span class="ve">{modos.venta.texto}</span>{[modos.consulta, modos.venta].map((m) => <span class="siz" aria-hidden="true">{m.texto}</span>)}</span></p>
         </div>
       </figure>
 
@@ -216,12 +216,13 @@ const modos = p.modos;
   tfoot th, tfoot td { font-weight: 600; color: var(--ink); border-bottom: 0; background: var(--white); }
 
   /* la columna que se está mirando se prende; la otra se apaga */
-  .tg { display: none; width: fit-content; margin: 0 0 6px auto; font: 600 10px/1 var(--mono); padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
+  /* apagadas ocupan su ancho y nada de alto: así las columnas no se mueven al prenderse */
+  .tg { display: block; visibility: hidden; height: 0; width: fit-content; margin: 0 0 0 auto; font: 600 10px/1 var(--mono); padding: 0 7px; border-radius: 999px; white-space: nowrap; }
   .tg.bien { background: #e3f6ee; color: #0b7a4b; }
   .tg.mal { background: #fbeaea; color: var(--neg); }
   .tg.mejor-t { background: var(--amber); color: var(--ink); }
   .tg.nada { background: var(--bg-2); color: var(--ink-3); }
-  .tab[data-modo="consulta"] .tg-c, .tab[data-modo="venta"] .tg-v { display: block; }
+  .tab[data-modo="consulta"] .tg-c, .tab[data-modo="venta"] .tg-v { visibility: visible; height: auto; margin-bottom: 6px; padding-block: 4px; }
   .tab[data-modo="consulta"] .m-cv .bar, .tab[data-modo="venta"] .m-cc .bar { width: 0; margin-right: 0; opacity: 0; }
   .tab[data-modo="consulta"] th.m-cc, .tab[data-modo="venta"] th.m-cv { color: var(--ink); background: #fff7ea; }
   .tab[data-modo="consulta"] td.m-cc .v, .tab[data-modo="venta"] td.m-cv .v { color: var(--ink); font-weight: 600; }
@@ -236,11 +237,14 @@ const modos = p.modos;
     background: var(--bg); border-radius: 0 0 var(--r-panel) var(--r-panel); font-size: 14.5px; font-weight: 500; color: var(--ink); min-height: 46px;
   }
   .pul { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
-  .ve { display: inline-block; }
+  /* los dos textos, encimados e invisibles: reservan el alto del más largo */
+  .txs { display: grid; }
+  .txs > :global(*) { grid-area: 1 / 1; }
+  .siz { visibility: hidden; }
   @media (prefers-reduced-motion: no-preference) {
     .pul { animation: adpul 1.6s ease-out infinite; }
-    .veredicto:global(.cambia) .ve { animation: adve .5s var(--ease); }
-    .tg { animation: adtg .45s var(--v-spring, var(--ease)); }
+    .veredicto:global(.cambia) :global(.ve) { animation: adve .5s var(--ease); }
+    .tab[data-modo="consulta"] .tg-c, .tab[data-modo="venta"] .tg-v { animation: adtg .45s var(--v-spring, var(--ease)); }
   }
   @keyframes adpul { 0% { box-shadow: 0 0 0 0 rgba(255, 145, 0, .55); } 100% { box-shadow: 0 0 0 9px rgba(255, 145, 0, 0); } }
   @keyframes adve { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -274,7 +278,7 @@ const modos = p.modos;
     .ejemplo { order: -1; margin-left: auto; }
     th, td { padding: 12px 10px; font-size: 14.5px; }
     thead th { white-space: normal; vertical-align: bottom; line-height: 1.35; }
-    .tg { font-size: 9.5px; padding: 3px 6px; }
+    .tg { font-size: 9.5px; padding-inline: 6px; }
     .nada-c { display: none; }
     .veredicto { font-size: 13px; padding: 10px 12px; }
   }

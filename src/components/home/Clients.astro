@@ -1,7 +1,7 @@
 ---
 // 2 · Clientes: Zamboni y la red del Grupo Giama (MG, Chery, Fiat, Senderos), con sus logos a
-// color, desde cuándo usa Quasor cada uno y la línea de cómo venimos creciendo, que termina en
-// «¿La tuya?» con Quasor señalándola. Los datos, en content/home.ts › clientes.
+// color, y una tercera tarjeta vacía, «¿La tuya?», con Quasor señalándola. Los datos, en
+// content/home.ts › clientes.
 import { Image } from 'astro:assets';
 import SectionHead from '../SectionHead.astro';
 import Quasor from '../Quasor.astro';
@@ -39,7 +39,7 @@ const PIN = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke=
         </article>
 
         <article class="card group" aria-label="Grupo Giama, Mar del Plata: MG, Chery, Fiat y Senderos">
-          <header class="ch"><p class="meta tag">grupo automotor · 4 puntos de venta</p><span class="city"><Fragment set:html={PIN} />Mar del Plata</span></header>
+          <header class="ch"><p class="meta tag">grupo automotor</p><span class="city"><Fragment set:html={PIN} />Mar del Plata</span></header>
           <div class="tree">
             <div class="root">
               <Image src={giama} alt="Grupo Giama" width={112} densities={[1, 2]} loading="lazy" />
@@ -50,43 +50,26 @@ const PIN = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke=
             </svg>
             <ul class="brands">
               {marcas.map((m, i) => (
-                <li style={`--i:${i}`} class:list={{ nuevo: m.name === 'Senderos' }}>
+                <li style={`--i:${i}`}>
                   <span class="lb">
                     {m.img
                       ? <Image src={m.img} alt="" height={m.h} densities={[1, 2]} loading="lazy" />
                       : <span class="txt-logo">{m.name}</span>}
                   </span>
                   <b>{m.img ? m.name : m.sub}</b>
-                  <span class="since"><span class="pre">{m.name === 'Senderos' ? 'nuevo · ' : 'desde '}</span>{clientes.desde[m.name]}</span>
                 </li>
               ))}
             </ul>
           </div>
           <a class="go" href="/concesionarias">Quasor para concesionarias <span aria-hidden="true">→</span></a>
         </article>
-      </div>
 
-      <div class="crece" data-gesto>
-        <p class="meta ck">cómo venimos creciendo</p>
-        <div class="cr-w">
-          <ol class="cr-l">
-            {clientes.crece.map((c, i) => (
-              <li style={`--i:${i}`}>
-                <time>{c.cuando}</time>
-                <span class="cr-d" aria-hidden="true"></span>
-                <b>{c.quien}</b>
-                <em>{c.que}</em>
-              </li>
-            ))}
-            <li class="vos" style={`--i:${clientes.crece.length}`}>
-              <time>2027</time>
-              <span class="cr-d" aria-hidden="true"></span>
-              <b>¿La tuya?</b>
-              <a href="#contacto">Pedí una demo <span aria-hidden="true">→</span></a>
-            </li>
-          </ol>
-          <Quasor pose="senalando" size={112} flip bubble="Falta la tuya." side="left" class="qz-crece" />
-        </div>
+        <article class="card vos">
+          <Quasor pose="senalando" size={104} bubble={clientes.vos.dice} side="top" class="qz-vos" />
+          <p class="vos-t">{clientes.vos.title}</p>
+          <p class="vos-x">{clientes.vos.text}</p>
+          <a class="go" href="#contacto">Pedí una demo <span aria-hidden="true">→</span></a>
+        </article>
       </div>
 
       {clientes.cita && (
@@ -103,7 +86,7 @@ const PIN = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke=
 </section>
 
 <style>
-  .board { display: grid; grid-template-columns: 4fr 8fr; gap: 16px; margin-top: 40px; }
+  .board { display: grid; grid-template-columns: 3fr 6fr 3fr; gap: 16px; margin-top: 40px; }
   .card {
     position: relative; display: flex; flex-direction: column; padding: 18px 22px 18px; background: var(--white);
     border: 1px solid var(--line); border-radius: var(--r-panel);
@@ -154,45 +137,20 @@ const PIN = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke=
   .brands li:hover .lb { transform: translateY(-3px) scale(1.06); }
   .txt-logo { font-size: 20px; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); }
   .brands b { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-  .since { font: 500 11px/1 var(--mono); color: var(--ink-3); padding: 4px 7px; border-radius: 999px; background: var(--bg-2); white-space: nowrap; }
-  .nuevo .since { background: var(--amber); color: var(--ink); font-weight: 600; }
-  .nuevo::before { border-color: var(--amber) !important; background: var(--amber) !important; }
 
-  /* cómo venimos creciendo */
-  .crece { margin-top: 56px; }
-  .ck { margin: 0 0 18px; }
-  .cr-w { position: relative; padding-right: 150px; }
-  .cr-l { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .cr-l::before, .cr-l::after { content: ""; position: absolute; left: 0; right: 0; top: 30px; height: 2px; border-radius: 2px; background: var(--line); }
-  .cr-l::after { right: 10%; background: linear-gradient(90deg, var(--line-2), var(--amber)); transform-origin: 0 50%; }
-  .cr-l li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-  .cr-l time { height: 20px; font: 500 12px/20px var(--mono); color: var(--ink-3); }
-  .cr-d { position: relative; z-index: 1; width: 14px; height: 14px; margin: 3px 0 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--bg); }
-  .cr-l b { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
-  .cr-l em { font-style: normal; font-size: 13.5px; color: var(--ink-3); }
-  .vos time { color: var(--amber-text); }
-  .vos .cr-d { background: var(--bg); box-shadow: 0 0 0 4px var(--bg), inset 0 0 0 2px var(--amber); }
-  .vos .cr-d::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px dashed var(--amber); }
-  .vos b { color: var(--amber-text); }
-  .vos a { font-size: 13.5px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 3px; }
-  .vos a span { display: inline-block; transition: transform .3s var(--ease); }
-  .vos a:hover span { transform: translateX(4px); }
-  .cr-w :global(.qz-crece) { position: absolute; right: 18px; top: 36px; transform: translateY(-100%); }
+  /* el lugar del próximo cliente */
+  .vos { padding-top: 58px; border: 1.5px dashed var(--amber); background: #fffaf2; }
+  .vos :global(.qz-vos) { margin: auto auto 0; }
+  .vos-t { margin: 14px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: var(--amber-text); text-align: center; }
+  .vos-x { margin: 6px 0 16px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); text-align: center; text-wrap: balance; }
+  .vos .go { margin-top: auto; border-top-color: #f3dfc4; }
 
   @media (prefers-reduced-motion: no-preference) {
     .board:global(.in) .rails path.pulse { animation: clpulso 3.2s cubic-bezier(.5, 0, .6, 1) calc(1s + var(--i) * .45s) infinite; }
     .board:global(.in) .brands li::before { animation: clllega 3.2s ease-out calc(1s + var(--i) * .45s) infinite; }
-    :global(html.js) .crece:not(:global(.in)) .cr-l::after { transform: scaleX(0); }
-    :global(html.js) .crece:not(:global(.in)) .cr-l li { opacity: 0; transform: translateY(10px); }
-    .crece:global(.in) .cr-l::after { transition: transform 1.6s cubic-bezier(.45, .05, .3, 1) .15s; }
-    .crece:global(.in) .cr-l li { transition: opacity .45s var(--ease) calc(.2s + var(--i) * .3s), transform .55s var(--v-spring, var(--ease)) calc(.2s + var(--i) * .3s); }
-    .crece:global(.in) .vos .cr-d::after { animation: clgira 9s linear 1.8s infinite; }
-    .nuevo .since { animation: clnuevo 2.4s ease-in-out infinite; }
   }
   @keyframes clpulso { 0% { stroke-dashoffset: 14; opacity: 1; } 40% { stroke-dashoffset: -150; opacity: 1; } 41%, 100% { stroke-dashoffset: -150; opacity: 0; } }
   @keyframes clllega { 0%, 30% { box-shadow: 0 0 0 0 rgba(255, 145, 0, 0); } 38% { box-shadow: 0 0 0 5px rgba(255, 145, 0, .35); border-color: var(--amber); } 60%, 100% { box-shadow: 0 0 0 9px rgba(255, 145, 0, 0); } }
-  @keyframes clgira { to { transform: rotate(360deg); } }
-  @keyframes clnuevo { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 145, 0, .45); } 50% { box-shadow: 0 0 0 6px rgba(255, 145, 0, 0); } }
 
   .cita { margin: 40px 0 0; max-width: 60ch; }
   .cita blockquote { margin: 0; font-size: 20px; line-height: 1.45; letter-spacing: -0.01em; }
@@ -200,27 +158,17 @@ const PIN = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke=
   .dato { margin: 32px 0 0; display: flex; align-items: baseline; gap: 16px; }
 
   @media (max-width: 1023px) {
-    .board { grid-template-columns: 1fr; }
+    .board { grid-template-columns: 1fr 1fr; }
+    .group { grid-column: 1 / -1; grid-row: 1; }
     .logo-zam { padding: 24px 0; }
-    .cr-w { padding-right: 112px; }
   }
   @media (max-width: 767px) {
+    .board { grid-template-columns: 1fr; }
+    .group { grid-row: auto; }
     .card { padding: 16px 14px 14px; }
+    .vos { padding-top: 58px; }
     .lb { height: 40px; }
     .brands b { font-size: 12.5px; }
-    .since { font-size: 10px; padding: 3px 6px; }
-    .pre { display: none; }
     .txt-logo { font-size: 16px; }
-    .crece { margin-top: 44px; }
-    .cr-w { padding-right: 0; }
-    .cr-l { grid-template-columns: 1fr; row-gap: 18px; padding-left: 30px; }
-    .cr-l::before, .cr-l::after { left: 6px; right: auto; top: 8px; bottom: 30px; width: 2px; height: auto; }
-    .cr-l::after { bottom: 30%; background: linear-gradient(180deg, var(--line-2), var(--amber)); transform-origin: 50% 0; }
-    :global(html.js) .crece:not(:global(.in)) .cr-l::after { transform: scaleY(0); }
-    .cr-l li { display: grid; grid-template-columns: 1fr; gap: 1px; }
-    .cr-l time { order: 2; height: auto; line-height: 1.3; }
-    .cr-d { position: absolute; left: -30px; top: 3px; margin: 0; }
-    .cr-l b { font-size: 16px; }
-    .cr-w :global(.qz-crece) { top: auto; bottom: -6px; right: 4px; transform: none; }
   }
 </style>

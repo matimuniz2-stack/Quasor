@@ -109,7 +109,7 @@ function initQuasor(list: HTMLElement[]) {
 const REVEAL = [
   '.sec .sh-x', '.sec .stage', '.sec .card', '.steps .step', '#novedades li', '.sec details',
   '.lectura > *', '.dato > *', '#precio .sec-in > *:not(.sh):not(.qz)', '.giama', '.usan',
-  '#gerencia tbody tr', '.sec .frag > *', '.integ-row', '.sec table.stackable tbody tr',
+  '#gerencia .vd', '.sec .frag > *', '.integ-row', '.sec table.stackable tbody tr',
 ].join(',');
 
 function initViva() {
@@ -148,7 +148,7 @@ function initViva() {
   });
 
   // cifras grandes
-  document.querySelectorAll<HTMLElement>('#publicidad .cifra, #gerencia .cifra, #novedades .cifra').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('#publicidad .cifra, #gerencia .cifra').forEach((el) => {
     el.dataset.count = '';
     show(el);
   });

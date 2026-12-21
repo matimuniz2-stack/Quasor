@@ -61,14 +61,8 @@ export const clientes = {
   label: '',
   title: 'Ya trabajan con Quasor.',
   text: 'Una inmobiliaria de Mar del Plata y un grupo automotor con cuatro concesionarias.',
-  // Desde cuándo usa Quasor cada punto de venta. Zamboni va sin mes.
-  desde: { MG: 'oct. 2026', Chery: 'oct. 2026', Fiat: 'nov. 2026', Senderos: 'dic. 2026' } as Record<string, string>,
-  crece: [
-    { cuando: '2026', quien: 'Zamboni', que: 'inmobiliaria' },
-    { cuando: 'oct. 2026', quien: 'MG y Chery', que: 'concesionarias' },
-    { cuando: 'nov. 2026', quien: 'Fiat', que: 'concesionaria' },
-    { cuando: 'dic. 2026', quien: 'Senderos', que: 'local multimarca' },
-  ],
+  // La tercera tarjeta: el lugar del próximo cliente, con Quasor señalándola.
+  vos: { title: '¿La tuya?', text: 'Te mostramos Quasor con ejemplos de tu rubro.', dice: 'Falta la tuya.' },
   // Lugar preparado y apagado.
   cita: null as null | { texto: string; nombre: string; cargo: string; empresa: string },
   dato: null as null | { cifra: string; texto: string },
@@ -134,26 +128,14 @@ export const comoFunciona = {
 };
 
 /* -------------------------------------------------------------- 4 · gerencia */
-// Tiempos de primera respuesta de ejemplo, en minutos hábiles (uno por consulta
-// contactada sería demasiado: van muestras chicas; la mediana se calcula).
-type Vendedor = {
-  name: string;
-  leads: number;
-  contactados: number;
-  respuestas: number[];
-  dentroSla: number; // %
-  sinContactar: number;
-  rotados: number;
-  ventas: number;
-  alerta?: boolean;
-};
+// Tres vendedores de ejemplo. Los tiempos de primera respuesta van en minutos: una muestra
+// chica, y de ahí se calcula el tiempo que se muestra.
+type Vendedor = { name: string; ini: string; color: string; leads: number; contactados: number; respuestas: number[]; ventas: number; alerta?: boolean };
 
 const GERENCIA: Vendedor[] = [
-  { name: 'Lucía F.', leads: 50, contactados: 49, respuestas: [3, 5, 6, 8, 11], dentroSla: 96, sinContactar: 0, rotados: 0, ventas: 2 },
-  { name: 'Martín R.', leads: 50, contactados: 47, respuestas: [6, 9, 14, 18, 25], dentroSla: 88, sinContactar: 1, rotados: 1, ventas: 1 },
-  { name: 'Sofía V.', leads: 40, contactados: 36, respuestas: [10, 15, 22, 31, 40], dentroSla: 80, sinContactar: 2, rotados: 2, ventas: 1 },
-  { name: 'Diego T.', leads: 40, contactados: 30, respuestas: [35, 70, 100, 140, 210], dentroSla: 50, sinContactar: 5, rotados: 5, ventas: 1, alerta: true },
-  { name: 'Paula G.', leads: 20, contactados: 20, respuestas: [4, 7, 9, 12, 15], dentroSla: 95, sinContactar: 0, rotados: 0, ventas: 0 },
+  { name: 'Lucía F.', ini: 'LF', color: '#2F6BFF', leads: 50, contactados: 49, respuestas: [3, 5, 6, 8, 11], ventas: 2 },
+  { name: 'Diego T.', ini: 'DT', color: '#00A3A3', leads: 40, contactados: 30, respuestas: [35, 70, 100, 140, 210], ventas: 1, alerta: true },
+  { name: 'Paula G.', ini: 'PG', color: '#14171C', leads: 20, contactados: 20, respuestas: [4, 7, 9, 12, 15], ventas: 1 },
 ];
 
 export const median = (xs: number[]) => {
@@ -174,8 +156,6 @@ export function formatDuration(min: number): string {
   return h ? `${d} d ${h} h` : `${d} d`;
 }
 
-const sum = (k: 'leads' | 'contactados' | 'sinContactar' | 'rotados' | 'ventas') => GERENCIA.reduce((a, v) => a + v[k], 0);
-
 export const gerencia = {
   label: '',
   title: 'Ves qué hace cada vendedor.',
@@ -183,41 +163,27 @@ export const gerencia = {
     'Por vendedor ves cuántas consultas recibió, cuántas contactó, cuánto tardó en contestar y cuántas vendió.',
     'El tiempo de respuesta se cuenta solo en tu horario de atención.',
   ],
-  tabla: {
-    titulo: 'Resultados por vendedor',
-    caption: 'datos de ejemplo',
-    columnas: ['Vendedor', 'Leads nuevos', '% Contactados', 'Tiempo de 1ª respuesta (mediana)', 'Dentro del SLA', 'Leads sin contactar', 'Leads rotados', 'Ventas'],
-    filas: GERENCIA.map((v) => ({
-      name: v.name,
-      leads: v.leads,
-      contactados: Math.round((v.contactados / v.leads) * 100),
-      respuesta: formatDuration(median(v.respuestas)),
-      respMin: median(v.respuestas),
-      dentroSla: v.dentroSla,
-      sinContactar: v.sinContactar,
-      rotados: v.rotados,
-      ventas: v.ventas,
-      alerta: !!v.alerta,
-    })),
-    total: {
-      leads: sum('leads'),
-      contactados: Math.round((sum('contactados') / sum('leads')) * 100),
-      respuesta: formatDuration(median(GERENCIA.flatMap((v) => v.respuestas))),
-      // ponderado por consultas contactadas
-      dentroSla: Math.round(GERENCIA.reduce((a, v) => a + v.dentroSla * v.contactados, 0) / sum('contactados')),
-      sinContactar: sum('sinContactar'),
-      rotados: sum('rotados'),
-      ventas: sum('ventas'),
-    },
-  },
+  titulo: 'Tu equipo, este mes',
+  caption: 'datos de ejemplo',
+  vendedores: GERENCIA.map((v) => ({
+    name: v.name,
+    ini: v.ini,
+    color: v.color,
+    leads: v.leads,
+    contactados: v.contactados,
+    parte: v.contactados / v.leads,
+    respuesta: formatDuration(median(v.respuestas)),
+    ventas: v.ventas,
+    alerta: !!v.alerta,
+  })),
   // El tablero en vivo (datos de ejemplo): a Diego le toca una consulta, Quasor le avisa
   // antes de que venza el plazo, se vence y pasa al siguiente vendedor, que la contesta.
-  // fila: la del vendedor que la tiene (0 a 4).
+  // quien: la tarjeta del vendedor que la tiene (0 a 2).
   vivo: [
-    { texto: 'Ana P. escribió por Meta Ads. Le toca a Diego T.', dice: 'Le toca a Diego.', fila: 3 },
-    { texto: 'Quasor le avisó a Diego: la consulta vence en 2 h.', dice: '¡Ojo, Diego!', fila: 3 },
-    { texto: 'Se venció el plazo: la consulta pasó a Paula G.', dice: 'Pasó a Paula.', fila: 4 },
-    { texto: 'Paula G. la contactó en 4 minutos.', dice: '¡Bien, Paula!', fila: 4 },
+    { texto: 'Ana P. escribió por Meta Ads. Le toca a Diego T.', dice: 'Le toca a Diego.', quien: 1 },
+    { texto: 'Quasor le avisó a Diego: la consulta vence en 2 h.', dice: '¡Ojo, Diego!', quien: 1 },
+    { texto: 'Se venció el plazo: la consulta pasó a Paula G.', dice: 'Pasó a Paula.', quien: 2 },
+    { texto: 'Paula G. la contactó en 4 minutos.', dice: '¡Bien, Paula!', quien: 2 },
   ],
   dato: {
     cifra: '42 h',
@@ -376,8 +342,8 @@ export const puesta = {
   // «Lo último que salió»: `title` + `soft` son el H2 de su sección.
   novedades: {
     title: 'Lo último que salió.',
-    soft: 'Quasor mejora cada pocos días.',
-    text: 'Cada pocos días sale una versión nueva. Acá ves cuántos cambios trajo cada una y algunos de los que más se notan.',
+    soft: 'Quasor mejora todo el tiempo.',
+    text: 'Muchas de las mejoras salen de lo que nos piden las inmobiliarias y concesionarias que lo usan.',
   },
 };
 

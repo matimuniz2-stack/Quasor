@@ -15,7 +15,7 @@ tienen que pasar sin errores.
 | `src/layouts/Base.astro` | `<head>` (SEO, OG, JSON-LD, Plausible), barra, pie, hoja de la demo y barra del celu |
 | `src/layouts/Pagina.astro` | Plantilla de página interna: migas, hero, tu contenido y cierre oscuro |
 | `src/components/` | Las piezas del sistema (abajo) |
-| `src/content/` | Los textos. `home.ts` tiene los de la home y los datos de ejemplo calculados; `novedades.json`, «Lo último que salió» |
+| `src/content/` | Los textos. `home.ts` tiene los de la home y los datos de ejemplo calculados; `novedades.json`, «Lo último que salió» (sin fechas, versiones ni cantidades) |
 | `src/lib/` | `demo.ts` (mensajes de WhatsApp), `schema.ts` (JSON-LD), `legal.ts` (lector de las legales) |
 | `src/scripts/` | `site.ts` (hoja, eventos, barra del celu, gestos) y `flow.ts` (el reparto animado del hero) |
 | `src/site.js` | Contacto, barra, columnas del pie y lista de legales. Lo usan también los scripts de Node |
@@ -76,6 +76,11 @@ tienen que pasar sin errores.
 - **Datos de ejemplo:** nombre de pila con inicial (Lucía F.), barrios y no direcciones, sin fechas fijas,
   y los números calculados, no escritos a mano (CPL = inversión / consultas; CPV = inversión / ventas).
   Al lado de cada figura va «datos de ejemplo».
+- **Nada interno:** ni fechas de alta de clientes, ni números de versión, ni cuántos cambios salieron. Contamos qué
+  puede hacer el que lo usa.
+- **Una sola tabla en la home**, la de publicidad. Lo demás se cuenta con tarjetas o dibujos.
+- **Las animaciones no cambian el alto de su sección:** lo que aparece y desaparece va encimado en la misma celda
+  (`visibility`, no `display: none`). Si cambia, se mueve todo lo que está abajo.
 - **Nombres de afuera:** Zonaprop y Argenprop solo «a través de Tokko». No decimos integración con WhatsApp
   ni con portales. El gasto de Meta y Google entra todas las noches con el día anterior; en tiempo real
   entran las consultas de Meta.

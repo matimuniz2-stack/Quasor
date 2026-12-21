@@ -73,8 +73,10 @@ const [inmo, conce] = r.tarjetas;
                   <p class="p-t">{ia.tarjeta.titulo}</p>
                   <p class="p-s">{ia.tarjeta.sujeto}</p>
                   <p class="p-st"><span>{ia.tarjeta.desde}</span><span class="arr" aria-hidden="true">→</span><span class="to">{ia.tarjeta.hasta}</span></p>
-                  <p class="p-b"><span class="b b-ghost">Cancelar</span><span class="b b-ok">Confirmar</span></p>
-                  <p class="p-ok" aria-hidden="true"><span class="tick">✓</span>{ia.listo}</p>
+                  <div class="pie">
+                    <p class="p-b"><span class="b b-ghost">Cancelar</span><span class="b b-ok">Confirmar</span></p>
+                    <p class="p-ok" aria-hidden="true"><span class="tick">✓</span>{ia.listo}</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -185,7 +187,12 @@ const [inmo, conce] = r.tarjetas;
   .ia-fig .ejemplo { display: block; margin-top: 10px; text-align: right; }
 
   .chat { padding: 24px; position: relative; display: grid; }
-  .conv { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 16px; }
+  /* El alto no cambia nunca: las dos charlas, «pensando» y la respuesta, y los botones y el
+     «Listo» van encimados en la misma celda, y se prenden y se apagan sin sacarlos del lugar.
+     Si cambiara, se movería todo lo que está más abajo en la página. */
+  .conv { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; row-gap: 16px; align-content: start; }
+  .conv .yo { grid-area: 1 / 1; }
+  .conv .pens, .conv .bot { grid-area: 2 / 1; }
   .msg { margin: 0; display: flex; flex-direction: column; gap: 6px; }
   .who { font-size: 12px; }
   .yo { align-items: flex-end; }
@@ -199,11 +206,14 @@ const [inmo, conce] = r.tarjetas;
   .p-st span:not(.arr) { padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); transition: all .4s var(--ease); }
   .p-st .to { border-color: var(--ink) !important; color: var(--ink) !important; }
   .p-st .arr { color: var(--ink-3); }
-  .p-b { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px !important; }
+  .pie { display: grid; margin-top: 14px; align-items: center; }
+  .pie > * { grid-area: 1 / 1; }
+  .l-l + .p-b { margin-top: 14px; }
+  .p-b { display: flex; justify-content: flex-end; gap: 8px; }
   .b { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: var(--r-btn); font-size: 14px; font-weight: 500; transition: transform .2s var(--ease), box-shadow .3s var(--ease), background-color .3s var(--ease); }
   .b-ghost { border: 1px solid var(--line-2); color: var(--ink-2); }
   .b-ok { background: var(--ink); color: var(--white); }
-  .p-ok { display: none; align-items: center; gap: 8px; margin-top: 12px !important; font-size: 14px; font-weight: 600; color: #0b7a4b; }
+  .p-ok { display: flex; visibility: hidden; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #0b7a4b; }
   .tick { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #12b76a; color: #fff; font-size: 12px; }
   .l-l { list-style: none; margin: 0; padding: 0; }
   .l-l li { display: flex; align-items: center; gap: 10px; padding: 7px 6px; margin: 0 -6px; border-bottom: 1px solid var(--line); border-radius: 6px; transition: background-color .4s var(--ease); }
@@ -212,7 +222,7 @@ const [inmo, conce] = r.tarjetas;
   .l-n { font-size: 14.5px; font-weight: 600; color: var(--ink); }
   .l-c { font-size: 12.5px; color: var(--ink-2); margin-right: auto; }
   .l-h { font: 500 11.5px/1 var(--mono); color: var(--neg); background: #fbeaea; padding: 4px 7px; border-radius: 999px; }
-  .pens { display: none; margin: 0; gap: 4px; padding: 10px 12px; width: fit-content; border-radius: 12px 12px 12px 4px; background: var(--white); border: 1px solid var(--line); }
+  .pens { display: flex; visibility: hidden; align-self: start; margin: 0; gap: 4px; padding: 10px 12px; width: fit-content; border-radius: 12px 12px 12px 4px; background: var(--white); border: 1px solid var(--line); }
   .pens i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
 
   /* sin JS: el primer ejemplo, quieto. Con JS: el segundo existe para la animación */
@@ -222,14 +232,14 @@ const [inmo, conce] = r.tarjetas;
   .vivo .conv:global(.sale) { opacity: 0; }
   .vivo .conv .yo, .vivo .conv .bot, .vivo .conv .propuesta { opacity: 0; transform: translateY(10px); transition: opacity .45s var(--ease), transform .55s var(--v-spring, var(--ease)); }
   .vivo .conv:global(.s1) .yo { opacity: 1; transform: none; }
-  .vivo .conv:global(.s2) .pens { display: flex; }
-  .vivo .conv:global(.s3) .pens { display: none; }
+  .vivo .conv:global(.s2) .pens { visibility: visible; }
+  .vivo .conv:global(.s3) .pens { visibility: hidden; }
   .vivo .conv:global(.s3) .bot { opacity: 1; transform: none; }
   .vivo .conv:global(.s3) .propuesta { opacity: 1; transform: none; transition-delay: .25s; }
   .vivo .conv:global(.s4) .b-ok { transform: scale(.94); box-shadow: 0 0 0 4px rgba(255, 145, 0, .35); }
   .vivo .conv:global(.s5) .b-ok { transform: none; box-shadow: none; }
-  .vivo .conv[data-c="0"]:global(.s5) .p-b { display: none; }
-  .vivo .conv[data-c="0"]:global(.s5) .p-ok { display: flex; animation: rbok .5s var(--v-spring, var(--ease)); }
+  .vivo .conv[data-c="0"]:global(.s5) .p-b { visibility: hidden; }
+  .vivo .conv[data-c="0"]:global(.s5) .p-ok { visibility: visible; animation: rbok .5s var(--v-spring, var(--ease)); }
   .vivo .conv[data-c="0"]:global(.s5) .p-st span:not(.arr):not(.to) { opacity: .45; text-decoration: line-through; }
   .vivo .conv[data-c="0"]:global(.s5) .p-st .to { background: #e3f6ee; border-color: #12b76a !important; color: #0b7a4b !important; }
   .vivo .conv[data-c="1"]:global(.s5) .l-l li { background: #fff7ea; }
