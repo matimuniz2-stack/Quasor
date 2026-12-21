@@ -28,8 +28,9 @@ const fuentes = FUENTES.map(({ label, color, n, dice }) => ({ label, color, n, d
 
     <figure class="flow">
       <div class="fl" data-flow role="img" aria-label={hero.flowLabel} data-vendedores={JSON.stringify(VENDEDORES)} data-fuentes={JSON.stringify(fuentes)} data-consultas={JSON.stringify(CONSULTAS)}>
-        <canvas class="fl-cv" aria-hidden="true"></canvas>
-        <svg class="fl-svg" aria-hidden="true" preserveAspectRatio="none"></svg>
+        {/* el tamaño va acá y no solo en el CSS: si la hoja no carga, el lienzo estiraría la figura que lo mide, sin fin */}
+        <canvas class="fl-cv" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+        <svg class="fl-svg" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true" preserveAspectRatio="none"></svg>
         <span class="fl-core" aria-hidden="true"><span class="fl-core-l meta">reparto</span></span>
         <Quasor pose="saludando" size={124} bubble="Hola, soy Quasor." side="left" class="qz-core" eager />
         <div class="fl-srcs" aria-hidden="true">

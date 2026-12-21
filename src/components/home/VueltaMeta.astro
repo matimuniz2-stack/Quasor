@@ -22,7 +22,8 @@ const ETAPAS = [
       <p class="m">API de Conversiones de Meta · en el momento</p>
     </div>
     <div class="st" data-st aria-hidden="true">
-      <svg class="arcs" data-arcs></svg>
+      {/* el tamaño va acá y no solo en el CSS: si la hoja no carga, el dibujo estiraría la sección que lo mide, sin fin */}
+      <svg class="arcs" data-arcs style="position:absolute;inset:0;width:100%;height:100%"></svg>
       <div class="meta" data-meta>
         <span class="tile"><img src={metaLogo.src} width="22" height="22" alt="" decoding="async" /></span>
         <span class="mt"><b>Meta Ads</b><em data-mt>esperando…</em></span>
