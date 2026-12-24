@@ -88,7 +88,7 @@ export const tokko = {
     title: 'Las consultas, cada 30 minutos.',
     soft: 'Las propiedades, cada hora.',
     paras: [
-      'Entran todas las consultas con email o teléfono. No entran los propietarios ni los contactos cerrados en Tokko.',
+      'Entran las consultas que en Tokko tienen un agente asignado y un email o un teléfono. No entran los propietarios ni los contactos cerrados en Tokko.',
       'Las propiedades se actualizan solas cada hora. Si necesitás un cambio ya, **Sincronizar con Tokko** lo trae en el momento.',
       'El primer día trae las consultas de los últimos 30 días.',
     ],
@@ -98,7 +98,7 @@ export const tokko = {
       label: 'Reparto',
       title: 'Al mismo agente que en Tokko.',
       paras: [
-        'Si la consulta tiene agente, va al usuario de Quasor con su mismo email; si no, al reparto. Si el cliente ya tiene una oportunidad abierta, se suma ahí.',
+        'La consulta va al usuario de Quasor que tiene el mismo email que su agente en Tokko. Si el cliente ya tiene una oportunidad abierta, se suma ahí y sigue con esa persona. Si el agente no tiene usuario en Quasor, vuelve con quien atendió antes al cliente o va al reparto.',
       ],
     },
     {
