@@ -4,6 +4,7 @@ seo: "Tokko Broker y CRM: qué hace cada uno"
 descripcion: "Qué hace Tokko Broker, qué suma un CRM conectado encima y cómo entran a Quasor las consultas de Tokko, Zonaprop y Argenprop, cada cuánto y con qué datos."
 rubro: "inmobiliaria"
 publicado: 2026-12-20
+actualizado: 2026-12-24
 bajada: "Tokko publica tus propiedades y recibe las consultas. Un CRM conectado encima las reparte, las sigue y mide la publicidad. Cómo funciona la conexión, paso a paso."
 relacionadas: ["que-es-un-crm-inmobiliario", "como-elegir-un-crm-inmobiliario"]
 preguntas:
@@ -73,7 +74,7 @@ Con las consultas, los portales y las visitas cargados, le mandás al propietari
 
 | Qué | Cada cuánto | Detalle |
 |---|---|---|
-| Consultas | Cada 30 minutos | Entran todas las que tienen email o teléfono, con su portal de origen. No entran los propietarios ni los contactos cerrados en Tokko |
+| Consultas | Cada 30 minutos | Entran las que en Tokko tienen un agente asignado y un email o un teléfono, con su portal de origen. No entran los propietarios ni los contactos cerrados en Tokko |
 | Propiedades | Cada hora, a los 15 minutos de cada hora | Si necesitás un cambio ya, el botón Sincronizar con Tokko las trae en el momento |
 | Historial inicial | Una vez, el primer día | Las consultas de los últimos 30 días |
 
@@ -87,14 +88,14 @@ Con Mercado Libre pasa algo parecido. Si usás Tokko, las consultas de Mercado L
 
 ### A qué vendedor va cada consulta
 
-Quasor respeta lo que ya está asignado en Tokko:
+Quasor trae las consultas que en Tokko tienen un agente asignado, y respeta esa asignación:
 
-1. Si la consulta tiene agente en Tokko, va al usuario de Quasor que tiene su mismo email.
-2. Si el cliente ya tiene una oportunidad abierta, la consulta se suma ahí.
+1. La consulta va al usuario de Quasor que tiene el mismo email que su agente en Tokko.
+2. Si el cliente ya tiene una oportunidad abierta, la consulta se suma ahí y sigue con esa persona.
 3. Si el agente de Tokko no tiene usuario en Quasor, vuelve con quien atendió antes a ese cliente, dentro de los días que definas, o con quien le vendió.
 4. Si no hay nadie, va al reparto automático entre tus vendedores.
 
-La consulta no se pierde en ningún caso.
+Las consultas que en Tokko no tienen agente no entran a Quasor. Por eso conviene que en Tokko cada consulta tenga su agente.
 
 ### Cómo queda registrada
 
