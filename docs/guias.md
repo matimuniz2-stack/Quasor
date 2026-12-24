@@ -28,6 +28,28 @@ producto que corresponde.
 | `leads-inmobiliarios` | leads inmobiliarios, conseguir leads inmobiliarios |
 | `meta-ads-para-inmobiliarias` | meta ads para inmobiliarias, meta ads inmobiliaria |
 | `costo-por-consulta-y-costo-por-venta` | costo por venta marketing, costo por lead inmobiliario |
+| `como-vender-planes-de-ahorro` | como vender planes de ahorro, como vender planes de ahorro de autos, vendedor de planes de ahorro, cuota pura plan de ahorro, licitar plan de ahorro |
+| `seguimiento-de-leads-de-autos` | seguimiento de leads, como hacer seguimiento de leads, crm seguimiento de leads, seguimiento de leads excel, mensajes de seguimiento a clientes whatsapp ejemplos, embudo de ventas automotriz |
+| `asignacion-de-leads` | asignacion de leads, distribucion de leads, round robin leads |
+
+### Por qué se sumaron las tres últimas (2026-12-24)
+
+Las nueve primeras cubrían todo el mapa del 2026-12-20, así que hubo que buscar búsquedas
+nuevas. Se priorizaron las de concesionarias, que tenían dos guías contra cinco de
+inmobiliarias. Cada candidata se probó en el autocompletado de Google para Argentina el
+2026-12-24: que aparezca dice que la búsqueda existe, no cuánto volumen tiene.
+
+| Guía | Por qué esa búsqueda |
+|---|---|
+| `como-vender-planes-de-ahorro` | «como vender planes de ahorro» y «como vender planes de ahorro de autos» aparecen tal cual, con «vendedor de planes de ahorro», «como calcular la cuota pura de un plan de ahorro» y «que significa licitar en un plan de ahorro» alrededor. Es del rubro y el presupuesto con plan de ahorro responde justo esa parte |
+| `seguimiento-de-leads-de-autos` | «seguimiento de leads» es la que más variantes devuelve (crm, sistema, plantilla, «como hacer seguimiento de leads»). Se le dio el ángulo de autos, con «embudo de ventas automotriz» y «mensajes de seguimiento a clientes whatsapp ejemplos» adentro, para no competir con las guías genéricas de marketing |
+| `asignacion-de-leads` | «asignacion de leads» y «distribucion de leads» aparecen; «reparto de leads» y «como repartir leads» no devuelven nada, por eso el título lleva «asignación» y el texto usa «repartir». Sirve a los dos rubros |
+
+Probadas y descartadas por ahora:
+
+- «whatsapp para concesionarias», «leads 0km», «leads concesionaria» y «crm plan de ahorro»: el autocompletado no devuelve nada.
+- «crm con whatsapp»: Quasor no tiene integración con WhatsApp, así que la guía no podría responder lo que se busca. Los mensajes de seguimiento por WhatsApp quedaron como una sección de `seguimiento-de-leads-de-autos`.
+- «tiempo de respuesta a leads»: aparece, pero pide cifras de la industria, que van solo con el link a la fuente.
 
 ## Reglas para escribir una guía
 
