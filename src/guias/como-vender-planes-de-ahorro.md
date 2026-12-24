@@ -12,12 +12,12 @@ preguntas:
   - q: "¿Qué significa licitar en un plan de ahorro?"
     a: "Es ofrecer adelantar cuotas para que te adjudiquen el auto antes. Gana la oferta más alta del grupo. Si la oferta no gana, el plan sigue como estaba. Por eso una licitación se presupuesta siempre como estimada: no asegura la adjudicación."
   - q: "¿Qué tiene que saber el cliente antes de firmar un plan?"
-    a: "Que la cuota se mueve con el precio del auto, que la adjudicación llega por sorteo o por licitación y no tiene fecha asegurada, y cuánto tiene que poner el día que le adjudican. El cliente que entiende esas tres cosas no se lleva sorpresas después."
+    a: "Que la cuota se mueve con el precio del auto, que la adjudicación llega por sorteo o por licitación y solo tiene fecha si el contrato la pacta, y cuánto tiene que poner el día que le adjudican. El cliente que entiende esas tres cosas no se lleva sorpresas después."
   - q: "¿Quasor sirve para vender planes de ahorro?"
     a: "Sí. El presupuesto lleva uno o más planes por auto, con la licitación estimada y el pago al adjudicar, y la lista de cada administradora se importa con IA desde su Excel. Las consultas de plan pueden tener su propio reparto. No gestiona la cartera de ahorristas."
 ---
 
-Un plan de ahorro se vende bien cuando el cliente entiende tres cosas antes de firmar: que la cuota se mueve con el precio del auto, que la adjudicación llega por sorteo o por licitación y no tiene fecha asegurada, y cuánto tiene que poner el día que le adjudican. Lo demás es proceso: contestar rápido, presupuestar con los valores de la lista vigente y seguir cada consulta hasta la firma. Un plan bien explicado se sostiene; uno mal explicado termina en un reclamo.
+Un plan de ahorro se vende bien cuando el cliente entiende tres cosas antes de firmar: que la cuota se mueve con el precio del auto, que la adjudicación llega por sorteo o por licitación y solo tiene fecha si el contrato la pacta, y cuánto tiene que poner el día que le adjudican. Lo demás es proceso: contestar rápido, presupuestar con los valores de la lista vigente y seguir cada consulta hasta la firma. Un plan bien explicado se sostiene; uno mal explicado termina en un reclamo.
 
 ## Qué estás vendiendo
 
@@ -31,6 +31,8 @@ Cuatro palabras aparecen en todas las charlas. Conviene explicarlas siempre igua
 | Cuota pura | La parte de la cuota que paga el auto | «Es la cuota antes de cargos y seguros» |
 | Adjudicación | El momento en que al cliente le toca el auto | «Te puede tocar por sorteo o por licitación» |
 | Licitación | Una oferta para adelantar cuotas y adjudicar antes | «Ofrecés adelantar cuotas. Si tu oferta gana, te adjudican» |
+
+Algunos planes pactan la adjudicación para una cuota determinada, con un pago fijado de antemano. En esos, las condiciones son las que figuran en el contrato. En los demás, nadie puede asegurar una fecha.
 
 ## Las cuentas, con un ejemplo
 
@@ -63,7 +65,7 @@ Quien consulta por un plan casi siempre vio una cuota en un anuncio. Antes de ma
 3. ¿Tiene ahorros o un usado para licitar o para el pago al adjudicar?
 4. ¿Ya tuvo un plan? ¿Cómo le fue?
 
-Si necesita el auto ya y no puede licitar, el plan no es para él. Decírselo en la primera charla te deja ofrecerle otra forma de compra, y te ahorra un cliente enojado.
+Si necesita el auto ya y no tiene plata para adelantar, el plan no es para él. Decírselo en la primera charla te deja ofrecerle otra forma de compra, y te ahorra un cliente enojado.
 
 ### 2. Explicá el plan con los números adelante
 
@@ -97,15 +99,15 @@ En Quasor, las consultas de los anuncios de plan de ahorro pueden ir a su propio
 
 ## Un guion para la primera llamada
 
-No hace falta un discurso largo. Hace falta decir lo importante en un minuto, con palabras simples:
+No hace falta un discurso largo. Hace falta decir lo importante en un minuto, con palabras simples. Este sirve para un plan como el del ejemplo, sin adjudicación pactada:
 
 > «Te cuento cómo funciona. Entrás a un grupo y pagás una cuota por mes, que hoy es de [cuota completa]. Esa cuota sigue al precio del auto: si el auto sube, la cuota sube. En el grupo se adjudican autos por sorteo y por licitación. Por sorteo no te puedo decir cuándo te va a tocar. Si querés adelantarte, podés licitar: ofrecés adelantar cuotas y, si tu oferta gana, te adjudican. El día que te adjudican tenés que tener [pago al adjudicar], más los gastos de entrega y patentamiento. ¿Te mando los números por escrito?»
 
-Es un guion que no promete nada que no puedas cumplir. Por eso mismo sirve: el cliente que ya escuchó una fecha de entrega asegurada en otro lado nota la diferencia.
+Es un guion que no promete nada que no puedas cumplir. Por eso mismo sirve: el cliente que ya escuchó una promesa de entrega en otro lado nota la diferencia.
 
 ## Errores comunes al vender planes
 
-- **Prometer una fecha de entrega.** El sorteo no se puede prometer, y la licitación depende de las otras ofertas.
+- **Prometer una fecha de entrega que el contrato no asegura.** El sorteo no se puede prometer, y la licitación depende de las otras ofertas.
 - **Vender la cuota como si fuera fija.** La primera suba termina en un reclamo.
 - **Mostrar solo la cuota pura.** La cuota que se paga es más alta.
 - **No hablar del pago al adjudicar.** Es la sorpresa más cara: el cliente sale adjudicado y no tiene la plata.
@@ -129,7 +131,7 @@ El último número de la lista no sale del CRM. Quasor cubre la venta: la consul
 
 ## En pocas palabras
 
-- Un plan se vende explicando tres cosas: la cuota se mueve, la adjudicación no tiene fecha y al adjudicar hay que poner plata.
+- Un plan se vende explicando tres cosas: la cuota se mueve, la adjudicación solo tiene fecha si el contrato la pacta y al adjudicar hay que poner plata.
 - Las cuentas van por escrito, con la lista vigente y la licitación como estimada.
 - Cada consulta de plan necesita dueño, presupuesto y una próxima fecha de contacto.
 
