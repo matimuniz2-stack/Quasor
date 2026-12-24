@@ -64,7 +64,7 @@ El reparto sirve de poco sin un plazo. Si prendés la reasignación, la consulta
 
 ### Etapas pensadas para autos
 
-El embudo de una concesionaria no es el de una inmobiliaria. En Quasor viene armado así: Interesado, Test drive agendado, Test drive realizado, Hizo una oferta, Reservó, Cierre y Venta, más Perdido. El hito que marca la intención fuerte es el test drive realizado.
+El embudo de una concesionaria no es el de una inmobiliaria. En Quasor viene armado así: Interesado, En seguimiento, Test drive agendado, Realizó test drive, Hizo una oferta, Reservó, Cierre en curso y Venta concretada, más Cerrado sin venta. El hito que marca la intención fuerte es el test drive realizado. Qué le toca hacer al vendedor en cada etapa está en la guía de [seguimiento de leads de autos](/guias/seguimiento-de-leads-de-autos).
 
 Al mover una oportunidad, Quasor pide lo que la etapa exige, como el precio, la seña o el motivo de pérdida, y te propone la próxima tarea. Si una oportunidad queda parada varios días en una etapa, avisa.
 
