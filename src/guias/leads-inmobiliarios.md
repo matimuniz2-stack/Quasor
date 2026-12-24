@@ -4,8 +4,9 @@ seo: "Leads inmobiliarios: cómo conseguirlos sin perderlos"
 descripcion: "Leads inmobiliarios en Argentina: de dónde salen, por qué no conviene comprar listas y cómo seguir cada consulta hasta la venta sin perder ninguna."
 rubro: "inmobiliaria"
 publicado: 2026-12-20
+actualizado: 2026-12-24
 bajada: "Portales, Meta, Google, Mercado Libre, tu web, carteles y referidos. Y un proceso para que ninguna consulta quede sin dueño ni sin respuesta."
-relacionadas: ["meta-ads-para-inmobiliarias", "costo-por-consulta-y-costo-por-venta"]
+relacionadas: ["meta-ads-para-inmobiliarias", "costo-por-consulta-y-costo-por-venta", "como-elegir-un-crm-inmobiliario"]
 preguntas:
   - q: "¿De dónde salen los leads de una inmobiliaria?"
     a: "De los portales como Zonaprop y Argenprop, de Mercado Libre, de los anuncios de Meta y Google, de la web propia, de los carteles y de los referidos. Cada canal llega por un lado distinto, por eso conviene juntarlos en un solo lugar con su origen marcado."
@@ -83,7 +84,7 @@ Todas las consultas, de todos los canales, en un solo lugar y con su canal marca
 
 ### 2. Que tenga dueño en el momento
 
-Una consulta sin dueño es de todos y, por lo tanto, de nadie. En Quasor definís qué porcentaje de las consultas recibe cada vendedor, y el reparto se hace así. Al vendedor le llega el aviso con el nombre, la propiedad y el canal. Las consultas de Tokko que ya tienen agente van al usuario de Quasor con su mismo mail.
+Una consulta sin dueño es de todos y, por lo tanto, de nadie. En Quasor definís qué porcentaje de las consultas recibe cada vendedor, y el reparto se hace así. Al vendedor le llega el aviso con el nombre, la propiedad y el canal. Las consultas de Tokko que ya tienen agente van al usuario de Quasor con su mismo mail. Qué criterio de reparto conviene en cada caso está en la guía de [asignación de leads](/guias/asignacion-de-leads).
 
 ### 3. Un plazo para contestar
 

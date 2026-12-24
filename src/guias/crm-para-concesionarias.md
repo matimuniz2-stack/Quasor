@@ -4,8 +4,9 @@ seo: "CRM para concesionarias: qué tiene que tener"
 descripcion: "Qué tiene que tener un CRM para concesionarias: consultas de Meta, Mercado Libre y el salón, reparto, test drive, presupuesto, permuta y boleto."
 rubro: "concesionaria"
 publicado: 2026-12-20
+actualizado: 2026-12-24
 bajada: "Lo que necesita una concesionaria oficial, un grupo multimarca o una agencia de usados para llegar de la consulta al boleto. Y lo que un CRM de ventas no hace."
-relacionadas: ["leads-de-autos", "crm-inmobiliario-con-ia"]
+relacionadas: ["leads-de-autos", "crm-inmobiliario-con-ia", "como-vender-planes-de-ahorro"]
 preguntas:
   - q: "¿Un CRM para concesionarias maneja el taller y los turnos de servicio?"
     a: "No. Un CRM de ventas cubre el salón: consultas, test drive, presupuestos, permutas, boletos y ventas. Quasor no maneja taller, turnos de servicio, repuestos ni garantías, y no reemplaza tu sistema de gestión."
@@ -57,7 +58,7 @@ Una consulta sin dueño es una consulta perdida. El reparto tiene que ser autom�
 
 En Quasor las consultas se reparten primero por sucursal y después por vendedor, con el porcentaje que fijás para cada uno. Al vendedor le suena el celular con el nombre, el auto y el canal. Las consultas de plan de ahorro pueden tener su propio reparto, y los gerentes de sucursal ven solo a su gente.
 
-El reparto sirve de poco sin un plazo. Si prendés la reasignación, la consulta que el vendedor no contacta a tiempo pasa al siguiente. El plazo va de 1 a 120 horas hábiles y el vendedor recibe un aviso antes de que venza. Abrir el WhatsApp desde la consulta o tocar **Llamé** la marca como contactada.
+El reparto sirve de poco sin un plazo. Si prendés la reasignación, la consulta que el vendedor no contacta a tiempo pasa al siguiente. El plazo va de 1 a 120 horas hábiles y el vendedor recibe un aviso antes de que venza. Abrir el WhatsApp desde la consulta o tocar **Llamé** la marca como contactada. Qué criterio de reparto conviene en cada caso está en la guía de [asignación de leads](/guias/asignacion-de-leads).
 
 ## Del interesado al boleto
 
@@ -85,7 +86,7 @@ Así se lee un presupuesto con permuta. Los importes son de ejemplo:
 | Permuta: usado 2017 | − $ 9.500.000 |
 | **Saldo** | **$ 15.150.000** |
 
-En el plan de ahorro, el presupuesto muestra la licitación estimada y el pago al adjudicar. La lista de planes de cada administradora se sube en Excel y la IA la lee. En el leasing cargás los números del broker y Quasor muestra los cánones, el IVA, la tasa directa y las deducciones de Ganancias y Bienes Personales.
+En el plan de ahorro, el presupuesto muestra la licitación estimada y el pago al adjudicar. La lista de planes de cada administradora se sube en Excel y la IA la lee. Las cuentas y lo que conviene explicarle al cliente están en la guía de [cómo vender planes de ahorro](/guias/como-vender-planes-de-ahorro). En el leasing cargás los números del broker y Quasor muestra los cánones, el IVA, la tasa directa y las deducciones de Ganancias y Bienes Personales.
 
 ### Permuta con tasación
 

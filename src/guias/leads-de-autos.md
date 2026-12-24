@@ -4,8 +4,9 @@ seo: "Leads de autos: de dónde vienen y cómo no perderlos"
 descripcion: "Leads de autos: de dónde llegan en Argentina, por qué se pierden y un proceso de seis pasos para que tu concesionaria o agencia conteste y venda más."
 rubro: "concesionaria"
 publicado: 2026-12-20
+actualizado: 2026-12-24
 bajada: "Meta, Mercado Libre, la web, el salón y Google: qué trae cada canal, qué suele salir mal y cómo armar un proceso para que ninguna consulta quede sin dueño."
-relacionadas: ["crm-para-concesionarias", "costo-por-consulta-y-costo-por-venta"]
+relacionadas: ["crm-para-concesionarias", "costo-por-consulta-y-costo-por-venta", "seguimiento-de-leads-de-autos"]
 preguntas:
   - q: "¿De dónde vienen los leads de autos?"
     a: "Sobre todo de los formularios de Meta (Facebook e Instagram), de los avisos de Mercado Libre, de la web propia, del salón y de los formularios de Google Ads. Cada canal trae datos distintos y conviene juntarlos en un solo lugar."
@@ -77,7 +78,7 @@ En Quasor, Meta, Google, Mercado Libre y tu web entran solas; las consultas de s
 
 Cada consulta necesita dueño desde el primer minuto. Las reglas tienen que estar escritas antes: qué porcentaje recibe cada vendedor, qué sucursal atiende qué, y qué pasa con un cliente que ya tiene vendedor.
 
-En Quasor el reparto sale de los porcentajes que definís para cada vendedor, y también se pueden fijar responsables por campaña o por anuncio. En Mercado Libre, si el cliente ya tiene una oportunidad abierta, sigue con esa persona; si no, va al vendedor de la publicación, y si no hay ninguno, al reparto. Así se corta el problema de los dos vendedores.
+En Quasor el reparto sale de los porcentajes que definís para cada vendedor, y también se pueden fijar responsables por campaña o por anuncio. En Mercado Libre, si el cliente ya tiene una oportunidad abierta, sigue con esa persona; si no, va al vendedor de la publicación, y si no hay ninguno, al reparto. Así se corta el problema de los dos vendedores. Qué criterio de reparto conviene en cada caso está en la guía de [asignación de leads](/guias/asignacion-de-leads).
 
 ### 3. Fijar un plazo de respuesta
 
@@ -89,7 +90,7 @@ En Quasor el plazo va de 1 a 120 horas hábiles, con uno general y otro por vend
 
 Contestar no es vender. Cada consulta tiene que avanzar por etapas (test drive, oferta, reserva) con una próxima tarea siempre a la vista.
 
-En Quasor, el vendedor toca WhatsApp y se abre el chat con un mensaje armado; Quasor marca la consulta como contactada, y la conversación sigue en su WhatsApp. Al avanzar de etapa, Quasor propone la próxima tarea, y si una oportunidad queda parada, avisa. Todo queda en la ficha: si un vendedor se va, sus clientes se quedan en la empresa.
+En Quasor, el vendedor toca WhatsApp y se abre el chat con un mensaje armado; Quasor marca la consulta como contactada, y la conversación sigue en su WhatsApp. Al avanzar de etapa, Quasor propone la próxima tarea, y si una oportunidad queda parada, avisa. Todo queda en la ficha: si un vendedor se va, sus clientes se quedan en la empresa. La secuencia de contactos y los mensajes de ejemplo están en la guía de [seguimiento de leads de autos](/guias/seguimiento-de-leads-de-autos).
 
 ### 5. Registrar por qué se cayó
 
