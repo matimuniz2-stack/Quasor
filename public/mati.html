@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Matías Muñiz · Quasor</title>
+  <meta name="description" content="CEO de Quasor, el CRM para concesionarias e inmobiliarias. Escribime por WhatsApp o guardá mi contacto." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0b0c0f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:url" content="https://quasor.io/mati" />
+  <meta property="og:title" content="Matías Muñiz · Quasor" />
+  <meta property="og:description" content="Cada consulta, a tiempo y con dueño, hasta la venta." />
+  <meta property="og:image" content="https://quasor.io/og.png" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/schibsted-grotesk-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <script defer data-domain="quasor.io" src="https://plausible.io/js/script.js"></script>
+  <script>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments) };</script>
+  <style>
+    /* El mismo sistema que el resto de quasor.io: claro, un solo ámbar, mono en minúscula
+       y filetes de 1 px. La abre la tarjeta de Matías (no se indexa). */
+    :root {
+      --bg: #fafaf9; --bg-2: #f1f1ef; --ink: #14171c; --ink-2: #4a4f59; --ink-3: #646a78;
+      --line: #e4e4e1; --line-2: #cfcfca; --accent: #ff9100; --accent-on: #14171c;
+      --r-sm: 6px; --r-md: 10px;
+      --sans: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--sans); font-size: 17px; line-height: 1.5; background: var(--bg); -webkit-font-smoothing: antialiased;
+           min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    .tapa { background: #0b0c0f; color: #ecedf0; overflow: hidden; }
+    .tapa > div { position: relative; max-width: 460px; margin: 0 auto; padding: 28px 16px 0; height: 210px; }
+    .tapa img { position: absolute; right: 0; bottom: -28px; width: 185px; height: auto; }
+    .tapa p { font-weight: 600; font-size: 34px; letter-spacing: -0.04em; line-height: 1.06; margin-top: 44px; }
+    .yo { display: flex; align-items: center; gap: 16px; margin-top: -48px; position: relative; }
+    .yo img { width: 112px; height: 112px; border-radius: 50%; border: 4px solid var(--bg); background: var(--bg-2); flex: none; }
+    .yo .lbl { padding-top: 48px; }
+    main { width: 100%; max-width: 460px; margin: 0 auto; padding: 0 16px 28px; flex: 1; display: flex; flex-direction: column; }
+    .marca { display: flex; align-items: baseline; gap: 12px; }
+    .wm { font-weight: 700; font-size: 30px; letter-spacing: -0.05em; line-height: 1; }
+    .wm i { color: var(--accent); font-style: normal; }
+    .lbl { font-family: var(--mono); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: lowercase; color: var(--ink-3); }
+    h1 { font-size: clamp(30px, 8.6vw, 38px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.06; margin: 16px 0 10px; }
+    .bajada { color: var(--ink-2); font-size: 17px; }
+    .botones { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .btn { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 18px; border-radius: var(--r-md);
+           text-decoration: none; color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); transition: transform .12s ease; }
+    .btn:active { transform: translateY(1px); }
+    .btn:hover { box-shadow: inset 0 0 0 1px var(--ink-3); }
+    .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .btn .ic { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--bg-2); color: var(--ink-2); }
+    .btn .ic svg { width: 20px; height: 20px; }
+    .btn b { display: block; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; line-height: 1.2; }
+    .btn small { display: block; color: var(--ink-3); font-size: 14px; line-height: 1.3; margin-top: 2px; }
+    .btn .fl { margin-left: auto; color: var(--ink-3); font-size: 20px; }
+    .btn.prim { background: var(--accent); color: var(--accent-on); box-shadow: none; }
+    .btn.prim .ic { background: rgba(255,255,255,.55); color: var(--accent-on); }
+    .btn.prim small { color: rgba(20,23,28,.72); }
+    .btn.prim .fl { color: var(--accent-on); }
+    .btn.prim:hover { background: #f28800; }
+    /* El segundo botón de demo va en tinta: un solo ámbar por pantalla. */
+    .btn.tinta { background: var(--ink); color: #fff; box-shadow: none; }
+    .btn.tinta:hover { background: #2a2e36; }
+    .btn.tinta .ic { background: rgba(255,255,255,.12); color: #fff; }
+    .btn.tinta small { color: rgba(255,255,255,.72); }
+    .btn.tinta .fl { color: #fff; }
+    .prueba { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .prueba p { font-size: 15px; color: var(--ink-2); margin-top: 8px; }
+    .prueba .lbl { color: var(--ink); }
+    .prueba strong { color: var(--ink); font-weight: 600; }
+    footer { margin-top: auto; padding-top: 24px; font-size: 14px; color: var(--ink-3); display: flex; justify-content: space-between; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
+    footer nav { display: flex; gap: 0 8px; }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: var(--ink-2); }
+    footer a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="tapa"><div>
+    <div class="wm">quasor<i>.</i></div>
+    <p>¡Hola!</p>
+    <img src="/quasor/saludando.webp" alt="" />
+  </div></header>
+  <main>
+
+    <div class="yo"><img src="/quasor/matias.webp" width="112" height="112" alt="Matías Muñiz" /><span class="lbl">CEO de Quasor</span></div>
+    <h1>Matías Muñiz</h1>
+    <p class="bajada">Hacemos el CRM para concesionarias e inmobiliarias: junta las consultas de Meta, Google, Mercado Libre y tu web, y se las da al vendedor que le toca.</p>
+
+    <div class="botones">
+      <a class="btn prim" data-wa="hola" href="https://wa.me/5492235515498">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 18.900z"/><path d="M9 11h6M9 14h4"/></svg></span>
+        <span><b>Escribime por WhatsApp</b><small>+54 9 223 551-5498</small></span><span class="fl">→</span>
+      </a>
+      <a class="btn tinta" data-ev="Guardar contacto" href="/matias-muniz.vcf" download="matias-muniz.vcf">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6 1.500 0 2.800.3 4 .9"/><path d="M18 14v6M15 17h6"/></svg></span>
+        <span><b>Guardá mi contacto</b><small>Queda en tu agenda</small></span><span class="fl">→</span>
+      </a>
+      <a class="btn" data-wa="demo" href="https://wa.me/5492235515498">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-3 3 2 4-4"/></svg></span>
+        <span><b>Pedí una demo</b><small>Te la muestro sin cargo</small></span><span class="fl">→</span>
+      </a>
+      <a class="btn" data-ev="Web" href="/?utm_source=tarjeta-mati&amp;utm_medium=nfc">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
+        <span><b>Mirá cómo funciona</b><small>quasor.io</small></span><span class="fl">→</span>
+      </a>
+      <a class="btn" data-ev="Instagram" href="https://www.instagram.com/quasortech/">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.600"/><path d="M16.500 7.500h.01"/></svg></span>
+        <span><b>Instagram</b><small>@quasortech</small></span><span class="fl">→</span>
+      </a>
+      <a class="btn" data-ev="Mail" href="mailto:ventas@quasor.io">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span><b>Mail</b><small>ventas@quasor.io</small></span><span class="fl">→</span>
+      </a>
+    </div>
+
+    <div class="prueba">
+      <div class="lbl">Ya trabajan con Quasor</div>
+      <p><strong>Zamboni Negocios Inmobiliarios</strong> · <strong>MG</strong>, <strong>Chery</strong>, <strong>Fiat</strong> y <strong>Senderos</strong> (Grupo Giama)</p>
+      <p>La demo no cuesta nada. El precio se conversa ahí.</p>
+    </div>
+
+    <footer>
+      <span>© Quasor</span>
+      <nav aria-label="Pie"><a href="/legal/privacidad">Privacidad</a><a href="/?utm_source=tarjeta-mati&amp;utm_medium=nfc">quasor.io</a></nav>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var WA = 'https://wa.me/5492235515498?text=';
+      // El mensaje dice de dónde viene: así se sabe que la consulta salió de la tarjeta.
+      var MSG = {
+        hola: 'Hola Matías, me pasaste tu tarjeta de Quasor.',
+        demo: 'Hola Matías, me pasaste tu tarjeta de Quasor. Quiero ver una demo.'
+      };
+
+      document.querySelectorAll('[data-wa]').forEach(function (a) {
+        var r = a.getAttribute('data-wa');
+        a.href = WA + encodeURIComponent(MSG[r]);
+        a.addEventListener('click', function () { window.plausible('Tarjeta Mati WhatsApp', { props: { boton: r } }); });
+      });
+      document.querySelectorAll('[data-ev]').forEach(function (a) {
+        a.addEventListener('click', function () { window.plausible('Tarjeta Mati ' + a.getAttribute('data-ev')); });
+      });
+    })();
+  </script>
+</body>
+</html>
