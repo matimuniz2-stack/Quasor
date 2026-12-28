@@ -82,7 +82,7 @@ const sitemapXml = {
 };
 
 // Páginas que no van al sitemap: la 404 y /ig (noindex: es la puerta de la bio de Instagram).
-const EXCLUDE = new Set(['/404', '/ig']);
+const EXCLUDE = new Set(['/404', '/ig', '/amigo']);
 
 // HTML que vive tal cual en public/ (no pasa por Astro) y sí se indexa.
 const STATIC_PAGES = readdirSync('public')

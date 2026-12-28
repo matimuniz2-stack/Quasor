@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Quasor;;;
+FN:Quasor
+ORG:Quasor
+NOTE:CRM para concesionarias e inmobiliarias
+TEL;TYPE=CELL,VOICE:+5492235515498
+EMAIL;TYPE=INTERNET:ventas@quasor.io
+URL:https://quasor.io
+END:VCARD
