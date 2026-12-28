@@ -119,7 +119,7 @@
     </div>
 
     <footer>
-      <span>© Quasor</span>
+      <span>© Quasor<span id="cual"></span></span>
       <nav aria-label="Pie"><a href="/legal/privacidad">Privacidad</a><a href="/?utm_source=tarjeta&amp;utm_medium=nfc">quasor.io</a></nav>
     </footer>
   </main>
@@ -127,9 +127,12 @@
   <script>
     (function () {
       var WA = 'https://wa.me/5492235515498?text=';
-      // Cada tarjeta lleva su número (/amigo?n=1): el mensaje lo repite y así se sabe quién recomendó.
+      // Cada tarjeta lleva su número (/amigo?n=1) o su código (/amigo?t=39CE): el mensaje lo repite y así se sabe quién recomendó.
       var n = (new URLSearchParams(location.search).get('n') || '').replace(/\D/g, '').slice(0, 3);
-      var DE = 'Hola, me pasaron la tarjeta ' + (n ? 'N.º ' + n + ' ' : '') + 'de Quasor. ';
+      var c = (new URLSearchParams(location.search).get('t') || '').replace(/[^0-9a-z]/gi, '').slice(0, 4).toUpperCase();
+      var cual = n ? 'N.º ' + n : c;
+      var DE = 'Hola, me pasaron la tarjeta ' + (cual ? cual + ' ' : '') + 'de Quasor. ';
+      if (cual) document.getElementById('cual').textContent = ' · tarjeta ' + cual;
       var MSG = {
         inmobiliaria: DE + 'Tengo una inmobiliaria y quiero ver la demo.',
         concesionaria: DE + 'Tengo una concesionaria y quiero ver la demo.'
@@ -138,7 +141,7 @@
       document.querySelectorAll('[data-wa]').forEach(function (a) {
         var r = a.getAttribute('data-wa');
         a.href = WA + encodeURIComponent(MSG[r]);
-        a.addEventListener('click', function () { window.plausible('Demo tarjeta', { props: { rubro: r, tarjeta: n || 'sin número' } }); });
+        a.addEventListener('click', function () { window.plausible('Demo tarjeta', { props: { rubro: r, tarjeta: cual || 'sin número' } }); });
       });
       document.querySelectorAll('[data-ev]').forEach(function (a) {
         a.addEventListener('click', function () { window.plausible('Tarjeta ' + a.getAttribute('data-ev')); });
