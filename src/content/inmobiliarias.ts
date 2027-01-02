@@ -39,7 +39,7 @@ export const tokko = {
   soft: 'Quasor reparte, sigue y mide.',
   texto: [
     'Cada 30 minutos entran las consultas de Tokko, con su portal: Zonaprop o Argenprop. Cada hora se actualizan tus propiedades.',
-    'Si además conectás Mercado Libre, sus consultas siguen llegando por Tokko; la conexión directa vincula cada publicación con su propiedad.',
+    'Las consultas de Mercado Libre también te siguen llegando por Tokko. Conectar Mercado Libre sirve para que cada publicación quede vinculada a su propiedad.',
     'El gasto de Meta y Google se reparte entre las propiedades de cada anuncio: ves cuánto te cuesta cada consulta de cada una.',
   ],
   link: { href: '/medir-publicidad', label: 'Cómo se mide la publicidad' },
@@ -197,7 +197,7 @@ export const preguntas: FaqItem[] = [
   },
   {
     q: '¿Se conecta con Zonaprop y Argenprop?',
-    a: 'A través de Tokko. Las consultas que te llegan a Tokko desde Zonaprop y Argenprop entran a Quasor cada 30 minutos, con el portal de origen marcado. Quasor no publica en los portales. Si conectás Mercado Libre, se usa para vincular tus publicaciones a cada propiedad; sus consultas siguen llegando por Tokko.',
+    a: 'A través de Tokko. Las consultas que te llegan a Tokko desde Zonaprop y Argenprop entran a Quasor cada 30 minutos, con el portal de origen marcado. Quasor no publica en los portales. Las consultas de Mercado Libre también te siguen llegando por Tokko: conectarlo sirve para que cada publicación quede vinculada a su propiedad.',
   },
   {
     q: '¿Puedo cambiar las etapas?',
@@ -217,7 +217,7 @@ export const preguntas: FaqItem[] = [
   },
   {
     q: '¿Cuánto tarda en estar andando?',
-    a: 'En 1 o 2 semanas. Conectamos Tokko, Meta, Google y Mercado Libre, armamos con vos el reparto, las etapas y el mensaje de WhatsApp, y capacitamos a tus vendedores. Si ya tenés tus consultas en una planilla, las importamos en Excel o CSV.',
+    a: 'En general, en 1 o 2 semanas; con personalizaciones, hasta 4. Conectamos Tokko, Meta, Google y Mercado Libre, armamos con vos el reparto, las etapas y el mensaje de WhatsApp, y capacitamos a tus vendedores. Si ya tenés tus consultas en una planilla, las importamos en Excel o CSV.',
   },
   {
     q: '¿Sirve para alquileres?',

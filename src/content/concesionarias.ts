@@ -43,7 +43,7 @@ export const hero = {
     {
       etapa: 'Interesado',
       tarjetas: [
-        { lead: 'Lucía F.', fuente: 'Meta Ads', auto: AUTO_0KM, responsable: 'Paula G.', temperatura: 'Caliente' },
+        { lead: 'Romina C.', fuente: 'Meta Ads', auto: AUTO_0KM, responsable: 'Paula G.', temperatura: 'Caliente' },
         { lead: 'Javier R.', fuente: 'Mercado Libre', auto: PICKUP, responsable: 'Lucas R.', temperatura: 'Medio' },
       ],
     },
@@ -128,13 +128,13 @@ export const presupuesto = {
   aviso: {
     app: 'Quasor',
     cuando: 'ahora',
-    titulo: `Lucía F. volvió a abrir el presupuesto ${NUMERO}`,
+    titulo: `Romina C. volvió a abrir el presupuesto ${NUMERO}`,
     cuerpo: `${VISITAS} visitas · la anterior hace 1 día`,
   },
   ficha: {
     numero: NUMERO,
     estado: 'Vigente',
-    lead: 'Lucía F.',
+    lead: 'Romina C.',
     vendedor: 'Paula G.',
     vigenciaDias: 15,
     visitas: `${VISITAS} visitas`,
@@ -230,11 +230,11 @@ export const tipos = {
     },
     {
       titulo: 'Grupo multimarca',
-      texto: ['Cada marca con su razón social, logo, cuentas y talonario. Reparto por sucursal y un solo usuario para todo el grupo.'],
+      texto: ['Cada marca con su razón social, logo, cuentas y talonario. Reparto por sucursal. Cada persona entra con su usuario a todas las marcas del grupo.'],
     },
     {
       titulo: 'Agencia de usados',
-      texto: ['Cada unidad con VIN, patente, kilómetros y dominio. Los avisos de Mercado Libre se vinculan solos por patente o VIN.'],
+      texto: ['Cada unidad con VIN, patente y kilómetros. Los avisos de Mercado Libre se vinculan solos por patente o VIN.'],
     },
   ],
 };
@@ -270,7 +270,7 @@ export const preguntas: FaqItem[] = [
   },
   {
     q: '¿Puedo traer los clientes que tengo en otro sistema?',
-    a: 'Sí. Importás una planilla de Excel o un CSV en tres pasos: archivo, columnas y revisión, hasta 1.000 filas por vez, y nada se crea hasta el último paso. En la puesta en marcha lo hacemos nosotros con vos. En 1 o 2 semanas tu equipo ya lo está usando.',
+    a: 'Sí. Importás una planilla de Excel o un CSV en tres pasos: archivo, columnas y revisión, hasta 1.000 filas por vez, y nada se crea hasta el último paso. En la puesta en marcha lo hacemos nosotros con vos. En general, en 1 o 2 semanas tu equipo ya lo está usando; con personalizaciones, hasta 4.',
   },
   {
     q: '¿El presupuesto calcula el leasing?',

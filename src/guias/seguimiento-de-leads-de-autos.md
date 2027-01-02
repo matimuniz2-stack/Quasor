@@ -111,7 +111,7 @@ En Quasor el primer mensaje no se escribe de cero. El vendedor toca WhatsApp des
 El mejor seguimiento no es el que insiste más. Es el que llama cuando el cliente está pensando en el auto. Estas son las señales:
 
 - **Abrió el presupuesto.** En Quasor, cuando el cliente abre el link, al vendedor le llega el aviso **Presupuesto abierto**, y en el presupuesto queda cuántas veces lo vio.
-- **Volvió a consultar.** Si la misma persona vuelve a consultar por Mercado Libre pasadas 24 horas, o por otro aviso, el vendedor recibe el aviso **Volvió a consultar**.
+- **Volvió a consultar.** Si la misma persona vuelve a consultar por Mercado Libre pasadas 24 horas, o por otra publicación, al vendedor le llega la notificación **Volvió a consultar**.
 - **Se vence el presupuesto.** En Quasor el presupuesto tiene vigencia y, vencido, no se puede compartir hasta renovarlo. Renovarlo es un motivo real para escribir.
 - **Cambió algo.** Llegó la unidad, hay una bonificación nueva o ya está la tasación de su usado.
 

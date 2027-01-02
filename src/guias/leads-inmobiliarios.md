@@ -51,7 +51,7 @@ Con Mercado Libre pasa algo parecido. Si trabajás con Tokko, sus consultas sigu
 
 ### Meta y Google
 
-Los formularios de Facebook e Instagram entran a Quasor en el momento en que la persona los envía, con su campaña, su conjunto y su anuncio. Los de Google Ads entran en el momento si el formulario tiene configurado el webhook, y si no, cada 15 minutos.
+Los formularios de Facebook e Instagram entran a Quasor en el momento en que la persona los envía, con su campaña, su conjunto y su anuncio. Los de Google Ads entran en el momento o cada 15 minutos, según cómo quede configurado el formulario.
 
 Los anuncios que mandan a WhatsApp son otra historia: la charla queda en el WhatsApp de quien atiende y esa persona no entra sola al CRM. Lo explicamos en [Meta Ads para inmobiliarias](/guias/meta-ads-para-inmobiliarias).
 

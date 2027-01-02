@@ -42,7 +42,7 @@ En Quasor entra en el momento en que la persona envía el formulario, con su opo
 
 El lead de Mercado Libre pregunta por una unidad concreta, con precio y fotos. Lo importante es que llegue atado a esa unidad, para que el vendedor no tenga que adivinar por cuál auto escribió.
 
-En Quasor entran los contactos del aviso en el momento, con la unidad, y como respaldo se revisa cada cuenta cada 10 minutos. Si la misma persona vuelve a consultar pasadas 24 horas, o por otro aviso, el vendedor recibe el aviso **Volvió a consultar**. Más en [Mercado Libre + Quasor](/integraciones/mercado-libre).
+En Quasor entran los contactos del aviso en el momento, con la unidad, y como respaldo se revisa cada cuenta cada 10 minutos. Si la misma persona vuelve a consultar pasadas 24 horas, o por otra publicación, al vendedor le llega la notificación **Volvió a consultar**. Más en [Mercado Libre + Quasor](/integraciones/mercado-libre).
 
 ### Web, salón y Google
 
@@ -110,7 +110,7 @@ Mirá esta comparación. Los números son de ejemplo:
 | Google Ads | $ 360.000 | 24 | $ 15.000 | 2 | $ 180.000 |
 | Mercado Libre | sin dato | 70 | sin dato | 3 | sin dato |
 
-En el ejemplo, la consulta de Google cuesta el triple que la de Meta, pero la venta de Google sale más barata. Mirando solo el costo por consulta, cortarías la campaña que mejor vende.
+En el ejemplo, la consulta de Google cuesta el triple que la de Meta, pero la venta de Google sale más barata. Mirando solo el costo por consulta, cortarías la campaña que vende más barato.
 
 En Quasor el tablero muestra las ventas por canal. Para Meta y Google, además, trae el gasto todas las noches y calcula el costo por venta de cada campaña. De Mercado Libre y de tu web ves consultas y ventas, sin inversión que cruzar. Lo contamos paso a paso en [cómo se mide la publicidad](/medir-publicidad) y en la guía de [costo por consulta y costo por venta](/guias/costo-por-consulta-y-costo-por-venta).
 

@@ -13,11 +13,11 @@ import google from '../../assets/logos/google-ads.svg';
 import { indice } from '../../content/integraciones';
 
 const LOGOS = { meta, tokko, mercadolibre, google } as const;
-// «Con el webhook, en el momento; sin él, cada 15 minutos…» → «En el momento o cada 15 minutos».
+// «En el momento o cada 15 minutos, según…» → «En el momento o cada 15 minutos».
 const cuando = (t: string) => {
   const ya = /en el momento/i.test(t);
   const cada = t.match(/cada \d+ minutos/i)?.[0].toLowerCase();
-  if (ya && cada && /sin él/i.test(t)) return `En el momento o ${cada}`;
+  if (ya && cada && /o cada \d+/i.test(t)) return `En el momento o ${cada}`;
   if (ya) return 'En el momento';
   if (cada) return cada[0].toUpperCase() + cada.slice(1);
   return t.split(/[.;]/)[0].trim();

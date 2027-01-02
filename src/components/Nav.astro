@@ -5,10 +5,13 @@
 // termina en «Pedí una demo» y, abierto, el botón dice «Cerrar» (solo con CSS).
 import { APP_URL, NAV } from '../site.js';
 import DemoButton from './DemoButton.astro';
+import BotonMedida from './a-medida/BotonMedida.astro';
 import Wordmark from './Wordmark.astro';
 
 const INGRESAR_TITLE = 'Ingresar a Quasor (para equipos que ya lo usan)';
 const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+// En /a-medida se ofrece un desarrollo, no la demo: el botón es el mismo de la página.
+const aMedida = here === '/a-medida';
 const current = (href: string) => (href === here ? 'page' : href !== '/' && here.startsWith(href + '/') ? 'true' : undefined);
 ---
 <header class="nav" data-nav>
@@ -19,7 +22,9 @@ const current = (href: string) => (href === here ? 'page' : href !== '/' && here
     </nav>
     <div class="end">
       <a class="btn btn-quiet ingresar" href={APP_URL} title={INGRESAR_TITLE} aria-label={INGRESAR_TITLE} data-ingresar="nav">Ingresar</a>
-      <DemoButton variant="dark" lugar="nav" class="nav-demo" arrow={false} />
+      {aMedida
+        ? <BotonMedida variant="dark" lugar="nav" class="nav-demo" arrow={false} />
+        : <DemoButton variant="dark" lugar="nav" class="nav-demo" arrow={false} />}
       <button class="menu-btn" type="button" popovertarget="menu-movil" aria-controls="menu-movil">
         <span class="mb-abrir">Menú</span><span class="mb-cerrar">Cerrar</span>
       </button>
@@ -32,7 +37,9 @@ const current = (href: string) => (href === here ? 'page' : href !== '/' && here
         {NAV.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
         <a href={APP_URL} title={INGRESAR_TITLE} data-ingresar="menu-celu">Ingresar a Quasor</a>
       </nav>
-      <DemoButton lugar="menu-celu" variant="dark" class="menu-demo" />
+      {aMedida
+        ? <BotonMedida lugar="menu-celu" variant="dark" class="menu-demo" />
+        : <DemoButton lugar="menu-celu" variant="dark" class="menu-demo" />}
     </div>
   </div>
 </header>

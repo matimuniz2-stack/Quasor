@@ -42,7 +42,7 @@ export interface Props {
 
 const {
   title, description, image, imageAlt, noindex, schema = [], crumbs,
-  label, h1, h1Soft, lead, note = 'Demo sin cargo · andando en 1 o 2 semanas',
+  label, h1, h1Soft, lead, note = 'Demo sin cargo · en general, andando en 1 o 2 semanas',
   slug, rubro, secondary, closing, qz,
 } = Astro.props;
 
@@ -51,9 +51,9 @@ const pageSchema = [breadcrumbList(crumbs, `${SITE_URL}${path}`), ...schema];
 const hasFigure = Astro.slots.has('figure');
 // Por defecto, el mismo cierre que la home (contenido/home.md § 9).
 const closingProps = closing === false ? null : closing ?? {
-  title: `Miralo andando en ${DEMO_MINUTOS} minutos.`,
-  text: 'Te mostramos el recorrido entero, de la consulta a la venta, con el vocabulario de tu rubro.',
-  note: `Son ${DEMO_MINUTOS} minutos. La demo no cuesta nada.`,
+  title: `Te lo mostramos en una llamada de ${DEMO_MINUTOS} minutos.`,
+  text: 'Ves el recorrido entero, de la consulta a la venta, con el vocabulario de tu rubro.',
+  note: 'La demo no cuesta nada.',
 };
 ---
 <Base title={title} description={description} image={image} imageAlt={imageAlt} noindex={noindex} rubro={rubro} schema={pageSchema}>

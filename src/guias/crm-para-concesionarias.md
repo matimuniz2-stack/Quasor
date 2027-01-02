@@ -117,7 +117,7 @@ No todas las concesionarias necesitan lo mismo. Esto pesa más en cada caso:
 | Tipo | Lo que más pesa | Cómo lo resuelve Quasor |
 |---|---|---|
 | Concesionaria oficial | Test drive, plan de ahorro y reporte para la marca | Boleto, vista Terminal y Modo evento para lanzamientos. Un curso en video forma a los vendedores |
-| Grupo multimarca | Varias marcas, razones sociales y sucursales | Cada marca con su razón social, logo, cuentas y talonario. Un solo usuario para todo el grupo |
+| Grupo multimarca | Varias marcas, razones sociales y sucursales | Cada marca con su razón social, logo, cuentas y talonario. Cada persona entra con su usuario a todas las marcas del grupo |
 | Agencia de usados | La ficha de cada unidad y Mercado Libre | Cada unidad con VIN, patente, kilómetros y estado del dominio. Los avisos se vinculan por patente o VIN |
 
 En un grupo hay dos casos que se repiten. Dos sucursales que publican con la misma página de Facebook: en Quasor, cada consulta va a una u otra según una palabra del formulario, como el nombre de la sucursal. Y varias marcas con una sola cuenta de Mercado Libre: cada publicación va a su empresa.
@@ -131,6 +131,6 @@ En un grupo hay dos casos que se repiten. Dos sucursales que publican con la mis
 5. ¿Permuta, boleto y venta quedan en la misma oportunidad?
 6. Si un vendedor se va, ¿sus clientes quedan en la empresa? En Quasor, sí: cada consulta queda con su historial.
 7. ¿Podés traer tu base actual y llevarte tus datos? Quasor importa planillas de Excel o CSV en tres pasos y exporta en CSV desde cada pantalla.
-8. ¿Cuánto tarda en estar andando? En Quasor, 1 o 2 semanas, y la puesta en marcha la hace el equipo de Quasor con vos.
+8. ¿Cuánto tarda en estar andando? En Quasor, en general 1 o 2 semanas (con personalizaciones, hasta 4), y la puesta en marcha la hace el equipo de Quasor con vos.
 
 Si tu equipo además vende propiedades o querés ver qué hace la IA adentro de un CRM, seguí con [CRM con IA](/guias/crm-inmobiliario-con-ia). Y el recorrido completo para autos está en [Quasor para concesionarias](/concesionarias).

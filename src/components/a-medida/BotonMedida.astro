@@ -9,12 +9,13 @@ interface Props {
   lugar: string;
   label?: string;
   variant?: 'primary' | 'dark' | 'ghost';
+  arrow?: boolean;
   class?: string;
 }
-const { lugar, label = 'Contanos qué necesitás', variant = 'primary', class: cls = '' } = Astro.props;
+const { lugar, label = 'Contanos qué necesitás', variant = 'primary', arrow = true, class: cls = '' } = Astro.props;
 ---
 <a class:list={['btn', `btn-${variant}`, cls]} href={waUrl(MENSAJE_A_MEDIDA)} target="_blank" rel="noopener" data-medida={lugar} data-evento={EVENTO_A_MEDIDA}>
-  {label}<span class="arr" aria-hidden="true">→</span>
+  {label}{arrow && <span class="arr" aria-hidden="true">→</span>}
 </a>
 
 <script>

@@ -284,6 +284,9 @@
   html.js .rv:not(.in) { opacity: 0; transform: translateY(28px); }
   .rv { transition: opacity .7s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
 
+  /* destino de un salto (#seccion): aparece de una, ver initSaltos en viva.ts */
+  .rv.ya, .ya .wd > span, .qz.ya :is(.qz-f, .qz-sh, .qz-b) { transition: none; }
+
   /* titulares palabra por palabra */
   .wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
   .wd > span { display: inline-block; transition: transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 45ms); }

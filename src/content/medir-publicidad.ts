@@ -200,7 +200,7 @@ export const ejemplos = Object.fromEntries(
 
 /* --------------------------------------------------------- 2 · cómo se mide */
 export const comoSeMide = {
-  title: 'Tres cosas que Quasor hace sola.',
+  title: 'Tres cosas que Quasor hace solo.',
   pasos: [
     {
       n: '01',
@@ -248,7 +248,7 @@ export const niveles = {
 /* --------------------------------------------- 4 · la consulta más barata no vende */
 export const loQueCambia = {
   title: 'Mirando el costo por consulta,',
-  soft: 'cortarías la que mejor vende.',
+  soft: 'cortarías la que vende más barato.',
   cierre: 'El costo por consulta te dice qué anuncio trae gente. El costo por venta, qué campaña trae compradores.',
 };
 

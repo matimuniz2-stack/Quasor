@@ -67,7 +67,7 @@ Son tres decisiones:
 2. **Si tiene una oportunidad abierta, sigue con quien la atiende.**
 3. **Si vuelve después de un tiempo,** tiene que estar decidido de antemano con quién vuelve.
 
-Así lo resuelve Quasor. Si la misma persona escribe por dos canales, queda una sola ficha. En [Mercado Libre](/integraciones/mercado-libre), si el cliente ya tiene una oportunidad abierta, sigue con esa persona. Si no, va al vendedor de la publicación o a quien figura asignado en la ficha del auto o la propiedad. Y si no hay ninguno, entra al reparto. Si vuelve a consultar pasadas 24 horas, o por otro aviso, el vendedor recibe el aviso **Volvió a consultar**.
+Así lo resuelve Quasor. Si la misma persona escribe por dos canales, queda una sola ficha. En [Mercado Libre](/integraciones/mercado-libre), si el cliente ya tiene una oportunidad abierta, sigue con esa persona. Si no, va al vendedor de la publicación o a quien figura asignado en la ficha del auto o la propiedad. Y si no hay ninguno, entra al reparto. Si vuelve a consultar pasadas 24 horas, o por otra publicación, al vendedor le llega la notificación **Volvió a consultar**.
 
 En una inmobiliaria que trabaja con Tokko, la consulta va al usuario de Quasor que tiene el mismo email que su agente en Tokko. El detalle está en [Tokko + Quasor](/integraciones/tokko).
 

@@ -168,4 +168,28 @@ function initViva() {
   upd();
 }
 
+/* ------------------------------------------- saltos dentro de la página --- */
+// Al tocar un link a una sección (#como-funciona), esa sección y lo que queda en la
+// pantalla de llegada se muestran ya, sin la aparición: si no, se llega a un blanco.
+function mostrarDestino(hash: string) {
+  if (REDUCED || hash.length < 2) return;
+  const destino = document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (!destino) return;
+  const desde = destino.getBoundingClientRect().top;
+  const hasta = desde + innerHeight * 1.2;
+  document.querySelectorAll<HTMLElement>('.rv:not(.in), .words:not(.in), [data-qz]:not(.in)').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < desde - 100 || r.top > hasta) return;
+    el.classList.add('ya', 'in');
+  });
+}
+function initSaltos() {
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href*="#"]');
+    if (a && a.origin === location.origin && a.pathname === location.pathname) mostrarDestino(a.hash);
+  });
+  if (location.hash) mostrarDestino(location.hash);
+}
+
 initViva();
+initSaltos();

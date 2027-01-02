@@ -114,7 +114,7 @@ Así lo resuelve Quasor:
 - Los formularios de Meta y Google entran con su campaña, su conjunto y su anuncio.
 - La venta se le atribuye al anuncio de la oportunidad que se vendió.
 
-Con eso, por anuncio ves inversión, consultas y costo por consulta. Por campaña y por plataforma ves, además, las ventas y el costo por venta. El costo por venta no se muestra por anuncio, porque una venta tarda semanas y pasa por varios anuncios. Si una campaña no tuvo ventas en el período, en lugar del costo por venta aparece una raya.
+Con eso, por anuncio ves inversión, consultas y costo por consulta. Por campaña y por plataforma ves, además, las ventas y el costo por venta. El costo por venta no se muestra por anuncio, porque una venta tarda semanas y pasa por varios anuncios. Si una campaña no tuvo ventas en el período, no hay costo por venta para mostrar.
 
 Cómo se conecta cada plataforma, en [Meta Lead Ads + Quasor](/integraciones/meta) y [Google Ads + Quasor](/integraciones/google-ads). Qué medir en las campañas de Meta de una inmobiliaria, en [Meta Ads para inmobiliarias](/guias/meta-ads-para-inmobiliarias).
 

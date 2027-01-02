@@ -108,4 +108,4 @@ En una inmobiliaria, los usos más directos son cargar las visitas y revisitas c
 
 En una concesionaria, preguntar «¿qué consultas del SUV 0 km siguen sin contactar?» y que te abra la lista filtrada, o subir la lista de planes de la administradora sin acomodar columnas. El resto del sistema para autos está en la guía de [CRM para concesionarias](/guias/crm-para-concesionarias) y en [Quasor para concesionarias](/concesionarias).
 
-En los dos rubros, la IA es una forma más rápida de usar el CRM. No reemplaza tener las consultas ordenadas, un reparto claro y cada venta atada a su origen. Si eso no está, la IA solo te contesta más rápido que no sabés.
+En los dos rubros, la IA es una forma más rápida de usar el CRM. No reemplaza tener las consultas ordenadas, un reparto claro y cada venta atada a su origen. Si eso no está, la IA solo te dice más rápido que ese dato no está.

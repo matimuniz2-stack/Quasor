@@ -2,7 +2,7 @@
 // 5 · Publicidad (firma 2, «qué campaña vende»): la tabla de campañas con valores
 // calculados (content/home.ts), sobre un stage, con un selector para mirarla de las dos
 // formas: por costo por consulta (Google parece la peor) o por costo por venta (Google es
-// la que mejor vende). Al cambiar, las filas se reordenan solas, la columna elegida se
+// la que vende más barato). Al cambiar, las filas se reordenan solas, la columna elegida se
 // prende con su barra y sus etiquetas, la línea de abajo lo dice y Quasor, con la lupa, lo
 // comenta. Cambia solo cada unos segundos hasta que lo tocás. Sin JS o con movimiento
 // reducido queda en «costo por venta», que es la lectura que importa.
@@ -68,7 +68,7 @@ const modos = p.modos;
                     </td>
                     <td class="c-1024">{f.ventas}</td>
                     <td class="m-cv">
-                      {f.mejor && <span class="tg tg-v mejor-t">la que mejor vende</span>}
+                      {f.mejor && <span class="tg tg-v mejor-t">la que vende más barato</span>}
                       {f.cv === null && <span class="tg tg-v nada"><span class="nada-c">{f.consultas} consultas, </span>0 ventas</span>}
                       <span class="cel">
                         <span class="bar" aria-hidden="true"><i style={`--w:${(f.barra * 100).toFixed(1)}%`}></i></span>

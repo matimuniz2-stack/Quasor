@@ -37,8 +37,8 @@ export const indice = {
     filas: [
       { nombre: 'Meta Lead Ads', logo: 'meta', href: '/integraciones/meta', trae: 'Los formularios de Facebook e Instagram, con su anuncio. Y el gasto de cada anuncio', cuando: 'Consultas, en el momento. Gasto, cada noche', rubro: 'Los dos' },
       { nombre: 'Tokko Broker', logo: 'tokko', href: '/integraciones/tokko', trae: 'Las consultas de Tokko, con su agente. Y tus propiedades', cuando: 'Consultas cada 30 minutos. Propiedades cada hora', rubro: 'Inmobiliarias' },
-      { nombre: 'Mercado Libre', logo: 'mercadolibre', href: '/integraciones/mercado-libre', trae: 'Los contactos de tus avisos, atados a la unidad', cuando: 'En el momento, con respaldo cada 10 minutos', rubro: 'Los dos' },
-      { nombre: 'Google Ads', logo: 'google', href: '/integraciones/google-ads', trae: 'Los formularios de tus anuncios de Google. Y el gasto de cada campaña', cuando: 'En el momento con el webhook; sin él, cada 15 minutos. Gasto, cada noche', rubro: 'Los dos' },
+      { nombre: 'Mercado Libre', logo: 'mercadolibre', href: '/integraciones/mercado-libre', trae: 'Los contactos de tus avisos, atados a la unidad', cuando: 'En el momento, con respaldo cada 10 minutos. Inmobiliarias con Tokko: por Tokko, cada 30', rubro: 'Los dos' },
+      { nombre: 'Google Ads', logo: 'google', href: '/integraciones/google-ads', trae: 'Los formularios de tus anuncios de Google. Y el gasto de cada campaña', cuando: 'En el momento o cada 15 minutos, según cómo quede el formulario. Gasto, cada noche', rubro: 'Los dos' },
       { nombre: 'Formularios de tu web', logo: null, href: null, trae: 'Los formularios de tu sitio, con la campaña que trajo al visitante', cuando: 'Cuando se envía el formulario', rubro: 'Los dos' },
     ],
     nota: 'Zonaprop y Argenprop entran a través de Tokko, con su origen marcado. No hay integración directa con portales.',
@@ -231,7 +231,7 @@ export const mercadoLibre = {
       title: 'Cada contacto del aviso, en el momento.',
       paras: [
         'Entran los contactos que deja el comprador: WhatsApp, teléfono, pedido de contacto, visita o cotización. Como respaldo, Quasor revisa cada cuenta cada 10 minutos.',
-        'Si vuelve a consultar pasadas 24 horas, o por otro aviso, el vendedor recibe el aviso **Volvió a consultar**.',
+        'Si vuelve a consultar pasadas 24 horas, o por otra publicación, al vendedor le llega la notificación **Volvió a consultar**.',
       ],
     },
     {
@@ -291,7 +291,7 @@ export const googleAds = {
       label: 'Entrada y gasto',
       title: 'Formularios de clientes potenciales y gasto por campaña.',
       paras: [
-        'Entran los formularios de Búsqueda, Display y YouTube: en el momento con el webhook, o cada 15 minutos sin él. El gasto, todas las noches.',
+        'Entran los formularios de Búsqueda, Display y YouTube: en el momento o cada 15 minutos, según cómo quede configurado el formulario. El gasto, todas las noches.',
         'Los formularios de tu web también quedan atados a su campaña de Google.',
       ],
     },

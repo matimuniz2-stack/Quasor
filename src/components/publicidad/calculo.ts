@@ -141,12 +141,14 @@ export function calcular(d: Datos): Resultado {
     b: menos ? 'Menos de 0,01 ventas por mes' : `${ventasTxt} ${unaVenta ? 'venta' : 'ventas'} por mes`,
     post: `: hasta ${pesos(c2)}.`,
   };
+  // Con 100 % (venden igual) el factor no cambia nada: no se muestra.
+  const factor = q === 100 ? '' : ` × ${num(q)} % de ajuste`;
   const c2F = [
     menos
-      ? `Ventas posibles = ${num(sin)} × ${num(t)} % × ${num(q)} % ${exacto(ventas, Math.round(ventas * 1e4) / 1e4) ? '=' : '≈'} ${num(ventas)}`
-      : `Ventas posibles = ${num(sin)} × ${num(t)} % × ${num(q)} % ${ventasAprox ? '≈' : '='} ${ventasTxt}`,
+      ? `Ventas posibles = ${num(sin)} × ${num(t)} %${factor} ${exacto(ventas, Math.round(ventas * 1e4) / 1e4) ? '=' : '≈'} ${num(ventas)}`
+      : `Ventas posibles = ${num(sin)} × ${num(t)} %${factor} ${ventasAprox ? '≈' : '='} ${ventasTxt}`,
     ventasAprox
-      ? `Lo que dejarían = ${num(sin)} × ${num(t)} % × ${num(q)} % × ${pesos(M)} = ${pesos(c2)}`
+      ? `Lo que dejarían = ${num(sin)} × ${num(t)} %${factor} × ${pesos(M)} = ${pesos(c2)}`
       : `Lo que dejarían = ${ventasTxt} × ${pesos(M)} = ${pesos(c2)}`,
   ];
 

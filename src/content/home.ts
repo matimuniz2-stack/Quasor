@@ -15,7 +15,7 @@ export const meta = {
 };
 
 /** La línea chica debajo de los botones de demo. */
-export const NOTA_DEMO = 'Demo sin cargo · andando en 1 o 2 semanas';
+export const NOTA_DEMO = 'Demo sin cargo · en general, andando en 1 o 2 semanas';
 
 /* ------------------------------------------------------------------ 1 · hero */
 export const hero = {
@@ -60,7 +60,7 @@ export const CONSULTAS = [
 export const clientes = {
   label: '',
   title: 'Ya trabajan con Quasor.',
-  text: 'Una inmobiliaria de Mar del Plata y un grupo automotor con cuatro concesionarias.',
+  text: 'Una inmobiliaria de Mar del Plata y un grupo automotor con tres concesionarias y un local multimarca.',
   // La tercera tarjeta: el lugar del próximo cliente, con Quasor señalándola.
   vos: { title: '¿La tuya?', text: 'Te mostramos Quasor con ejemplos de tu rubro.', dice: 'Falta la tuya.' },
   // Lugar preparado y apagado.
@@ -82,7 +82,7 @@ export const comoFunciona = {
     {
       n: '02',
       title: 'Le llega al que le toca.',
-      text: 'Se reparte con el porcentaje que definís para cada vendedor, y le suena en el celular.',
+      text: 'Cada consulta (en Quasor, un «lead») se reparte con el porcentaje que definís para cada vendedor, y le suena en el celular.',
     },
     {
       n: '03',
@@ -111,6 +111,9 @@ export const comoFunciona = {
   poses: ['auriculares', 'senalando', 'pulgar', 'trofeo'] as const,
   // Por dónde escribió Carla, con la hora (paso 01).
   entradas: [{ t: 'Meta Ads', h: '10:42' }, { t: 'Tu web', h: '10:51' }],
+  // Las campañas del paso 04, con nombres de inmobiliaria como el resto de la historia. Los
+  // números son los de la tabla de publicidad, en el mismo orden.
+  campanas: ['Venta · Deptos 2 amb', 'Búsqueda · Deptos en venta MdP', 'Captación · Propietarios'],
   // A quién le tocó (paso 02): el reparto es por porcentaje.
   asignado: { nombre: 'Martín R.', ini: 'MR', parte: '25 %' },
   // La próxima tarea que propone Quasor al pasar a cada etapa (paso 03). Cada etapa se
@@ -118,7 +121,7 @@ export const comoFunciona = {
   tareas: ['Llamar a Carla', 'Confirmar la visita', 'Mandarle la propuesta', 'Preparar la firma', null] as (string | null)[],
   canales: [
     { canal: 'Meta Ads', como: 'Al instante' },
-    { canal: 'Google Ads', como: 'Cada 15 minutos' },
+    { canal: 'Google Ads', como: 'En el momento o cada 15 minutos' },
     { canal: 'Mercado Libre', como: 'Al instante · las consultas de tus avisos' },
     { canal: 'Tu web', como: 'Al instante · tus formularios' },
     { canal: 'Tokko (inmobiliarias)', como: 'Cada 30 minutos · con Zonaprop y Argenprop, a través de Tokko' },
@@ -213,7 +216,7 @@ const filasCampanas = CAMPANAS.map((c) => ({
 const totInv = CAMPANAS.reduce((a, c) => a + c.inversion, 0);
 const totCons = CAMPANAS.reduce((a, c) => a + c.consultas, 0);
 const totVentas = CAMPANAS.reduce((a, c) => a + c.ventas, 0);
-// La que mejor vende: el menor costo por venta (la celda que va en ámbar).
+// La que vende más barato: el menor costo por venta (la celda que va en ámbar).
 const mejor = filasCampanas.filter((f) => f.costoVenta !== null).sort((a, b) => a.costoVenta! - b.costoVenta!)[0];
 const meta0 = filasCampanas.find((f) => f.plataforma === 'Meta Ads' && f.ventas > 0)!;
 
@@ -249,7 +252,7 @@ export const publicidad = {
   },
   cifra: pesos(mejor.costoVenta!),
   cifraTexto: `cuesta cada venta de ${mejor.plataforma.replace(' Ads', '')}, la campaña con la consulta más cara.`,
-  lectura: `La consulta de Google cuesta el doble que la de Meta: ${pesos(mejor.costoConsulta)} contra ${pesos(meta0.costoConsulta)}. Mirando solo ese número, cortarías la campaña que mejor vende.`,
+  lectura: `La consulta de Google cuesta el doble que la de Meta: ${pesos(mejor.costoConsulta)} contra ${pesos(meta0.costoConsulta)}. Mirando solo ese número, cortarías la campaña que vende más barato.`,
   link: { href: '/medir-publicidad', label: 'Cómo se mide la publicidad' },
   // Las dos formas de mirar la misma tabla: el selector de arriba la reordena.
   modos: {
@@ -260,7 +263,7 @@ export const publicidad = {
     },
     venta: {
       label: 'Costo por venta',
-      texto: `Por costo por venta, ${mejor.plataforma.replace(' Ads', '')} es la que mejor vende: ${pesos(mejor.costoVenta!)} cada venta.`,
+      texto: `Por costo por venta, ${mejor.plataforma.replace(' Ads', '')} es la que vende más barato: ${pesos(mejor.costoVenta!)} cada venta.`,
       dice: 'Esta vende más barato.',
     },
   },
@@ -319,7 +322,7 @@ export const rubros = {
 export const puesta = {
   label: 'Puesta en marcha',
   cifra: '1 o 2 semanas',
-  cifraTexto: 'del primer día a tu equipo usándolo',
+  cifraTexto: 'en general; con personalizaciones, hasta 4',
   title: 'Lo dejamos andando nosotros.',
   pasos: [
     {
@@ -355,7 +358,7 @@ export const precio = {
   // `id` elige la pantalla chica de cada tarjeta en Pricing.astro.
   renglones: [
     { id: 'mes', b: 'Sin permanencia.', t: 'El contrato es mensual.' },
-    { id: 'puesta', b: 'La puesta en marcha la hacemos nosotros.', t: 'Conectamos tus canales y capacitamos a tu equipo en 1 o 2 semanas.' },
+    { id: 'puesta', b: 'La puesta en marcha la hacemos nosotros.', t: 'En general, en 1 o 2 semanas. Se cobra una sola vez y te pasamos el valor en la demo.' },
     { id: 'datos', b: 'Tus datos son tuyos.', t: 'Consultas, propiedades o autos, tareas y ventas se exportan en CSV cuando quieras.' },
     { id: 'numero', b: 'El número te lo pasamos en la demo.', t: 'Depende de cuántos vendedores usan Quasor.' },
   ],
@@ -368,15 +371,15 @@ export const precio = {
 export const preguntas: { label: string; cortas: string[]; items: FaqItem[] } = {
   label: 'Preguntas',
   // Lo que dice Quasor cuando se abre cada pregunta, en el mismo orden que `items`.
-  cortas: ['Depende de tu equipo.', 'Meta, al instante.', 'Lo mandás vos.', '1 o 2 semanas.', 'Son tuyos.', 'Se instala como app.'],
+  cortas: ['Depende de tu equipo.', 'Meta, al instante.', 'Lo mandás vos.', 'En general, 1 o 2 semanas.', 'Son tuyos.', 'Se instala como app.'],
   items: [
     {
       q: '¿Cuánto cuesta?',
-      a: `Es un abono mensual según cuántos vendedores usan Quasor, sin permanencia. La puesta en marcha la hacemos nosotros. El número exacto te lo pasamos en la demo, porque depende del tamaño de tu equipo. No hay prueba gratis: hay una demo de ${DEMO_MINUTOS} minutos, y la demo no cuesta nada.`,
+      a: `Es un abono mensual según cuántos vendedores usan Quasor, sin permanencia. La puesta en marcha se cobra una sola vez y te pasamos el valor en la demo. El abono exacto también te lo pasamos ahí, porque depende del tamaño de tu equipo. No hay prueba gratis: hay una demo de ${DEMO_MINUTOS} minutos, y la demo no cuesta nada.`,
     },
     {
       q: '¿Cada cuánto entran las consultas?',
-      a: 'Las de Meta y Mercado Libre entran al instante, igual que las de los formularios de tu web. Las de Google, cada 15 minutos. Las de Tokko, cada 30. Si la misma persona escribe por dos canales, queda una sola ficha con todo lo que preguntó.',
+      a: 'Las de Meta y Mercado Libre entran al instante, igual que las de los formularios de tu web. Las de Google, en el momento o cada 15 minutos, según cómo quede configurado el formulario. Las de Tokko, cada 30. Si la misma persona escribe por dos canales, queda una sola ficha con todo lo que preguntó.',
     },
     {
       q: '¿Quasor manda los WhatsApp por mí?',
@@ -384,7 +387,7 @@ export const preguntas: { label: string; cortas: string[]; items: FaqItem[] } = 
     },
     {
       q: '¿Cuánto tarda en estar andando?',
-      a: 'En 1 o 2 semanas. Nosotros conectamos tus cuentas de Meta, Google, Mercado Libre y Tokko, cargamos tus propiedades o tu stock, armamos el reparto y capacitamos a tus vendedores. De tu lado hace falta el acceso a las cuentas de publicidad y la lista de vendedores con el porcentaje de cada uno.',
+      a: 'En general, en 1 o 2 semanas; con personalizaciones, hasta 4. Nosotros conectamos tus cuentas de Meta, Google, Mercado Libre y Tokko, cargamos tus propiedades o tu stock, armamos el reparto y capacitamos a tus vendedores. De tu lado hace falta el acceso a las cuentas de publicidad y la lista de vendedores con el porcentaje de cada uno.',
     },
     {
       q: '¿Mis datos son míos?',
@@ -399,7 +402,7 @@ export const preguntas: { label: string; cortas: string[]; items: FaqItem[] } = 
 
 /* ------------------------------------------------------------------ 9 · cierre */
 export const cierre = {
-  title: `Miralo andando en ${DEMO_MINUTOS} minutos.`,
-  text: 'Te mostramos el recorrido entero, de la consulta a la venta, con el vocabulario de tu rubro.',
+  title: `Te lo mostramos en una llamada de ${DEMO_MINUTOS} minutos.`,
+  text: 'Ves el recorrido entero, de la consulta a la venta, con el vocabulario de tu rubro.',
   note: 'La demo no cuesta nada.',
 };

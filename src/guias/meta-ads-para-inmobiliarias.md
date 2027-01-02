@@ -88,7 +88,7 @@ Tres criterios para leerlo:
 
 1. **Compará campañas que buscan lo mismo.** Una de captación de propietarios no se mide por ventas a compradores.
 2. **Mirá períodos largos.** Si la venta tarda semanas, lo que invertiste este mes se termina de ver más adelante.
-3. **Antes de cortar una campaña por su costo por consulta, mirá su costo por venta.** La consulta más cara puede ser la que mejor vende.
+3. **Antes de cortar una campaña por su costo por consulta, mirá su costo por venta.** La campaña con la consulta más cara puede ser la que vende más barato.
 
 ## Lo que esta medición no cubre
 

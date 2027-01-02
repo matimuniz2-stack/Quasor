@@ -12,7 +12,7 @@ preguntas:
   - q: "¿Hay un CRM inmobiliario gratis que sirva?"
     a: "Una planilla o un plan gratis pueden alcanzar si recibís pocas consultas por un solo canal. Antes de elegir, fijate si traen las consultas solas desde tus canales, si reparten y si miden la publicidad."
   - q: "¿Cuánto tarda en estar andando un CRM inmobiliario?"
-    a: "Depende del sistema y de cuántos canales conectes. Preguntá quién hace la puesta en marcha. En Quasor tarda 1 o 2 semanas y la hace el equipo de Quasor."
+    a: "Depende del sistema y de cuántos canales conectes. Preguntá quién hace la puesta en marcha. En Quasor tarda en general 1 o 2 semanas (con personalizaciones, hasta 4) y la hace el equipo de Quasor."
   - q: "¿Qué tengo que preguntar sobre mis datos?"
     a: "Si podés exportar consultas, propiedades y ventas cuando quieras, sin pedir permiso, y si te entregan la base completa en caso de que dejes de usar el sistema."
 ---
@@ -163,10 +163,10 @@ Te lo dijimos al principio: Quasor escribió esta guía. Esto es lo que responde
 | Celular | Se instala desde el navegador, como una app, con aviso por cada consulta nueva. No está en las tiendas de apps |
 | Moneda | Cada propiedad con su precio en dólares o en pesos, y las ventas con totales por moneda |
 | Datos | Exportás en CSV desde cada pantalla, cuando quieras. Si te vas, te entregamos la base completa. Copia de seguridad todos los días |
-| Puesta en marcha | 1 o 2 semanas. La hace el equipo de Quasor: conecta tus cuentas, arma el reparto y capacita a tus vendedores. Las planillas se importan en Excel o CSV |
+| Puesta en marcha | En general, 1 o 2 semanas; con personalizaciones, hasta 4. La hace el equipo de Quasor: conecta tus cuentas, arma el reparto y capacita a tus vendedores. Las planillas se importan en Excel o CSV |
 | Idioma y soporte | En español de Argentina y con vocabulario inmobiliario. Si Meta o Google cortan el acceso, avisa en la app, por push y por mail |
 | Publicidad | El gasto de Meta y Google entra cada noche. Costo por consulta por anuncio y costo por venta por campaña |
-| Precio | Abono mensual según cuántos vendedores lo usan, sin permanencia. No hay prueba gratis |
+| Precio | Abono mensual según cuántos vendedores lo usan, sin permanencia. La puesta en marcha se cobra una sola vez y el valor se informa en la demo. No hay prueba gratis |
 
 Quasor no publica en los portales ni administra alquileres. El detalle está en [Quasor para inmobiliarias](/inmobiliarias), en [la integración con Tokko](/integraciones/tokko) y en [cómo se mide la publicidad](/medir-publicidad).
 
